@@ -1,0 +1,3114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><html xmlns:office="urn:schemas-microsoft-com:office:office"
+      xmlns:word="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40"><head><style>
+         @page WordSection1 {size:595.45pt 841.7pt; margin:1.0in 1.0in 1.0in 1.0in; mso-header-margin:.5in; mso-footer-margin:.5in; mso-paper-source:0;}
+         div.WordSection1 {page:WordSection1;}
+         @page WordSection2 {size:841.7pt 595.45pt; mso-page-orientation:landscape; margin:1.0in 1.0in 1.0in 1.0in; mso-header-margin:.5in; mso-footer-margin:.5in; mso-paper-source:0;}
+         div.WordSection2 {page:WordSection2;}
+      </style></head>
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3 หมวดที่ 1 ข้อมูลโดยทั่วไป</title>
+         <style type="text/css">
+         /*
+      @page WordSection2
+         {size:841.7pt 595.45pt;
+         mso-page-orientation:landscape;
+         margin:1.0in 1.0in 1.0in 1.0in;
+         mso-header-margin:.5in;
+         mso-footer-margin:.5in;
+         mso-paper-source:0;}
+
+      @page WordSection1
+         {size:595.45pt 841.7pt;
+         margin:1.0in 1.0in 1.0in 1.0in;
+         mso-page-orientation:portrait;
+         mso-header-margin:.5in;
+         mso-footer-margin:.5in;
+         mso-paper-source:0;}
+         
+
+      div.WordSection2
+         {page:WordSection2;}
+         
+      div.WordSection1
+         {page:WordSection1;}
+*/
+      </style>
+      <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 18px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 18px;
+         font-weight: bold
+      }
+
+      .tabBorder thead tr th,
+      .tabBorder tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+      }
+
+      td.firstParagraph {
+         padding-left: 10mm;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+   <div width="210mm" style="width: 210mm" class="WordSection1">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td colspan="2" align="center">
+                  <h1>รายละเอียดของรายวิชา มคอ. 3</h1>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left" width="30%"><strong>&nbsp;ชื่อสถาบันอุดมศึกษา</strong></td>
+               <td align="left">&nbsp;มหาวิทยาลัยนราธิวาสราชนครินทร์ </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>&nbsp;คณะ/ภาควิชา/สาขาวิชา</strong></td>
+               <td align="left">&nbsp;คณะวิทยาการจัดการ <!--/ --></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="center">
+                  <h2>หมวดที่ 1 ข้อมูลโดยทั่วไป</h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>1. ชื่อรายวิชา</strong>และรหัสรายวิชา
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                     <tbody>
+                        <tr>
+                           <td width="30%" align="left" class="firstParagraph">รหัสรายวิชา</td>
+                           <td>07-034-206</td>
+                        </tr>
+                        <tr>
+                           <td align="left" class="firstParagraph">ชื่อรายวิชา (ไทย)</td>
+                           <td>การเขียนโปรแกรมเชิงวัตถุ</td>
+                        </tr>
+                        <tr>
+                           <td align="left" class="firstParagraph">ชื่อรายวิชา (อังกฤษ)</td>
+                           <td>&nbsp;Object Oriented Programming</td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                     <tbody>
+                        <tr>
+                           <td width="30%" align="left"><strong>2. จำนวนหน่วยกิต</strong></td>
+                           <td>3.0 (2-2-5) &nbsp;จำนวนหน่วยกิต (บรรยาย-ปฏิบัติ-ศึกษาด้วยตนเอง)</td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>3. หลักสูตรและประเภทของรายวิชา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">หมวดวิชาชีพเฉพาะ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">กลุ่มวิชาชีพบังคับ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>4. อาจารย์ผู้รับผิดชอบรายวิชาและอาจารย์ผู้สอน</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                     <tbody>
+                                                   <tr>
+                              <td width="10%" align="right">4.1&nbsp;</td>
+                              <td width="40%" align="left"> อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์ </td>
+                              <td>ผู้รับผิดชอบรายวิชาและอาจารย์ผู้สอน</td>
+                           </tr>
+                                             </tbody>
+                  </table>
+               </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>5. ชั้นปีที่เรียน/ภาคการศึกษา/ปีการศึกษา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">ชั้นปีที่ 2 ปีการศึกษา 2569/ภาคการศึกษาปลาย&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>6.  รายวิชาที่ต้องเรียนมาก่อน  (Pre-requisite)</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                                       <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;ไม่มี</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>7.  รายวิชาที่ต้องเรียนพร้อมกัน  (Co-requisites)</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;ไม่มี</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+            
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">
+                  <p><strong>8.  สถานที่เรียน</strong></p>
+               </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">อาคารเรียนคณะวิทยาการจัดการ ห้องปฏิบัติการคอมพิวเตอร์ FMS504&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">
+                  <p><strong>9.  วันที่จัดทำหรือปรับปรุงรายละเอียดของรายวิชาครั้งล่าสุด</strong><strong> </strong></p>
+               </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="right">
+                  <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                     <tbody>
+                        <tr>
+                           <td align="left">12/11/2569&nbsp;</td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+         </tbody>
+      </table>
+   </div>
+         <pre><br clear=all style='mso-special-character:line-break;page-break-before:always'></pre>
+   </body>
+
+
+
+
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3 หมวดที่ 2 จุดมุ่งหมายและวัตถุประสงค์</title>
+   <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 18px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 18px;
+         font-weight: bold;
+      }
+
+      .tabBorder thead tr th,
+      .tabBorder tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+      }
+
+      td.firstParagraph {
+         padding-left: 10mm;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+   <div width="210mm" style="width: 210mm">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <!--               <td align="left"><h2>หมวดที่ 2 ผลลัพธ์การเรียนรู้ที่คาดหวังของรายวิชาและหลักสูตร</h2></td>-->
+               <td align="center">
+                  <h2>หมวดที่ 2 จุดมุ่งหมายและวัตถุประสงค์</h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>1. จุดมุ่งหมายของรายวิชา (Course Goals)</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">เพื่อให้นักศึกษาเข้าใจหลักการเขียนโปรแกรมเชิงวัตถุ สามารถใช้ภาษา Java พัฒนาโปรแกรมแก้ปัญหาทางธุรกิจ และใช้ AI ช่วยพัฒนางานโดยตรวจสอบความถูกต้อง มีความรับผิดชอบและจริยธรรม&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>2. วัตถุประสงค์ของรายวิชา (Course Objectives)</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">เมื่อสิ้นสุดรายวิชา นักศึกษาสามารถ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">1. อธิบายหลักการเขียนโปรแกรมเชิงวัตถุและการทำงานของโปรแกรม Java&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">2. วิเคราะห์โจทย์ทางธุรกิจและออกแบบคลาสกับความสัมพันธ์ของวัตถุ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">3. พัฒนาโปรแกรม Java และส่วนติดต่อผู้ใช้ตามข้อกำหนด&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">4. ทดสอบ แก้ไขข้อผิดพลาด และตรวจสอบโค้ดที่ AI เสนอ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">5. อธิบายผลงานและทำงานร่วมกับผู้อื่นอย่างรับผิดชอบ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">6. อ้างอิงแหล่งที่มา เปิดเผยการใช้ AI และรักษาความลับของข้อมูล&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>3. ผลลัพธ์การเรียนรู้ที่คาดหวังระดับหลักสูตร (PLOs) ที่รับผิดชอบรายวิชา</strong></td>
+               <!--               <td align="left"><strong>1. จุดมุ่งหมายของรายวิชา </strong></td>-->
+               <td align="center">&nbsp;</td>
+            </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>4. ผลลัพธ์การเรียนรู้ระดับรายวิชา CLOs</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td class="firstParagraph" align="left">CLO1 อธิบายหลักการเชิงวัตถุและวิเคราะห์ผลการทำงานของโปรแกรม Java ได้ถูกต้อง</td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td class="firstParagraph" align="left">CLO2 วิเคราะห์ความต้องการทางธุรกิจและออกแบบคลาส คุณลักษณะ เมธอด และความสัมพันธ์ของวัตถุให้สอดคล้องกับโจทย์</td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td class="firstParagraph" align="left">CLO3 พัฒนาโปรแกรม Java โดยใช้การห่อหุ้ม การสืบทอด การพ้องรูป แถวลำดับหรือคอลเลกชัน และส่วนติดต่อผู้ใช้แบบกราฟิกได้ตามข้อกำหนด</td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td class="firstParagraph" align="left">CLO4 ออกแบบกรณีทดสอบ ตรวจหาข้อผิดพลาด และปรับปรุงโปรแกรมหรือโค้ดที่ AI เสนอ โดยใช้หลักฐานจากการทดสอบ</td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td class="firstParagraph" align="left">CLO5 อธิบายแบบจำลอง โค้ด และผลการทดสอบด้วยภาษาไทยและศัพท์เทคนิคภาษาอังกฤษ พร้อมสื่อสารและร่วมตรวจงานกับผู้อื่นอย่างเหมาะสม</td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td class="firstParagraph" align="left">CLO6 ปฏิบัติงานอย่างซื่อสัตย์ มีวินัย อ้างอิงแหล่งที่มา เปิดเผยการใช้ AI และปกป้องข้อมูลส่วนบุคคลและข้อมูลลับในการพัฒนาซอฟต์แวร์</td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>5. วัตถุประสงค์ในการพัฒนา/ปรับปรุงรายวิชา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">1. เพื่อปรับปรุงเนื้อหาการเขียนโปรแกรมเชิงวัตถุให้ครอบคลุมการออกแบบคลาส การห่อหุ้ม การสืบทอด การพ้องรูป Interface การประกอบวัตถุ และการสร้างส่วนติดต่อผู้ใช้แบบกราฟิก ให้สอดคล้องกับคำอธิบายรายวิชาและผลลัพธ์การเรียนรู้ของหลักสูตร&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">2. เพื่อพัฒนาทักษะการวิเคราะห์ความต้องการทางธุรกิจและการออกแบบโปรแกรมที่มีโครงสร้างชัดเจน สามารถนำส่วนประกอบกลับมาใช้ใหม่ ทดสอบ และปรับปรุงได้&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">3. เพื่อบูรณาการการใช้ AI ในแต่ละบทและสัปดาห์ สำหรับช่วยอธิบายแนวคิด วิเคราะห์ข้อผิดพลาด เสนอกรณีทดสอบ และทบทวนโค้ด โดยให้ผู้เรียนตรวจสอบความถูกต้องและอธิบายผลงานด้วยตนเอง&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">4. เพื่อเพิ่มการฝึกทดสอบโปรแกรมอัตโนมัติ การใช้เครื่องมือแก้ไขข้อผิดพลาด และการจัดการเวอร์ชันของโค้ดในระดับพื้นฐาน ให้ผู้เรียนมีหลักฐานแสดงกระบวนการพัฒนาและปรับปรุงโปรแกรม&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">5. เพื่อปรับกิจกรรมและวิธีประเมินให้เชื่อมโยงกับ CLOs โดยใช้ใบงาน โครงงาน และการประเมินรายบุคคลที่ไม่ใช้ AI เพื่อยืนยันความเข้าใจและความสามารถในการเขียนโปรแกรมของผู้เรียน&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">6. เพื่อส่งเสริมความซื่อสัตย์ ความรับผิดชอบ การสื่อสารและการทำงานร่วมกัน การอ้างอิงแหล่งที่มา การเปิดเผยการใช้ AI และการปกป้องข้อมูลในการพัฒนาซอฟต์แวร์&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                     </tbody>
+      </table>
+
+   </div>
+</body>
+
+
+
+
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3 หมวดที่ 3 ลักษณะและการดำเนินการ</title>
+   <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 18px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 18px;
+         font-weight: bold;
+      }
+
+      .tabBorder thead tr th,
+      .tabBorder tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 13pt;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+   <div width="210mm" style="width: 210mm">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left">
+                  <h2>หมวดที่ 3 <strong>ลักษณะและการดำเนินการ</strong></h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>1. คำอธิบายของรายวิชา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left"><u>ภาษาไทย</u> &nbsp;&nbsp;&nbsp;Basic concepts about object-oriented design and development; program structures in object oriented language; definition of objects and groups of objects; object attributes and behavior; group of basic objects, class, method, property inheritance; inheritance, encapsulation, polymorphism, array, object oriented design methods; different design techniques; reuse of software components in many ways; the same function reuse creates a user interface; reuse of different types of graphical components&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr><td colspan='3' style='height:2mm;'><td></tr>               <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left"><u>ภาษาอังกฤษ</u> &nbsp;&nbsp;&nbsp;Basic concepts about object-oriented design and development; program structures in object oriented language; definition of objects and groups of objects; object attributes and behavior; group of basic objects, class, method, property inheritance; inheritance, encapsulation, polymorphism, array, object oriented design methods; different design techniques; reuse of software components in many ways; the same function reuse creates a user interface; reuse of different types of graphical components&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>2. จํานวนชั่วโมงที่ใช้ต่อภาคการศึกษา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="90%" border="0" align="center" cellpadding="0" cellspacing="0" class="tabBorder">
+         <thead>
+            <tr>
+               <th width="20%" rowspan="2" scope="col"><strong>หน่วยกิต</strong></th>
+               <th colspan="4" scope="col"><strong>จำนวนชั่วโมงต่อภาคการศึกษา</strong></th>
+            </tr>
+            <tr>
+               <th width="20%" scope="col"><strong>บรรยาย</strong></th>
+               <th width="20%" scope="col"><strong>การฝึกปฏิบัติ/<br />การฝึกงาน</strong></th>
+               <th width="20%" scope="col"><strong>การศึกษาด้วย<br />ตนเอง</strong></th>
+               <th width="20%" scope="col"><strong>สอนเสริมรายวิชา</strong></th>
+            </tr>
+
+         </thead>
+         <tbody>
+            <tr>
+               <td align="center">3.0 (2-2-5)</td>
+               <td align="center">30.00</td>
+               <td align="center">30.00</td>
+               <td align="center">75.00</td>
+               <td align="center">0.00</td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="center"></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left"><strong>3. จำนวนชั่วโมงต่อสัปดาห์ที่อาจารย์ให้คำปรึกษาและแนะนำทางวิชาการแก่นักศึกษาเป็นรายบุคคล</strong></td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="90%" border="0" align="center" cellpadding="2" cellspacing="0" class="tabBorder">
+         <thead>
+            <tr>
+               <th width="6%" scope="col">ลำดับ</th>
+               <th scope="col"><strong>อาจารย์ผู้สอน/<br />อาจารย์ผู้รับผิดชอบรายวิชา</strong></th>
+               <th width="10%" scope="col"><strong>วัน-เวลา ให้<br>
+                     คำปรึกษา</strong></th>
+               <th width="20%" scope="col"><strong>สถานที่หรือ<br>
+                     หมายเลขห้อง<br>
+                  </strong><strong>ผู้สอน</strong></th>
+               <th width="10%" scope="col"><strong>หมายเลข<br>
+                     โทรศัพท์ <br>
+                     ผู้สอน</strong></th>
+               <th width="15%" scope="col"><strong>ที่อยู่<br>ของ</strong><strong> </strong><strong>E-mail ผู้สอน</strong></th>
+               <th width="15%" scope="col"><strong>รวมจำนวน</strong><strong> </strong><br><strong>ชั่วโมงต่อ<br>
+                     สัปดาห์</strong><strong> </strong><strong>ที่ให้คำปรึกษา</strong></th>
+            </tr>
+         </thead>
+         <tbody>
+                           <tr>
+                  <td align="center" valign="top">1</td>
+                  <td align="center" valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+                  <td valign="top">วันพฤหัส 09:00 น.</td>
+                  <td valign="top">ห้องพักอาจารย์ ชั้น 2 คณะวิทยาการจัดการ</td>
+                  <td valign="top">0818972515</td>
+                  <td valign="top">surachet.sa@pnu.ac.th</td>
+                  <td align="center" valign="top">2.00</td>
+               </tr>
+                     </tbody>
+      </table>
+               <pre><br clear=all style='mso-special-character:line-break;page-break-before:always'></pre>
+         </div>
+</body>
+
+
+
+
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3 หมวดที่ 4 การพัฒนาการเรียนรู้ของนักศึกษา</title>
+   <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 18px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 18px;
+         font-weight: bold;
+      }
+
+      .tabBorder thead tr th {
+         border: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 14pt;
+      }
+
+      .tabBorder tbody tr td {
+         border-right: 0.01em solid black;
+         border-left: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 14pt;
+      }
+
+      .tabBorder tfoot tr td {
+         border-top: 0.01em solid black;
+      }
+
+      .tabBorder_a4 thead tr th,
+      .tabBorder_a4 tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+   <div width="210mm" style="width: 210mm">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left">
+                  <h2>หมวดที่ 4<strong> การพัฒนาการเรียนรู้ของนักศึกษา</strong></h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">การจัดประสบการณ์การเรียนรู้เพื่อพัฒนาความรู้หรือทักษะและการวัดผลลัพธ์การเรียนรู้ของรายวิชา</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td colspan="3" align="center"></td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="80%" border="0" align="center" cellpadding="0" cellspacing="0" class="tabBorder">
+         <thead>
+            <tr>
+               <th colspan="4" align="left" scope="col" style="border:none;">&nbsp;</th>
+            </tr>
+            <tr>
+               <th width="20%" scope="col">CLOs</th>
+               <th width="30%" scope="col">กลยุทธ์/วิธีการสอน</th>
+               <th width="35%" scope="col">กลยุทธ์/วิธีการวัดและ<br>ประเมินผล</th>
+               <th width="35%" scope="col">เครื่องมือในการวัด/<br>ประเมินผล</th>
+            </tr>
+         </thead>
+         <tbody>
+                           <tr>
+                  <td align="center" valign="top">CLO1</td>
+                  <td align="left" valign="top"> อธิบายหลักการเชิงวัตถุ สาธิตโค้ด Java และฝึกคาดการณ์ผลลัพธ์ก่อนรัน โดยใช้ AI ช่วยอธิบายและตรวจสอบกับผลจริง</td>
+                  <td align="left" valign="top">ประเมินการอธิบายหลักการและวิเคราะห์ผลการทำงานของโค้ด ผ่านการบ้าน แบบทดสอบ และสอบกลางภาค</td>
+                  <td align="left" valign="top">แบบฝึกหัด แบบทดสอบ ข้อสอบ และเกณฑ์การให้คะแนน</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">CLO2</td>
+                  <td align="left" valign="top"> ใช้โจทย์ธุรกิจฝึกวิเคราะห์ความต้องการและออกแบบแผนภาพคลาส โดยใช้ AI ช่วยเสนอข้อสังเกตให้นักศึกษาพิจารณา</td>
+                  <td align="left" valign="top">ประเมินความสอดคล้องของแบบจำลองกับโจทย์และเหตุผลในการออกแบบ ผ่านงานปฏิบัติ โครงงาน และข้อสอบ</td>
+                  <td align="left" valign="top">ใบงานออกแบบ แผนภาพคลาส ข้อสอบ และรูบริกการออกแบบ</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">CLO3</td>
+                  <td align="left" valign="top"> สาธิตและฝึกพัฒนาโปรแกรม Java ตั้งแต่คลาสจนถึงส่วนติดต่อผู้ใช้ โดยตรวจสอบและปรับแก้โค้ดที่ AI เสนอ</td>
+                  <td align="left" valign="top">ประเมินความถูกต้องและการทำงานตามข้อกำหนดจากโค้ด งานปฏิบัติ โครงงาน และการสอบรายบุคคล</td>
+                  <td align="left" valign="top">ชุดทดสอบ แบบตรวจสอบข้อกำหนด ข้อสอบ และรูบริกการเขียนโปรแกรม</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">CLO4</td>
+                  <td align="left" valign="top"> ฝึกออกแบบกรณีทดสอบ ใช้ JUnit และแก้ข้อผิดพลาด โดยใช้ AI เสนอกรณีทดสอบเพิ่มเติมแล้วตรวจสอบผลจริง</td>
+                  <td align="left" valign="top">ประเมินความครอบคลุมของกรณีทดสอบ การวิเคราะห์สาเหตุ และหลักฐานก่อน–หลังแก้ไขโปรแกรม</td>
+                  <td align="left" valign="top">ชุดทดสอบ JUnit บันทึกข้อผิดพลาด รายงานผลทดสอบ และรูบริกการทดสอบ</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">CLO5</td>
+                  <td align="left" valign="top"> ฝึกอธิบายโค้ด ตรวจงานร่วมกัน และนำเสนอผลงานด้วยภาษาไทยและศัพท์เทคนิคภาษาอังกฤษ</td>
+                  <td align="left" valign="top">ประเมินการนำเสนอ เอกสารประกอบ และการตอบคำถามรายบุคคลโดยไม่ใช้ AI</td>
+                  <td align="left" valign="top">รูบริกการสื่อสาร แบบคำถามปากเปล่า และแบบประเมินเอกสาร</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">CLO6</td>
+                  <td align="left" valign="top"> อภิปรายกรณีศึกษาจริยธรรม ฝึกอ้างอิงแหล่งที่มา บันทึกการใช้ AI และใช้ข้อมูลจำลองในการพัฒนาโปรแกรม</td>
+                  <td align="left" valign="top">ประเมินความซื่อสัตย์ การส่งงานตามกำหนด การเปิดเผยการใช้ AI และการรักษาความลับของข้อมูล</td>
+                  <td align="left" valign="top">แบบสังเกตพฤติกรรม บันทึกการส่งงาน บันทึกการใช้ AI และแบบตรวจสอบการอ้างอิง</td>
+               </tr>
+            
+         </tbody>
+      </table>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td colspan="3" align="center"></td>
+            </tr>
+         </tbody>
+      </table>
+
+   </div>
+      <!--<div width="297mm" style="width: 297mm">   
+          <!--<table width="100%" border="0" cellpadding="0" cellspacing="0" class="tabBorder">
+      <thead>
+      <tr>
+         <th rowspan="2" scope="col" >หมวดวิชา รหัสและชื่อรายวิชาxx</th>
+         <th colspan="4" scope="col">1. คุณธรรมจริยธรรม</th>
+         <th colspan="4" scope="col">2. ความรู้</th>
+         <th colspan="4" scope="col">3. ทักษะทางปัญญา</th>
+         <th colspan="5" scope="col">4. ทักษะความสัมพันธ์<br>
+            ระหว่างบุคคลและความ<br>
+            รับผิดชอบ</th>
+         <th colspan="5" scope="col">5. ทักษะการวิเคราะห์เชิง<br>
+            ตัวเลข การสื่อสาร และการ<br>
+            ใช้เทคโนโลยี</th>
+         </tr>
+      <tr>
+         <th scope="col">1.1</th>
+         <th scope="col">1.2</th>
+         <th scope="col">1.3</th>
+         <th scope="col">1.4</th>
+         <th scope="col">2.1</th>
+         <th scope="col">2.2</th>
+         <th scope="col">2.3</th>
+         <th scope="col">2.4</th>
+         <th scope="col">3.1</th>
+         <th scope="col">3.2</th>
+         <th scope="col">3.3</th>
+         <th scope="col">3.4</th>
+         <th scope="col">4.1</th>
+         <th scope="col">4.2</th>
+         <th scope="col">4.3</th>
+         <th scope="col">4.4</th>
+         <th scope="col">4.5</th>
+         <th scope="col">5.1</th>
+         <th scope="col">5.2</th>
+         <th scope="col">5.3</th>
+         <th scope="col">5.4</th>
+         <th scope="col">5.5</th>
+         </tr>
+      </thead>
+      <tfoot>
+      <tr>
+         <td colspan="23">&nbsp;</td>
+         </tr>
+      </tfoot>
+      <tbody>
+      <tr>
+         <td>หมวดวิชาศึกษาทั่วไป<br>
+            10-034-108 ชีวสถิติ <br>
+            (Biostatistics) <br></td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle"><input type="radio"></td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle"><input type="radio"></td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle"><input type="radio"></td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         <td align="center" valign="middle"><input type="radio"></td>
+         <td align="center" valign="middle">&nbsp;</td>
+         <td align="center" valign="middle"><img src="images/icn-symbol-black1.png" width="14" height="14" alt=""/></td>
+         </tr>
+
+      </tbody>
+</table>
+
+       </div>-->
+</body>
+
+
+
+
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3 หมวดที่ 5 แผนการสอนและการประเมินผล</title>
+   <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 18px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 18px;
+         font-weight: bold;
+      }
+
+      .tabBorder thead tr th,
+      .tabBorder tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 13pt;
+      }
+
+      .tabGrade thead tr th,
+      .tabGrade tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 13pt;
+      }
+
+      td.paragraph1 {
+         padding-left: 10mm;
+      }
+
+      td.paragraph2 {
+         padding-left: 20mm;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+   <div width="210mm" style="width: 210mm">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="center">
+                  <h2>หมวดที่ 5 <strong>แผนการสอนและการประเมินผล</strong></h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>1. แผนการสอน </strong>(จัดทำแผนการสอนไม่น้อยกว่า 15 สัปดาห์)</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="90%" border="0" align="center" cellpadding="0" cellspacing="0" class="tabBorder">
+         <thead>
+            <tr>
+               <th style="width: 15mm;" rowspan="2" scope="col"><strong>สัปดาห์<br>ที่/<br>
+                     คาบที่</strong></th>
+               <th rowspan="2" scope="col"><strong>หัวข้อ/รายละเอียด</strong></th>
+               <th colspan="2" scope="col"><strong>ชั่วโมงสอนต่อสัปดาห์</strong></th>
+               <th style="width: 15mm;" rowspan="2" scope="col"><strong>ความ<br>สอดคล้อง<br>กับ CLOs</strong></th>
+               <th style="width: 15mm;" rowspan="2" scope="col"><strong>กิจกรรม<br>
+                     การสอน</strong></th>
+               <th style="width: 15mm;" rowspan="2" scope="col"><strong>สื่อที่ใช้ในการ<br>
+                     สอน</strong></th>
+               <th style="width: 40mm;" rowspan="2" scope="col"><strong>อาจารย์<br>ผู้สอน</strong></th>
+            </tr>
+            <tr>
+               <th style="width:15mm;" scope="col"><strong>ทฤษฎี</strong></th>
+               <th style="width:15mm;" scope="col"><strong>ปฏิบัติ</strong></th>
+            </tr>
+         </thead>
+         <tbody>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;1</td>
+                  <td valign="top">บทที่ 1 แนวคิดการเขียนโปรแกรมเชิงวัตถุและการใช้งาน Java<br />
+คลาสและวัตถุเบื้องต้น JDK/JVM การเขียนและรันโปรแกรม การใช้ Git และจริยธรรมในการใช้ AI</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO6</td>
+                  <td valign="top">อธิบายแนวคิดและสาธิตการรันโปรแกรม Java ให้นักศึกษาฝึกเขียนโปรแกรมและแก้ข้อผิดพลาด โดยใช้ AI ช่วยอธิบายข้อความผิดพลาด ตรวจสอบด้วยการรันจริง และบันทึกการใช้ AI</td>
+                  <td valign="top">สไลด์ ใบงานที่ 1 เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE Git เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;2</td>
+                  <td valign="top">บทที่ 2 พื้นฐานภาษา Java<br />
+ตัวแปร ชนิดข้อมูล ตัวดำเนินการ การรับข้อมูลด้วย Scanner และการแสดงผล</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO3</td>
+                  <td valign="top">สาธิตการรับข้อมูลและคำนวณราคาสินค้า ให้นักศึกษาเขียนโปรแกรมและคาดการณ์ผลลัพธ์ก่อนรัน ใช้ AI ช่วยเสนอข้อมูลทดสอบ แล้วเปรียบเทียบผลจริง โดยเน้นชนิดข้อมูลและการหารจำนวนเต็ม</td>
+                  <td valign="top">สไลด์ ใบงานที่ 2 ส่วนที่ 1 ตัวอย่างโค้ด Java เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;3</td>
+                  <td valign="top">บทที่ 2 พื้นฐานภาษา Java (ต่อ)<br />
+คำสั่งเงื่อนไข การวนซ้ำ และการตรวจสอบความถูกต้องของข้อมูลนำเข้า</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO3, CLO4</td>
+                  <td valign="top">ฝึกเขียนโปรแกรมคำนวณส่วนลดและวนรับข้อมูลสินค้า ตรวจสอบข้อมูลนำเข้าและจำนวนรอบการทำงาน ใช้ AI ช่วยชี้ข้อผิดพลาด แล้วทดสอบและแก้ไขด้วยตนเอง ทำแบบทดสอบย่อยครั้งที่ 1 โดยไม่ใช้ AI</td>
+                  <td valign="top">สไลด์ ใบงานที่ 2 ส่วนที่ 2 แบบทดสอบย่อยครั้งที่ 1 เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;4</td>
+                  <td valign="top">บทที่ 3 แถวลำดับและข้อความ<br />
+แถวลำดับหนึ่งมิติและหลายมิติ การจัดการ String และการเปรียบเทียบข้อความด้วย equals กับ ==</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO3, CLO4</td>
+                  <td valign="top">ฝึกจัดเก็บและค้นหาข้อมูลสินค้าในแถวลำดับ พร้อมเปรียบเทียบข้อความ ใช้ AI ช่วยเสนอกรณีทดสอบข้อมูลว่าง ข้อมูลซ้ำ และดัชนีเกินขอบเขต แล้วทดสอบ แก้ไข และบันทึกผลด้วยตนเอง</td>
+                  <td valign="top">สไลด์ ใบงานที่ 3 ตัวอย่างโค้ด Java เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;5</td>
+                  <td valign="top">บทที่ 4 เมธอดและการทดสอบเบื้องต้น<br />
+การประกาศและเรียกใช้เมธอด พารามิเตอร์ การคืนค่า ขอบเขตตัวแปร และการทดสอบด้วย JUnit</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO3, CLO4</td>
+                  <td valign="top">ฝึกเขียนเมธอดคำนวณราคาและส่วนลด กำหนดข้อมูลทดสอบและผลที่คาดหวังด้วยตนเองก่อนใช้ AI เสนอกรณีเพิ่มเติม จากนั้นทดสอบด้วย JUnit และแก้ไขข้อผิดพลาด</td>
+                  <td valign="top">สไลด์ ใบงานที่ 4 ตัวอย่างโค้ด Java เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE JUnit เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;6</td>
+                  <td valign="top">บทที่ 5 คลาสและวัตถุ<br />
+การสร้างคลาสและวัตถุ คอนสตรักเตอร์ สมาชิกแบบ static และ instance และแผนภาพคลาสเบื้องต้น</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO2, CLO3</td>
+                  <td valign="top">วิเคราะห์ข้อมูลสินค้า ออกแบบแผนภาพคลาส Product และเขียนโปรแกรมสร้างวัตถุ ใช้ AI ช่วยทบทวนหน้าที่ของคลาส แล้วปรับปรุงและอธิบายเหตุผลในการออกแบบด้วยตนเอง</td>
+                  <td valign="top">สไลด์ ใบงานที่ 5 ส่วนที่ 1 ตัวอย่างแผนภาพคลาส เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;7</td>
+                  <td valign="top">บทที่ 5 คลาสและวัตถุ (ต่อ)<br />
+การห่อหุ้มข้อมูล การใช้ private การควบคุมการเข้าถึงข้อมูล และการกำหนดเงื่อนไขรักษาความถูกต้องของวัตถุ</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO2, CLO3, CLO5, CLO6</td>
+                  <td valign="top">ฝึกปรับคลาส Product ให้ป้องกันราคาหรือจำนวนสินค้าติดลบ ใช้ AI เสนอข้อมูลที่อาจทำให้วัตถุผิดเงื่อนไข แล้วตรวจสอบและปรับแก้ นำเสนอแบบร่างโครงงานครั้งที่ 1 พร้อมเปิดเผยการใช้ AI และทำแบบทดสอบย่อยครั้งที่ 2 โดยไม่ใช้ AI</td>
+                  <td valign="top">สไลด์ ใบงานที่ 5 ส่วนที่ 2 แบบทดสอบย่อยครั้งที่ 2 แบบร่างโครงงาน เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;8</td>
+                  <td valign="top">สอบกลางภาค บทที่ 1–5<br />
+พื้นฐานภาษา Java แถวลำดับ เมธอด คลาส วัตถุ และการห่อหุ้มข้อมูล</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO2, CLO3, CLO4</td>
+                  <td valign="top">สอบรายบุคคลเพื่อประเมินการอธิบายหลักการ วิเคราะห์โค้ด ออกแบบคลาส เขียนโปรแกรม และตรวจสอบข้อผิดพลาด โดยไม่ใช้ AI คิดเป็นร้อยละ 20 ของคะแนนรวม</td>
+                  <td valign="top">ข้อสอบกลางภาค ชุดโค้ดประกอบโจทย์ และเกณฑ์การให้คะแนน</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;9</td>
+                  <td valign="top">บทที่ 6 ความสัมพันธ์ระหว่างคลาสและการสืบทอด<br />
+Association, Composition, Inheritance การใช้ super และการนำโค้ดกลับมาใช้ใหม่</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO2, CLO3, CLO4</td>
+                  <td valign="top">ฝึกออกแบบคลาส Order และ OrderItem เพื่อศึกษาความสัมพันธ์แบบ has-a เปรียบเทียบกับการสืบทอดแบบ is-a ใช้ AI เสนอทางเลือกในการออกแบบ แล้วเลือกพร้อมอธิบายเหตุผล เขียนโค้ดและทดสอบการทำงาน</td>
+                  <td valign="top">สไลด์ ใบงานที่ 6 ตัวอย่างแผนภาพคลาส เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE JUnit เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;10</td>
+                  <td valign="top">บทที่ 7 การพ้องรูปและคลาสนามธรรม<br />
+Polymorphism, Abstract Class การเขียนเมธอดทับและเมธอดชื่อเดียวกันต่างพารามิเตอร์ และการเลือกเมธอดขณะทำงาน</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO1, CLO2, CLO3</td>
+                  <td valign="top">ฝึกเขียนโปรแกรมคำนวณส่วนลดตามประเภทลูกค้าโดยใช้การพ้องรูป คาดการณ์ผลลัพธ์ก่อนรัน ใช้ AI อธิบายการเรียกเมธอด แล้วตรวจสอบกับผลจริงและอธิบายข้อคลาดเคลื่อน</td>
+                  <td valign="top">สไลด์ ใบงานที่ 7 ส่วนที่ 1 ตัวอย่างโค้ด Java เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;11</td>
+                  <td valign="top">บทที่ 7 อินเทอร์เฟซและการออกแบบคลาส<br />
+การกำหนดข้อตกลงด้วย Interface การลดการพึ่งพาระหว่างคลาส และการกำหนดหน้าที่ของคลาสให้ชัดเจน</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO2, CLO3, CLO4</td>
+                  <td valign="top">ฝึกสร้าง Interface สำหรับคำนวณส่วนลดตามประเภทลูกค้า ใช้ AI ช่วยทบทวนหน้าที่และความสัมพันธ์ของคลาส แล้วปรับปรุงโค้ดพร้อมทดสอบว่าผลการทำงานยังถูกต้อง</td>
+                  <td valign="top">สไลด์ ใบงานที่ 7 ส่วนที่ 2 ตัวอย่างโค้ด Java เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE JUnit เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;12</td>
+                  <td valign="top">บทที่ 8 การจัดการกลุ่มข้อมูล<br />
+Collections และ Generics การใช้ List และ Map และการจัดการข้อมูลซ้ำ</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO3, CLO4</td>
+                  <td valign="top">ฝึกใช้ List และ Map จัดเก็บและค้นหาข้อมูลสินค้า ใช้ AI เสนอวิธีจัดการข้อมูลซ้ำ แล้วเลือกวิธีที่เหมาะสมและทดสอบผล ทำแบบทดสอบย่อยครั้งที่ 3 โดยไม่ใช้ AI</td>
+                  <td valign="top">สไลด์ ใบงานที่ 8 ส่วนที่ 1 แบบทดสอบย่อยครั้งที่ 3 เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE JUnit เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;13</td>
+                  <td valign="top">บทที่ 8 การจัดการข้อยกเว้นและปรับปรุงโค้ด<br />
+Exception การใช้ try-catch และการแยกส่วนประมวลผลออกจากส่วนรับและแสดงข้อมูล</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO3, CLO4, CLO5</td>
+                  <td valign="top">ฝึกจัดการข้อมูลนำเข้าที่ไม่ถูกต้องและปรับโครงสร้างโค้ด ใช้ AI ช่วยค้นหาจุดที่ควรปรับปรุง แล้วสร้างกรณีทดสอบยืนยันปัญหาก่อนแก้ไขและทดสอบซ้ำ นำเสนอความก้าวหน้าโครงงานครั้งที่ 2</td>
+                  <td valign="top">สไลด์ ใบงานที่ 8 ส่วนที่ 2 แบบติดตามโครงงาน เครื่องคอมพิวเตอร์ JDK 21 โปรแกรม IDE JUnit เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;14</td>
+                  <td valign="top">บทที่ 9 ส่วนติดต่อผู้ใช้แบบกราฟิก<br />
+การใช้ JavaFX การจัดวางองค์ประกอบ การจัดการเหตุการณ์ และการแยกส่วนแสดงผลออกจากส่วนประมวลผล</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO2, CLO3, CLO4</td>
+                  <td valign="top">ฝึกสร้างหน้าจอรับข้อมูลสินค้าและแสดงผลการคำนวณ ใช้ AI ช่วยอธิบายการทำงานของเหตุการณ์ แล้วตรวจสอบกับเอกสาร JavaFX ทดสอบส่วนประมวลผลด้วย JUnit และตรวจการทำงานของหน้าจอตามรายการที่กำหนด</td>
+                  <td valign="top">สไลด์ ใบงานที่ 9 โครงร่างโปรเจกต์ JavaFX พร้อม Maven เอกสาร JavaFX เครื่องคอมพิวเตอร์ โปรแกรม IDE JUnit เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                           <tr>
+                  <td align="center" valign="top">&nbsp;15</td>
+                  <td valign="top">บทที่ 10 การบูรณาการและตรวจสอบโครงงาน<br />
+การเชื่อมโยงส่วนประกอบของโปรแกรม การตรวจสอบโค้ด การทดสอบระบบ และการจัดทำคู่มือใช้งาน</td>
+                  <td align="center" valign="top">2</td>
+                  <td align="center" valign="top">2</td>
+                  <td valign="top">CLO2, CLO3, CLO4, CLO5, CLO6</td>
+                  <td valign="top">ฝึกเชื่อมโยงส่วนติดต่อผู้ใช้กับส่วนประมวลผลและทดสอบตามข้อกำหนด ร่วมตรวจสอบโค้ดกับเพื่อนและใช้ AI เสนอจุดปรับปรุงโดยไม่เปิดเผยข้อมูลลับ แก้ไขและทดสอบซ้ำ พร้อมจัดทำคู่มือและบันทึกการใช้ AI</td>
+                  <td valign="top">ใบงานที่ 10 ส่วนที่ 1 เกณฑ์ประเมินโครงงาน แบบตรวจสอบระบบ เครื่องคอมพิวเตอร์ โปรแกรม IDE JUnit Git เครื่องมือ AI และ Google Classroom</td>
+                  <td valign="top">อาจารย์ ดร.สุรเชษฐ์ สังขพันธ์</td>
+               </tr>
+                                       <tr>
+                  <td colspan="2" align="center">รวมชั่วโมงตลอดภาคการศึกษา</td>
+                  <td align="center" valign="top">30</td>
+                  <td align="center" valign="top">30</td>
+                  <td colspan="4" valign="top">SDL = 75.00 ชม. </td>
+               </tr>
+                     </tbody>
+      </table>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>2. แผนการประเมินผลลัพธ์การเรียนรู้ที่คาดหวังระดับรายวิชา CLOSs</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left" class="paragraph1">2.1 การวัดและประเมินผลสัมฤทธิ์ในการเรียนรู้</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left" class="paragraph2">2.1.1 การประเมินเพื่อพัฒนาการเรียนรู้ (Formative Assessment)</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left" class="paragraph1">ประเมินระหว่างเรียนผ่านการถาม–ตอบ การฝึกเขียนโปรแกรม การตรวจสอบโค้ด และการติดตามความก้าวหน้าโครงงาน ให้ข้อเสนอแนะเพื่อนำไปปรับปรุงงาน โดยนักศึกษาอธิบายโค้ด ทดสอบความถูกต้อง และบันทึกการใช้ AI กิจกรรมส่วนนี้ใช้พัฒนาการเรียนรู้โดยไม่คิดคะแนนเพิ่มเติม</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left" class="paragraph2">2.1.2 การประเมินเพื่อตัดสินผลการเรียนรู้ (Summative Assessment)</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td colspan="3" align="center" style="height: 1mm;"></td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="90%" border="0" align="center" cellpadding="0" cellspacing="0" class="tabBorder">
+         <thead>
+            <tr>
+               <th rowspan="2" scope="col">ผลลัพธ์การเรียนรู้<br>CLOs</th>
+                              <th colspan="7" scope="col">วิธีการวัดผล (ร้อยละ)</th>
+               <th style="width:15mm;" rowspan="2" scope="col">น้ำหนัก<br>(%)</th>
+            </tr>
+
+            <tr>
+               <th scope="col" style="width:15mm;">แบบฝึกหัด 10</th>
+               <th scope="col" style="width:15mm;">ปฏิบัติการ 10</th>               <th scope="col" style="width:15mm;">โครงงาน 10 </th>               <th scope="col" style="width:15mm;">ทดสอบย่อย 10</th>               <th scope="col" style="width:15mm;">จิตพิสัย 10</th>               <th scope="col" style="width:15mm;">สอบกลางภาค 20</th>               <th scope="col" style="width:15mm;">สอบปลายภาค 30</th>            </tr>
+         </thead>
+         <tbody>
+                           <tr>
+                  <td align="left" valign="top">อธิบายหลักการเชิงวัตถุและวิเคราะห์ผลการทำงานของโปรแกรม Java ได้ถูกต้อง</td>
+                  <td align="center" valign="top">2.00</td>
+                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">4.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">8.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">14.00</td>
+               </tr>
+                           <tr>
+                  <td align="left" valign="top">วิเคราะห์ความต้องการทางธุรกิจและออกแบบคลาส คุณลักษณะ เมธอด และความสัมพันธ์ของวัตถุให้สอดคล้องกับโจทย์</td>
+                  <td align="center" valign="top">2.00</td>
+                  <td align="center" valign="top">2.00</td>                  <td align="center" valign="top">2.00</td>                  <td align="center" valign="top">2.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">4.00</td>                  <td align="center" valign="top">4.00</td>                  <td align="center" valign="top">16.00</td>
+               </tr>
+                           <tr>
+                  <td align="left" valign="top">พัฒนาโปรแกรม Java โดยใช้การห่อหุ้ม การสืบทอด การพ้องรูป แถวลำดับหรือคอลเลกชัน และส่วนติดต่อผู้ใช้แบบกราฟิกได้ตามข้อกำหนด</td>
+                  <td align="center" valign="top">3.00</td>
+                  <td align="center" valign="top">4.00</td>                  <td align="center" valign="top">3.00</td>                  <td align="center" valign="top">3.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">6.00</td>                  <td align="center" valign="top">16.00</td>                  <td align="center" valign="top">35.00</td>
+               </tr>
+                           <tr>
+                  <td align="left" valign="top">ออกแบบกรณีทดสอบ ตรวจหาข้อผิดพลาด และปรับปรุงโปรแกรมหรือโค้ดที่ AI เสนอ โดยใช้หลักฐานจากการทดสอบ</td>
+                  <td align="center" valign="top">2.00</td>
+                  <td align="center" valign="top">3.00</td>                  <td align="center" valign="top">2.00</td>                  <td align="center" valign="top">1.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">2.00</td>                  <td align="center" valign="top">8.00</td>                  <td align="center" valign="top">18.00</td>
+               </tr>
+                           <tr>
+                  <td align="left" valign="top">อธิบายแบบจำลอง โค้ด และผลการทดสอบด้วยภาษาไทยและศัพท์เทคนิคภาษาอังกฤษ พร้อมสื่อสารและร่วมตรวจงานกับผู้อื่นอย่างเหมาะสม</td>
+                  <td align="center" valign="top">0.00</td>
+                  <td align="center" valign="top">1.00</td>                  <td align="center" valign="top">2.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">3.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">2.00</td>                  <td align="center" valign="top">8.00</td>
+               </tr>
+                           <tr>
+                  <td align="left" valign="top">ปฏิบัติงานอย่างซื่อสัตย์ มีวินัย อ้างอิงแหล่งที่มา เปิดเผยการใช้ AI และปกป้องข้อมูลส่วนบุคคลและข้อมูลลับในการพัฒนาซอฟต์แวร์</td>
+                  <td align="center" valign="top">1.00</td>
+                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">1.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">7.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">0.00</td>                  <td align="center" valign="top">9.00</td>
+               </tr>
+                           <tr>
+                  <td align="center">รวมทั้งหมด</td>
+                  <td colspan="7">&nbsp;</td>
+                  <td align="center">100.00</td>
+               </tr>
+                     </tbody>
+      </table>
+      <pagebreak></pagebreak>
+
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">
+                  <p><strong>การให้เกรดและการตัดสินผล</strong> </p>
+               </td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>ระบบเกรด</strong> ประเมินผลจากคะแนนสะสมตลอดภาคการศึกษา รวม 100 คะแนน และตัดสินระดับผลการเรียนตามเกณฑ์ที่ได้รับความเห็นชอบจากหลักสูตร โดยแจ้งให้นักศึกษาทราบก่อนการประเมิน</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+         </tbody>
+      </table>
+      <table width="40%" border="0" align="center" cellpadding="0" cellspacing="0" class="tabGrade">
+         <thead>
+            <tr>
+               <th width="60%" scope="col">ระดับคะแนน</th>
+               <th scope="col"><strong>เกรด</strong></th>
+            </tr>
+                     </thead>
+         <tbody>
+            <tr>
+               <td align="center">80–100</td>
+               <td align="center">A</td>
+            </tr>
+                  </thead>
+         <tbody>
+            <tr>
+               <td align="center">75 ถึงน้อยกว่า 80</td>
+               <td align="center">B+</td>
+            </tr>
+                  </thead>
+         <tbody>
+            <tr>
+               <td align="center">70 ถึงน้อยกว่า 75</td>
+               <td align="center">B</td>
+            </tr>
+                  </thead>
+         <tbody>
+            <tr>
+               <td align="center">65 ถึงน้อยกว่า 70</td>
+               <td align="center">C+</td>
+            </tr>
+                  </thead>
+         <tbody>
+            <tr>
+               <td align="center">60 ถึงน้อยกว่า 65</td>
+               <td align="center">C</td>
+            </tr>
+                  </thead>
+         <tbody>
+            <tr>
+               <td align="center">55 ถึงน้อยกว่า 60</td>
+               <td align="center">D+</td>
+            </tr>
+                  </thead>
+         <tbody>
+            <tr>
+               <td align="center">50 ถึงน้อยกว่า 55</td>
+               <td align="center">D</td>
+            </tr>
+                  </thead>
+         <tbody>
+            <tr>
+               <td align="center">ต่ำกว่า 50</td>
+               <td align="center">F</td>
+            </tr>
+                  </tbody>
+      </table>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>3. การยื่นคำร้องและการอุทรณ์ผลการศึกษา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;นักศึกษาสามารถขอตรวจสอบคะแนนและรับคำชี้แจงจากอาจารย์ผู้สอน หากยังมีข้อสงสัย สามารถยื่นคำร้องพร้อมหลักฐานผ่านช่องทางที่คณะกำหนด ภายในระยะเวลาตามประกาศของมหาวิทยาลัย โดยพิจารณาตามเกณฑ์การประเมินที่แจ้งไว้ และแจ้งผลให้นักศึกษาทราบอย่างเป็นธรรม</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td colspan="3" align="center" style="height: 1mm;"></td>
+            </tr>
+         </tbody>
+      </table>
+               <pre><br clear=all style='mso-special-character:line-break;page-break-before:always'></pre>
+         </div>
+</body>
+
+
+
+
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3 หมวดที่ 6 ทรัพยากรประกอบการเรียนการสอน</title>
+   <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 18px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 18px;
+         font-weight: bold;
+      }
+
+      .tabBorder thead tr th,
+      .tabBorder tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 14px;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+   <div width="210mm" style="width: 210mm">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="center">
+                  <h2>หมวดที่ 6 <strong>ทรัพยากรประกอบการเรียนการสอน</strong></h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>1. ตำราและเอกสารหลัก</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">1. เอกสารประกอบการสอนรายวิชาการเขียนโปรแกรมเชิงวัตถุ แบบฝึกหัด และใบปฏิบัติการภาษา Java โดยอาจารย์ผู้สอน&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">2. Dev.java. Learn Java. เอกสารการเรียนรู้ภาษา Java และหลักการเขียนโปรแกรมเชิงวัตถุ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">https://dev.java/learn/&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>2. เอกสารและข้อมูลสำคัญ</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">1. Oracle. Java SE 21 API Documentation. เอกสารอ้างอิงคลาสและเมธอดภาษา Java&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">https://docs.oracle.com/en/java/javase/21/docs/api/&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">2. JUnit. User Guide. คู่มือการทดสอบโปรแกรมอัตโนมัติ&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">https://docs.junit.org/current/user-guide/&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">3. OpenJFX. Getting Started with JavaFX. คู่มือพัฒนาส่วนติดต่อผู้ใช้แบบกราฟิก&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">https://openjfx.io/openjfx-docs/&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>3. เอกสารและข้อมูลแนะนำ</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">1. Git Documentation. คู่มือการควบคุมเวอร์ชันและติดตามการเปลี่ยนแปลงโค้ด&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">https://git-scm.com/doc&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">2. ตัวอย่างโค้ด กรณีศึกษาทางธุรกิจ และแบบฝึกหัดเพิ่มเติมที่ผู้สอนเผยแพร่ผ่าน Google Classroom&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">3. แนวทางการใช้ AI ประกอบการเรียน ได้แก่ การตั้งคำถาม การตรวจสอบโค้ดด้วยเอกสารและผลทดสอบ การอ้างอิง และการบันทึกการใช้ AI ที่ผู้สอนกำหนด&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                     </tbody>
+      </table>
+               <pre><br clear=all style='mso-special-character:line-break;page-break-before:always'></pre>
+         </div>
+</body>
+
+
+
+
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3 หมวดที่ 7 การประเมินและปรับปรุงการดำเนินการของรายวิชา</title>
+   <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 18px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 18px;
+         font-weight: bold;
+      }
+
+      .tabBorder thead tr th,
+      .tabBorder tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 14px;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+   <div width="210mm" style="width: 210mm">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td width="10%" align="center">&nbsp;</td>
+               <td align="center">
+                  <h2>หมวดที่ 7 <strong>การประเมินและปรับปรุงการดำเนินการของรายวิชา</strong></h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>1. กลยุทธ์การประเมินประสิทธิผลของรายวิชาโดยนักศึกษา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">ให้นักศึกษาประเมินความเหมาะสมของเนื้อหา กิจกรรม สื่อการสอน และการประเมินผล พร้อมสะท้อนปัญหาและประโยชน์จากการใช้ AI ผ่านแบบสอบถามและการอภิปรายระหว่างเรียนและปลายภาค&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+            
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>2. กลยุทธ์การประเมินการสอน</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">วิเคราะห์ผลการประเมินการสอน ผลสัมฤทธิ์ตาม CLOs และผลงานนักศึกษา โดยพิจารณาร่วมกับความสามารถในการเขียนและอธิบายโค้ดด้วยตนเอง เพื่อระบุประเด็นที่ควรพัฒนา&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>3.  การปรับปรุงการสอน</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">นำผลการประเมินมาปรับเนื้อหา ตัวอย่างโค้ด แบบฝึกหัด และกิจกรรมให้เหมาะกับพื้นฐานนักศึกษา เพิ่มการฝึกในประเด็นที่ยังไม่เข้าใจ และปรับแนวทางใช้ AI ให้ส่งเสริมการคิดและแก้ปัญหาด้วยตนเอง&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>4. การทวนสอบมาตรฐานผลสัมฤทธิ์ของนักศึกษาในรายวิชา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">ให้ผู้รับผิดชอบรายวิชาร่วมกับผู้ที่หลักสูตรมอบหมายตรวจสอบความสอดคล้องของข้อสอบและงานกับ CLOs สุ่มตรวจผลงาน การให้คะแนน และหลักฐานการทดสอบโปรแกรมตามเกณฑ์ที่ประกาศไว้ เพื่อยืนยันความถูกต้องและเป็นธรรม&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                        <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="left"><strong>5.  การดำเนินการทบทวนและการวางแผนปรับปรุงประสิทธิผลของรายวิชา</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+                           <tr>
+                  <td align="center">&nbsp;</td>
+                  <td align="right">
+                     <table width="95%" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                           <tr>
+                              <td align="left">ทบทวนผลการดำเนินงานเมื่อสิ้นสุดภาคการศึกษา โดยใช้ผลประเมินจากนักศึกษา ผลสัมฤทธิ์ตาม CLOs และผลการทวนสอบ กำหนดประเด็นปรับปรุง ผู้รับผิดชอบ และระยะเวลาดำเนินการ พร้อมติดตามผลในการเปิดสอนครั้งถัดไป&nbsp;</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </td>
+                  <td align="center">&nbsp;</td>
+               </tr>
+                     </tbody>
+      </table>
+
+   </div>
+</body>
+
+
+
+
+
+
+<head>
+   <meta charset="UTF-8">
+   <title>มคอ.3</title>         <style>
+         @page {
+            margin: 1.0in 1.0in 1.0in 1.0in;
+         }
+
+         @page WordSection1 {
+            size: 595.45pt 841.7pt;
+            margin: 1.0in 1.0in 1.0in 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+         }
+
+         div.WordSection1 {
+            page: WordSection1;
+         }
+
+         @page WordSection2 {
+            size: 841.7pt 595.45pt;
+            mso-page-orientation: landscape;
+            margin: 1.0in 1.0in 1.0in 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+         }
+
+         div.WordSection2 {
+            page: WordSection2;
+         }
+      </style>
+
+      <style type="text/css">
+      body {
+         font-family: "TH SarabunPSK", THSarabun, Tahoma;
+         font-size: 20px;
+      }
+
+      table {
+         overflow: wrap;
+      }
+
+      h1 {
+         font-size: 32px;
+         font-weight: bold;
+      }
+
+      h2 {
+         font-size: 24px;
+         font-weight: bold;
+         margin-bottom: 0.01em;
+      }
+
+      h3 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      h4 {
+         font-size: 20px;
+         font-weight: bold;
+      }
+
+      .tabBorder thead tr th,
+      .tabBorder tbody tr td {
+         border: 0.01em solid black;
+         padding: 0.2em;
+         font-size: 20px;
+      }
+   </style>
+         <style type="text/css">
+          body{
+    font-family: "TH SarabunPSK", THSarabun;
+    font-size: 20px;
+ }
+table{
+    overflow: wrap;
+ }
+h1 {
+   font-size: 32px;
+   font-weight: bold;
+}
+h2 {
+   font-size: 24px;
+   font-weight: bold;
+   margin-bottom: 0.01em;
+}
+h3 {
+   font-size: 20px;
+   font-weight: bold;
+}
+h4 {
+   font-size: 20px;
+   font-weight: bold;
+}
+
+ div.A4_P {
+   width: 210mm;
+}
+
+div.A4_L {
+   width: 297mm;
+}
+
+.tabBorder thead tr th,  .tabBorder tbody tr td,  .tabBorder tfoot tr td {
+   border: 0.01em solid black;
+}
+td.cellMargin {
+   width: 5%;
+}
+
+table.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+
+td.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+th.border-around {
+    border-collapse: collapse;
+    border: 0.01em solid black;
+}
+ .underline {
+    border-bottom: 0.01em dotted black;
+ }
+ .top-buttom-row{
+    height:10px;
+ }
+
+ .bg_black{
+    background: black;
+ }
+ .bg_gray{
+    background: gray;
+ }
+ .border_top, .border_top td{
+    border-top: solid 0.01em black !important;
+ }
+ .border_top_bottom, .border_top_bottom td{
+    border-top: solid 0.01em black !important;
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_bottom, .border_bottom td{
+    border-bottom: solid 0.01em black !important;
+ }
+ .border_left, .border_left td{
+    border-left: solid 0.01em black !important;
+ }
+ .border_left_right, .border_left_right td{
+    border-left: solid 0.01em black !important;
+    border-right: solid 0.01em black !important;
+ }
+ .border_right, .border_right td{
+    border-right: solid 0.01em black !important;
+ }
+
+.border_no, .border_no tbody tr td, .border_no thead tr th{
+   border: none !important;
+}
+
+table.tableBorderAround {
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+div.must_same_page{
+   /* บังคับให้ เนื้อหาใน div ต้องอยู่หน้าเดียวกัน และแก้ปัญหา การย่อ font อัตโนมัต*/
+   page-break-inside: avoid;
+   
+}
+      </style>
+   </head>
+
+<body>
+         <br clear=all style='page-break-before:always;mso-break-type:section-break'>
+      <div width="297mm" style="width: 297mm" class="WordSection2">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tbody>
+            <tr>
+               <td align="left">
+                  <h2>ภาคผนวก</h2>
+               </td>
+               <td width="10%" align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="center">&nbsp;</td>
+               <td align="center">&nbsp;</td>
+            </tr>
+            <tr>
+               <td align="left" style="padding-left:20mm;"><strong>ตารางแสดงความสัมพันธ์ระหว่างผลลัพธ์การเรียนรู้ระดับรายวิชา (CLOs) และผลลัพธ์การเรียนรู้ระดับหลักสูตร (PLOs)</strong></td>
+               <td align="center">&nbsp;</td>
+            </tr>
+
+         </tbody>
+      </table>
+            <table width="100%" border="0" cellpadding="0" cellspacing="0" class="tabBorder">
+         <thead>
+            <tr>
+               <th rowspan="2" scope="col">รายวิชา 07-034-206</th>
+               <th align="center"  scope="col" style="white-space: nowrap">ผลลัพธ์การเรียนรู้ระดับหลักสูตร (PLOs)</th>
+            </tr>
+            <tr>
+               <th>&nbsp;</th>            </tr>
+         </thead>
+         <tbody>
+                           <tr>
+                  <td>&nbsp;&nbsp;&nbsp;CLO1 อธิบายหลักการเชิงวัตถุและวิเคราะห์ผลการทำงานของโปรแกรม Java ได้ถูกต้อง</td>
+                  <td>&nbsp;</td>               </tr>
+                           <tr>
+                  <td>&nbsp;&nbsp;&nbsp;CLO2 วิเคราะห์ความต้องการทางธุรกิจและออกแบบคลาส คุณลักษณะ เมธอด และความสัมพันธ์ของวัตถุให้สอดคล้องกับโจทย์</td>
+                  <td>&nbsp;</td>               </tr>
+                           <tr>
+                  <td>&nbsp;&nbsp;&nbsp;CLO3 พัฒนาโปรแกรม Java โดยใช้การห่อหุ้ม การสืบทอด การพ้องรูป แถวลำดับหรือคอลเลกชัน และส่วนติดต่อผู้ใช้แบบกราฟิกได้ตามข้อกำหนด</td>
+                  <td>&nbsp;</td>               </tr>
+                           <tr>
+                  <td>&nbsp;&nbsp;&nbsp;CLO4 ออกแบบกรณีทดสอบ ตรวจหาข้อผิดพลาด และปรับปรุงโปรแกรมหรือโค้ดที่ AI เสนอ โดยใช้หลักฐานจากการทดสอบ</td>
+                  <td>&nbsp;</td>               </tr>
+                           <tr>
+                  <td>&nbsp;&nbsp;&nbsp;CLO5 อธิบายแบบจำลอง โค้ด และผลการทดสอบด้วยภาษาไทยและศัพท์เทคนิคภาษาอังกฤษ พร้อมสื่อสารและร่วมตรวจงานกับผู้อื่นอย่างเหมาะสม</td>
+                  <td>&nbsp;</td>               </tr>
+                           <tr>
+                  <td>&nbsp;&nbsp;&nbsp;CLO6 ปฏิบัติงานอย่างซื่อสัตย์ มีวินัย อ้างอิงแหล่งที่มา เปิดเผยการใช้ AI และปกป้องข้อมูลส่วนบุคคลและข้อมูลลับในการพัฒนาซอฟต์แวร์</td>
+                  <td>&nbsp;</td>               </tr>
+                     </tbody>
+      </table>
+
+   </div>
+
+   
+      </div>
+</body>
+
+</html>

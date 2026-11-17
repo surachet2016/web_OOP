@@ -1,0 +1,490 @@
+import React, { useState } from 'react';
+import { Play, RotateCcw, Terminal, CheckCircle2, Copy, Check, Sparkles, BookOpen, Layers, Laptop, ShieldCheck, FileCode } from 'lucide-react';
+
+interface PracticalExercise {
+  id: string;
+  labNumber: number;
+  title: string;
+  description: string;
+  defaultJsCode: string;
+  defaultTsCode: string;
+  expectedOutput: string;
+  hint: string;
+}
+
+const PRACTICAL_EXERCISES: PracticalExercise[] = [
+  {
+    id: "ex1",
+    labNumber: 2,
+    title: "แล็บ 2: ระบบคำนวณและตรวจสอบราคาสินค้า",
+    description: "ทดลองสร้างฟังก์ชันคำนวณราคาสินค้าสุทธิ พร้อมดักจับเงื่อนไขราคาติดลบ",
+    defaultJsCode: `// ทดสอบภาคปฏิบัติ: Data Validation & Calculation
+function calculateNetPrice(price, qty, discountPercent = 0) {
+  if (price <= 0 || qty <= 0) {
+    throw new Error("ราคาและจำนวนสินค้าต้องมากกว่า 0");
+  }
+  const subtotal = price * qty;
+  const discount = subtotal * (discountPercent / 100);
+  const vat = (subtotal - discount) * 0.07;
+  return (subtotal - discount) + vat;
+}
+
+try {
+  console.log("ซื้อสินค้า 500 บาท จำนวน 2 ชิ้น ลด 10%:");
+  const net = calculateNetPrice(500, 2, 10);
+  console.log("ยอดสุทธิรวม VAT 7% =", net.toFixed(2), "บาท");
+} catch (err) {
+  console.error("ข้อผิดพลาด:", err.message);
+}`,
+    defaultTsCode: `// TypeScript Equivalent Syntax
+interface OrderItem {
+  price: number;
+  qty: number;
+  discountPercent?: number;
+}
+
+function calculateNetPrice(item: OrderItem): number {
+  if (item.price <= 0 || item.qty <= 0) {
+    throw new Error("ราคาและจำนวนสินค้าต้องมากกว่า 0");
+  }
+  const subtotal = item.price * item.qty;
+  const discount = subtotal * ((item.discountPercent ?? 0) / 100);
+  const vat = (subtotal - discount) * 0.07;
+  return (subtotal - discount) + vat;
+}
+
+const net = calculateNetPrice({ price: 500, qty: 2, discountPercent: 10 });
+console.log("ยอดสุทธิรวม VAT (TS) =", net.toFixed(2), "บาท");`,
+    expectedOutput: `ซื้อสินค้า 500 บาท จำนวน 2 ชิ้น ลด 10%:
+ยอดสุทธิรวม VAT 7% = 963.00 บาท`,
+    hint: "ลองแก้ไขราคาเป็น -100 เพื่อดูว่าระบบโยน Error ออกมาอย่างถูกต้องหรือไม่"
+  },
+  {
+    id: "ex2",
+    labNumber: 5,
+    title: "แล็บ 5: การสร้างคลาส BankAccount และ Encapsulation",
+    description: "ทดสอบการสร้างคลาส การซ่อนข้อมูลยอดเงิน และการป้องกันการถอนเงินเกินบัญชี",
+    defaultJsCode: `// ทดสอบภาคปฏิบัติ: Encapsulation & Class Design
+class BankAccount {
+  #balance = 0; // private field
+
+  constructor(accountNumber, initialDeposit = 0) {
+    this.accountNumber = accountNumber;
+    if (initialDeposit > 0) this.#balance = initialDeposit;
+  }
+
+  deposit(amount) {
+    if (amount <= 0) throw new Error("ยอดเงินฝากต้องมากกว่า 0");
+    this.#balance += amount;
+    console.log(\`ฝากเงินสำเร็จ +\${amount} บาท\`);
+  }
+
+  withdraw(amount) {
+    if (amount > this.#balance) {
+      console.warn("ยอดเงินคงเหลือไม่พอสำหรับการถอน!");
+      return false;
+    }
+    this.#balance -= amount;
+    console.log(\`ถอนเงินสำเร็จ -\${amount} บาท\`);
+    return true;
+  }
+
+  getBalance() {
+    return this.#balance;
+  }
+}
+
+const myAcc = new BankAccount("07-034-206", 1000);
+console.log("ยอดเงินเริ่มต้น =", myAcc.getBalance(), "บาท");
+myAcc.deposit(500);
+myAcc.withdraw(300);
+console.log("ยอดเงินคงเหลือสุทธิ =", myAcc.getBalance(), "บาท");
+console.log("ทดลองถอนเงินเกินบัญชี 2000 บาท:");
+myAcc.withdraw(2000);`,
+    defaultTsCode: `// TypeScript Class
+class BankAccount {
+  private balance: number = 0;
+
+  constructor(public readonly accountNumber: string, initialDeposit: number = 0) {
+    if (initialDeposit > 0) this.balance = initialDeposit;
+  }
+
+  public deposit(amount: number): void {
+    if (amount <= 0) throw new Error("ยอดฝากต้องมากกว่า 0");
+    this.balance += amount;
+  }
+
+  public getBalance(): number {
+    return this.balance;
+  }
+}`,
+    expectedOutput: `ยอดเงินเริ่มต้น = 1000 บาท
+ฝากเงินสำเร็จ +500 บาท
+ถอนเงินสำเร็จ -300 บาท
+ยอดเงินคงเหลือสุทธิ = 1200 บาท
+ทดลองถอนเงินเกินบัญชี 2000 บาท:
+ยอดเงินคงเหลือไม่พอสำหรับการถอน!`,
+    hint: "สังเกตว่าเราไม่สามารถเข้าถึง myAcc.#balance หรือ myAcc.balance ได้โดยตรงจากภายนอก"
+  },
+  {
+    id: "ex3",
+    labNumber: 6,
+    title: "แล็บ 6: การสืบทอดคุณสมบัติ (Inheritance & super)",
+    description: "ทดสอบการสร้างคลาสแม่ Employee และคลาสลูก Manager พร้อมเรียกใช้ super()",
+    defaultJsCode: `// ทดสอบภาคปฏิบัติ: Inheritance & super()
+class Employee {
+  constructor(name, baseSalary) {
+    this.name = name;
+    this.baseSalary = baseSalary;
+  }
+
+  getPay() {
+    return this.baseSalary;
+  }
+}
+
+class Manager extends Employee {
+  constructor(name, baseSalary, bonus) {
+    super(name, baseSalary); // ส่งค่าให้คลาสแม่
+    this.bonus = bonus;
+  }
+
+  // Override เมธอดของคลาสแม่
+  getPay() {
+    return super.getPay() + this.bonus;
+  }
+}
+
+const emp = new Employee("สมชาย", 18000);
+const mgr = new Manager("กานดา", 35000, 15000);
+
+console.log(\`พนักงาน \${emp.name} รายได้: \${emp.getPay()} บาท\`);
+console.log(\`ผู้จัดการ \${mgr.name} รายได้ (ฐาน + โบนัส): \${mgr.getPay()} บาท\`);`,
+    defaultTsCode: `// TypeScript Inheritance
+class Employee {
+  constructor(public name: string, protected baseSalary: number) {}
+  public getPay(): number { return this.baseSalary; }
+}
+
+class Manager extends Employee {
+  constructor(name: string, baseSalary: number, public bonus: number) {
+    super(name, baseSalary);
+  }
+  public override getPay(): number {
+    return super.getPay() + this.bonus;
+  }
+}`,
+    expectedOutput: `พนักงาน สมชาย รายได้: 18000 บาท
+ผู้จัดการ กานดา รายได้ (ฐาน + โบนัส): 50000 บาท`,
+    hint: "คลาสลูกสามารถเพิ่มคุณสมบัติและพฤติกรรมเฉพาะตัวได้โดยยังคงใช้โครงสร้างเดิมของแม่"
+  },
+  {
+    id: "ex4",
+    labNumber: 7,
+    title: "แล็บ 7: การพ้องรูป (Polymorphism) ในระบบชำระเงิน",
+    description: "ทดสอบการเรียกใช้เมธอด pay() แบบ Polymorphic ผ่านอาร์เรย์ของช่องทางชำระเงินต่างๆ",
+    defaultJsCode: `// ทดสอบภาคปฏิบัติ: Polymorphism
+class PromptPay {
+  constructor(phone) { this.phone = phone; }
+  pay(amount) {
+    console.log(\`[PromptPay \${this.phone}] ชำระสำเร็จ: \${amount} บาท\`);
+    return true;
+  }
+}
+
+class CreditCard {
+  constructor(cardNo) { this.cardNo = cardNo; }
+  pay(amount) {
+    console.log(\`[บัตรเครดิต \${this.cardNo}] ชำระสำเร็จ: \${amount} บาท\`);
+    return true;
+  }
+}
+
+// ฟังก์ชัน Checkout ไม่ต้องสนว่าช่องทางใด ทำตามสัญญาเดียวกัน
+function processCheckout(paymentGateway, total) {
+  paymentGateway.pay(total);
+}
+
+const pp = new PromptPay("081-897-2515");
+const cc = new CreditCard("4111-xxxx-xxxx-1234");
+
+console.log("=== จำลองการจ่ายเงินผ่าน Polymorphism ===");
+processCheckout(pp, 500);
+processCheckout(cc, 1250);`,
+    defaultTsCode: `// TypeScript Interface Contract
+interface PaymentGateway {
+  pay(amount: number): boolean;
+}
+
+class PromptPay implements PaymentGateway {
+  constructor(public phone: string) {}
+  public pay(amount: number): boolean { return true; }
+}`,
+    expectedOutput: `=== จำลองการจ่ายเงินผ่าน Polymorphism ===
+[PromptPay 081-897-2515] ชำระสำเร็จ: 500 บาท
+[บัตรเครดิต 4111-xxxx-xxxx-1234] ชำระสำเร็จ: 1250 บาท`,
+    hint: "กระบวนการ Checkout ไม่ต้องมีคำสั่ง if-else ดักประเภท gateway เลยแม้แต่น้อย"
+  }
+];
+
+export const PracticalHub: React.FC = () => {
+  const [selectedEx, setSelectedEx] = useState<PracticalExercise>(PRACTICAL_EXERCISES[0]);
+  const [code, setCode] = useState<string>(PRACTICAL_EXERCISES[0].defaultJsCode);
+  const [activeCodeLang, setActiveCodeLang] = useState<'js' | 'ts'>('js');
+  const [consoleOutput, setConsoleOutput] = useState<string[]>([]);
+  const [isRunning, setIsRunning] = useState<boolean>(false);
+  const [hasError, setHasError] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
+
+  const handleSelectExercise = (ex: PracticalExercise) => {
+    setSelectedEx(ex);
+    setCode(activeCodeLang === 'js' ? ex.defaultJsCode : ex.defaultTsCode);
+    setConsoleOutput([]);
+    setHasError(false);
+  };
+
+  const handleLangSwitch = (lang: 'js' | 'ts') => {
+    setActiveCodeLang(lang);
+    setCode(lang === 'js' ? selectedEx.defaultJsCode : selectedEx.defaultTsCode);
+  };
+
+  const runCodeInSandbox = () => {
+    setIsRunning(true);
+    setHasError(false);
+    const logs: string[] = [];
+
+    // Custom console wrapper
+    const customConsole = {
+      log: (...args: any[]) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')),
+      warn: (...args: any[]) => logs.push('[WARN] ' + args.join(' ')),
+      error: (...args: any[]) => logs.push('[ERROR] ' + args.join(' ')),
+      info: (...args: any[]) => logs.push('[INFO] ' + args.join(' ')),
+    };
+
+    try {
+      // Execute in isolated function context
+      const runFn = new Function('console', code);
+      runFn(customConsole);
+      setConsoleOutput(logs.length > 0 ? logs : ["(โปรแกรมทำงานสำเร็จ ไม่มีการแสดงผลผ่าน console.log)"]);
+    } catch (err: any) {
+      setHasError(true);
+      setConsoleOutput([`[Runtime Exception] ${err.name}: ${err.message}`]);
+    } finally {
+      setIsRunning(false);
+    }
+  };
+
+  const resetCode = () => {
+    setCode(activeCodeLang === 'js' ? selectedEx.defaultJsCode : selectedEx.defaultTsCode);
+    setConsoleOutput([]);
+    setHasError(false);
+  };
+
+  const handleCopyCode = () => {
+    navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <section id="practical" className="py-14 bg-slate-900 text-white border-b border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2">
+            <Laptop className="w-3.5 h-3.5" />
+            <span>Practical Live Sandbox & Lab Workflow</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            ศูนย์ฝึกภาคปฏิบัติ (Hands-on OOP Playground)
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+            ห้องทดลองฝึกเขียนและรันโค้ดจริงบนหน้าเว็บทันที พร้อมคู่มือและกระบวนการทำงานในห้องแล็บคอมพิวเตอร์ FMS504 (30 ชั่วโมงปฏิบัติการ)
+          </p>
+        </div>
+
+        {/* 5-Step Lab Workflow Pipeline */}
+        <div className="bg-slate-950 rounded-2xl p-6 border border-slate-800 shadow-xl mb-10">
+          <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <span>กระบวนการปฏิบัติการ 5 ขั้นตอนในห้องแล็บ FMS504 (Lab Workflow)</span>
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="font-mono text-emerald-400 font-bold block mb-1">01. Setup & Read</span>
+              <strong className="text-white block mb-1">อ่านโจทย์ใบงาน</strong>
+              <span className="text-slate-400">ดาวน์โหลดใบงาน ทำความเข้าใจโจทย์ และ Clone Repository</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="font-mono text-blue-400 font-bold block mb-1">02. OOP Design</span>
+              <strong className="text-white block mb-1">ออกแบบคลาส</strong>
+              <span className="text-slate-400">ร่าง Class Diagram และกำหนด Interface / Type ให้รัดกุม</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="font-mono text-purple-400 font-bold block mb-1">03. Live Coding</span>
+              <strong className="text-white block mb-1">ลงมือเขียนโค้ด</strong>
+              <span className="text-slate-400">เขียนโค้ด TS รันด้วยคำสั่ง `npx tsx file.ts` ตรวจผลลัพธ์</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="font-mono text-amber-400 font-bold block mb-1">04. Automated Test</span>
+              <strong className="text-white block mb-1">รัน Vitest</strong>
+              <span className="text-slate-400">รัน `npx vitest` ให้ชุดทดสอบผ่าน 100% (แถบสีเขียว)</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="font-mono text-rose-400 font-bold block mb-1">05. Push & Ethics</span>
+              <strong className="text-white block mb-1">ส่งงาน & AI Log</strong>
+              <span className="text-slate-400">Push ขึ้น GitHub และแนบตาราง AI Disclosure Log สมบูรณ์</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Live Playground Container */}
+        <div className="bg-slate-950 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden">
+          {/* Top Bar: Exercises Selector & Controls */}
+          <div className="p-4 sm:p-5 bg-slate-900/90 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider block mb-0.5">
+                เลือกโจทย์ฝึกภาคปฏิบัติ (Pre-loaded Lab Exercises)
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                {PRACTICAL_EXERCISES.map((ex) => (
+                  <button
+                    key={ex.id}
+                    onClick={() => handleSelectExercise(ex)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                      selectedEx.id === ex.id
+                        ? 'bg-emerald-600 text-white shadow'
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    }`}
+                  >
+                    {ex.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Language & Action Controls */}
+            <div className="flex items-center gap-2 self-start lg:self-center">
+              <div className="flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800">
+                <button
+                  onClick={() => handleLangSwitch('js')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    activeCodeLang === 'js' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  JavaScript (รันสด)
+                </button>
+                <button
+                  onClick={() => handleLangSwitch('ts')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    activeCodeLang === 'ts' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  TypeScript (Syntax)
+                </button>
+              </div>
+
+              <button
+                onClick={resetCode}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition"
+                title="รีเซ็ตโค้ดเริ่มต้น"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={handleCopyCode}
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition"
+                title="คัดลอกโค้ด"
+              >
+                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+              </button>
+
+              <button
+                onClick={runCodeInSandbox}
+                disabled={isRunning}
+                className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/30 transition transform active:scale-95"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>รันโค้ดทันที (Run)</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Description & Hint Banner */}
+          <div className="px-5 py-3 bg-slate-900/50 border-b border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <strong className="text-white">คำอธิบายโจทย์:</strong> {selectedEx.description}
+            </div>
+            <div className="text-amber-300 italic shrink-0">
+              💡 {selectedEx.hint}
+            </div>
+          </div>
+
+          {/* Editor & Console Split View */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[400px]">
+            {/* Left: Code Editor Area */}
+            <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col">
+              <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>📝 แก้ไขโค้ดและทดสอบตรรกะ:</span>
+                <span className="text-brand-400">{activeCodeLang === 'js' ? 'executable: main.js' : 'definition: main.ts'}</span>
+              </div>
+              <textarea
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                className="w-full flex-1 p-4 bg-slate-950 font-mono text-xs sm:text-sm text-slate-200 resize-none focus:outline-none focus:ring-1 focus:ring-brand-500 leading-relaxed min-h-[350px]"
+                spellCheck={false}
+              />
+            </div>
+
+            {/* Right: Output Console Area */}
+            <div className="lg:col-span-5 bg-slate-950 flex flex-col">
+              <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span className="flex items-center gap-1.5">
+                  <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>คอนโซลแสดงผล (Terminal Output):</span>
+                </span>
+                <button
+                  onClick={() => setConsoleOutput([])}
+                  className="hover:text-white transition"
+                >
+                  ล้างคอนโซล
+                </button>
+              </div>
+
+              <div className="p-4 flex-1 font-mono text-xs overflow-y-auto max-h-[400px] space-y-1">
+                {consoleOutput.length === 0 ? (
+                  <div className="text-slate-600 italic py-10 text-center">
+                    กดปุ่ม <span className="text-emerald-400 font-bold">"▶️ รันโค้ดทันที (Run)"</span> เพื่อดูผลลัพธ์การทำงานของโปรแกรม
+                  </div>
+                ) : (
+                  consoleOutput.map((line, idx) => (
+                    <div
+                      key={idx}
+                      className={
+                        hasError || line.includes('[ERROR]') || line.includes('[Runtime Exception]')
+                          ? 'text-rose-400'
+                          : line.includes('[WARN]')
+                          ? 'text-amber-400'
+                          : 'text-emerald-300'
+                      }
+                    >
+                      {line}
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Expected Output Reference */}
+              <div className="p-3 bg-slate-900 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                <span className="font-bold text-slate-300 block mb-0.5">ผลลัพธ์ที่คาดหวังตามโจทย์ (Expected Output):</span>
+                <pre className="text-slate-400 whitespace-pre-wrap">{selectedEx.expectedOutput}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
