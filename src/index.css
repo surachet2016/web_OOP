@@ -6,9 +6,13 @@
   html {
     scroll-behavior: smooth;
   }
+
+  body {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
 }
 
-/* Custom scrollbars */
+/* Custom scrollbars - Day & Night Mode */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -22,4 +26,204 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ==========================================================================
+   Night Mode (Dark Theme) Semantic Surface, Text & Border CSS
+   Uses low-specificity html.dark :where(...) so explicit Tailwind `dark:*`
+   utilities and `.theme-keep` subtrees always retain full precedence.
+   ========================================================================== */
+
+/* Light Surfaces -> Dark Surfaces */
+html.dark :where(.bg-white:not(.theme-keep):not(.theme-keep *)) {
+  background-color: #0f172a;
+}
+html.dark :where(.bg-white\/95:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(15, 23, 42, 0.95);
+}
+html.dark :where(.bg-white\/90:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(15, 23, 42, 0.9);
+}
+html.dark :where(.bg-slate-50:not(.theme-keep):not(.theme-keep *)) {
+  background-color: #0b1220;
+}
+html.dark :where(.bg-slate-50\/80:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(15, 23, 42, 0.8);
+}
+html.dark :where(.bg-slate-100:not(.theme-keep):not(.theme-keep *)) {
+  background-color: #1e293b;
+}
+html.dark :where(.bg-slate-200:not(.theme-keep):not(.theme-keep *)) {
+  background-color: #334155;
+}
+html.dark :where(.bg-slate-200\/60:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(51, 65, 85, 0.6);
+}
+
+/* Soft Tinted Badges & Callout Surfaces -> Translucent Night Tints */
+html.dark :where(.bg-brand-50:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-brand-50\/50:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-brand-50\/70:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-brand-100:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(14, 140, 233, 0.16);
+}
+
+html.dark :where(.bg-emerald-50:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-emerald-50\/60:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-emerald-50\/70:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-emerald-100:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+html.dark :where(.bg-indigo-50:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-indigo-50\/80:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-indigo-100:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(99, 102, 241, 0.18);
+}
+
+html.dark :where(.bg-purple-50:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-purple-50\/60:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-purple-50\/80:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(168, 85, 247, 0.16);
+}
+
+html.dark :where(.bg-amber-50:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-amber-50\/70:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-amber-100:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(245, 158, 11, 0.16);
+}
+
+html.dark :where(.bg-blue-50\/80:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-blue-100:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(59, 130, 246, 0.18);
+}
+
+html.dark :where(.bg-rose-50:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-rose-50\/70:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.bg-rose-100:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(244, 63, 94, 0.16);
+}
+
+/* Dark Slate Text -> High-Contrast Light Text (keep .text-slate-950 untouched) */
+html.dark :where(.text-slate-900:not(.theme-keep):not(.theme-keep *)) {
+  color: #f8fafc;
+}
+html.dark :where(.text-slate-800:not(.theme-keep):not(.theme-keep *)) {
+  color: #f1f5f9;
+}
+html.dark :where(.text-slate-700:not(.theme-keep):not(.theme-keep *)) {
+  color: #e2e8f0;
+}
+html.dark :where(.text-slate-600:not(.theme-keep):not(.theme-keep *)) {
+  color: #cbd5e1;
+}
+html.dark :where(.text-slate-500:not(.theme-keep):not(.theme-keep *)) {
+  color: #94a3b8;
+}
+
+/* Pastel & Semantic Text Colors -> Brighter Night-Legible Hues */
+html.dark :where(.text-brand-700:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-brand-800:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-brand-900:not(.theme-keep):not(.theme-keep *)) {
+  color: #7cc7fb;
+}
+
+html.dark :where(.text-emerald-700:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-emerald-800:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-emerald-900:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-emerald-950:not(.theme-keep):not(.theme-keep *)) {
+  color: #6ee7b7;
+}
+
+html.dark :where(.text-indigo-700:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-indigo-800:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-indigo-900:not(.theme-keep):not(.theme-keep *)) {
+  color: #a5b4fc;
+}
+
+html.dark :where(.text-purple-700:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-purple-800:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-purple-900:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-purple-950:not(.theme-keep):not(.theme-keep *)) {
+  color: #d8b4fe;
+}
+
+html.dark :where(.text-amber-600:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-amber-700:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-amber-800:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-amber-900:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-amber-950:not(.theme-keep):not(.theme-keep *)) {
+  color: #fcd34d;
+}
+
+html.dark :where(.text-blue-600:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-blue-700:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-blue-800:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-blue-900:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-blue-950:not(.theme-keep):not(.theme-keep *)) {
+  color: #93c5fd;
+}
+
+html.dark :where(.text-rose-700:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-rose-900:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.text-rose-950:not(.theme-keep):not(.theme-keep *)) {
+  color: #fda4af;
+}
+
+/* Light Borders -> Dark Borders */
+html.dark :where(.border-slate-100:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.border-slate-200:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.border-slate-200\/80:not(.theme-keep):not(.theme-keep *)) {
+  border-color: #1e293b;
+}
+html.dark :where(.border-slate-300:not(.theme-keep):not(.theme-keep *)) {
+  border-color: #334155;
+}
+html.dark :where(.border-brand-200:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.border-brand-300:not(.theme-keep):not(.theme-keep *)) {
+  border-color: rgba(56, 168, 247, 0.35);
+}
+html.dark :where(.border-emerald-200:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.border-emerald-200\/80:not(.theme-keep):not(.theme-keep *)) {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+html.dark :where(.border-indigo-200:not(.theme-keep):not(.theme-keep *)) {
+  border-color: rgba(99, 102, 241, 0.35);
+}
+html.dark :where(.border-purple-200:not(.theme-keep):not(.theme-keep *)),
+html.dark :where(.border-purple-200\/80:not(.theme-keep):not(.theme-keep *)) {
+  border-color: rgba(168, 85, 247, 0.35);
+}
+html.dark :where(.border-amber-200:not(.theme-keep):not(.theme-keep *)) {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+html.dark :where(.border-blue-200:not(.theme-keep):not(.theme-keep *)) {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+html.dark :where(.border-rose-200:not(.theme-keep):not(.theme-keep *)) {
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+/* Interactive Light Hover States -> Dark Hover States */
+html.dark :where(.hover\:bg-white:hover:not(.theme-keep):not(.theme-keep *)) {
+  background-color: #1e293b;
+}
+html.dark :where(.hover\:bg-slate-50:hover:not(.theme-keep):not(.theme-keep *)) {
+  background-color: #1e293b;
+}
+html.dark :where(.hover\:bg-slate-100:hover:not(.theme-keep):not(.theme-keep *)) {
+  background-color: #334155;
+}
+html.dark :where(.hover\:bg-brand-50:hover:not(.theme-keep):not(.theme-keep *)) {
+  background-color: rgba(14, 140, 233, 0.22);
 }

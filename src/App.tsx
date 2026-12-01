@@ -45,7 +45,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 font-sans">
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200">
       <Navbar activeSection={activeSection} setActiveSection={setActiveSection} />
       <main>
         <HeroSection />

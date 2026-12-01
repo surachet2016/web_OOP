@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ProjectTopic } from '../data/projectTopicsData';
 import { X, CheckCircle2, ShieldCheck, Layers, Award, Users, BookOpen, Terminal, Sparkles, Printer } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 interface ProjectTopicModalProps {
   topic: ProjectTopic | null;
@@ -30,6 +31,7 @@ export const ProjectTopicModal: React.FC<ProjectTopicModalProps> = ({ topic, onC
           </div>
 
           <div className="flex items-center space-x-2">
+            <ThemeToggle variant="dark-surface" />
             <button
               onClick={() => window.print()}
               className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"

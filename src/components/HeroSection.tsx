@@ -4,11 +4,11 @@ import { BookOpen, MapPin, Calendar, Clock, UserCheck, ShieldCheck, Sparkles, Te
 
 export const HeroSection: React.FC = () => {
   return (
-    <div id="hero" className="relative overflow-hidden bg-gradient-to-b from-brand-50/60 via-white to-slate-50 pt-10 pb-16 border-b border-slate-200">
+    <div id="hero" className="relative overflow-hidden bg-gradient-to-b from-brand-50/60 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-10 pb-16 border-b border-slate-200 dark:border-slate-800 transition-colors">
       {/* Background Decorative Blobs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 pointer-events-none overflow-hidden opacity-30">
-        <div className="absolute -top-10 left-10 w-72 h-72 bg-brand-400 rounded-full blur-3xl mix-blend-multiply filter"></div>
-        <div className="absolute top-10 right-10 w-80 h-80 bg-indigo-400 rounded-full blur-3xl mix-blend-multiply filter"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 pointer-events-none overflow-hidden opacity-30 dark:opacity-20">
+        <div className="absolute -top-10 left-10 w-72 h-72 bg-brand-400 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen filter"></div>
+        <div className="absolute top-10 right-10 w-80 h-80 bg-indigo-400 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen filter"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

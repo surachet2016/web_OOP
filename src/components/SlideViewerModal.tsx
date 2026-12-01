@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { ChapterSlides, SlideItem } from '../data/slidesData';
 import { X, ChevronLeft, ChevronRight, Maximize2, Minimize2, Copy, Check, Terminal, Lightbulb, ArrowLeft } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { ThemeToggle } from './ThemeToggle';
 
 interface SlideViewerModalProps {
   chapter: ChapterSlides | null;
@@ -16,14 +18,18 @@ const clampFontScale = (value: number): number => {
   return Number(clamped.toFixed(1));
 };
 
-const renderInlineCode = (text: string): React.ReactNode => {
+const renderInlineCode = (text: string, isDark: boolean): React.ReactNode => {
   const parts = text.split(/(`[^`]+`)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
       return (
         <code
           key={idx}
-          className="px-2 py-0.5 mx-0.5 rounded-md bg-slate-800/90 text-brand-300 font-mono text-[0.9em] border border-slate-700/80"
+          className={`px-2 py-0.5 mx-0.5 rounded-md font-mono text-[0.9em] border ${
+            isDark
+              ? 'bg-slate-800/90 text-brand-300 border-slate-700/80'
+              : 'bg-slate-200/80 text-brand-800 border-slate-300'
+          }`}
         >
           {part.slice(1, -1)}
         </code>
@@ -34,6 +40,9 @@ const renderInlineCode = (text: string): React.ReactNode => {
 };
 
 export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onClose }) => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
   const [codeTab, setCodeTab] = useState<'ts' | 'js'>('ts');
   const [copied, setCopied] = useState<boolean>(false);
@@ -133,9 +142,13 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
   };
 
   return (
-    <div className="fixed inset-0 z-50 w-screen h-screen bg-slate-950 text-white flex flex-col overflow-hidden">
+    <div
+      className={`theme-keep fixed inset-0 z-50 w-screen h-screen flex flex-col overflow-hidden transition-colors duration-200 ${
+        isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'
+      }`}
+    >
       {/* Top Progress Bar */}
-      <div className="w-full bg-slate-800/80 h-1.5 shrink-0">
+      <div className={`w-full h-1.5 shrink-0 ${isDark ? 'bg-slate-800/80' : 'bg-slate-200'}`}>
         <div
           className="bg-gradient-to-r from-brand-500 via-indigo-500 to-purple-500 h-1.5 transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
@@ -143,26 +156,44 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
       </div>
 
       {/* Top Presentation Bar */}
-      <header className="h-12 sm:h-14 px-4 sm:px-6 border-b border-slate-800 bg-slate-950 flex items-center justify-between shrink-0 select-none">
+      <header
+        className={`h-12 sm:h-14 px-4 sm:px-6 border-b flex items-center justify-between shrink-0 select-none transition-colors ${
+          isDark ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-white/95'
+        }`}
+      >
         {/* Left: Chapter & Slide Counter */}
         <div className="flex items-center space-x-3 sm:space-x-4">
           <button
             onClick={onClose}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs sm:text-sm font-semibold transition"
+            className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition ${
+              isDark
+                ? 'bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-800'
+                : 'bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border-slate-200'
+            }`}
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="hidden sm:inline">ออกจากสไลด์</span>
           </button>
 
           <div className="flex items-center space-x-2">
-            <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-600/30 text-brand-300 border border-brand-500/30 whitespace-nowrap">
+            <span
+              className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg border whitespace-nowrap ${
+                isDark
+                  ? 'bg-brand-600/30 text-brand-300 border-brand-500/30'
+                  : 'bg-brand-50 text-brand-700 border-brand-200'
+              }`}
+            >
               บทที่ {chapter.chapterNumber}
             </span>
             <div className="hidden md:block">
-              <h2 className="text-sm font-bold text-white truncate max-w-md lg:max-w-xl">
+              <h2
+                className={`text-sm font-bold truncate max-w-md lg:max-w-xl ${
+                  isDark ? 'text-white' : 'text-slate-900'
+                }`}
+              >
                 {chapter.titleTh}
               </h2>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                 {chapter.weekRange}
               </span>
             </div>
@@ -170,42 +201,62 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
         </div>
 
         {/* Center: Slide indicator */}
-        <div className="flex items-center space-x-2 bg-slate-900 px-3 py-1 rounded-xl border border-slate-800 text-xs sm:text-sm font-mono font-bold">
-          <span className="text-brand-400">{currentSlideIndex + 1}</span>
-          <span className="text-slate-600">/</span>
-          <span className="text-slate-400">{chapter.slides.length}</span>
+        <div
+          className={`flex items-center space-x-2 px-3 py-1 rounded-xl border text-xs sm:text-sm font-mono font-bold ${
+            isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
+          }`}
+        >
+          <span className={isDark ? 'text-brand-400' : 'text-brand-600'}>{currentSlideIndex + 1}</span>
+          <span className={isDark ? 'text-slate-600' : 'text-slate-400'}>/</span>
+          <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>{chapter.slides.length}</span>
         </div>
 
         {/* Right: Controls & Exit */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1.5 sm:space-x-2">
           {currentSlide.instructorNote && (
             <button
               onClick={() => setShowNotes(!showNotes)}
-              className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border ${
+              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition border ${
                 showNotes
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-sm'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border-slate-800'
+                  ? isDark
+                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-sm'
+                    : 'bg-amber-100 text-amber-900 border-amber-300 shadow-sm'
+                  : isDark
+                  ? 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border-slate-800'
+                  : 'bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 border-slate-200'
               }`}
               title="คำแนะนำสำหรับผู้สอนและนักศึกษา"
             >
-              <Lightbulb className="w-4 h-4 text-amber-400" />
+              <Lightbulb className={`w-4 h-4 ${isDark ? 'text-amber-400' : 'text-amber-600'}`} />
               <span className="hidden sm:inline">ข้อแนะนำ</span>
             </button>
           )}
 
           {/* Font Scale Zoom Controls */}
-          <div className="flex items-center bg-slate-900 rounded-xl border border-slate-800 p-0.5">
+          <div
+            className={`flex items-center rounded-xl border p-0.5 ${
+              isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
+            }`}
+          >
             <button
               onClick={() => setFontScale(prev => clampFontScale(prev - 0.1))}
               disabled={fontScale <= MIN_FONT_SCALE}
-              className="px-2 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition"
+              className={`px-2 py-1 rounded-lg text-xs font-bold disabled:opacity-30 disabled:cursor-not-allowed transition ${
+                isDark
+                  ? 'text-slate-300 hover:text-white hover:bg-slate-800'
+                  : 'text-slate-700 hover:text-slate-950 hover:bg-white'
+              }`}
               title="ลดขนาดตัวอักษร (-)"
             >
               A-
             </button>
             <button
               onClick={() => setFontScale(1)}
-              className="px-2 py-1 rounded-lg text-xs font-mono font-bold text-brand-300 hover:text-white hover:bg-slate-800 transition min-w-[3rem] text-center"
+              className={`px-2 py-1 rounded-lg text-xs font-mono font-bold transition min-w-[3rem] text-center ${
+                isDark
+                  ? 'text-brand-300 hover:text-white hover:bg-slate-800'
+                  : 'text-brand-700 hover:text-slate-950 hover:bg-white'
+              }`}
               title="รีเซ็ตขนาดตัวอักษรเป็น 100% (กด 0)"
             >
               {Math.round(fontScale * 100)}%
@@ -213,16 +264,27 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
             <button
               onClick={() => setFontScale(prev => clampFontScale(prev + 0.1))}
               disabled={fontScale >= MAX_FONT_SCALE}
-              className="px-2 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed transition"
+              className={`px-2 py-1 rounded-lg text-xs font-bold disabled:opacity-30 disabled:cursor-not-allowed transition ${
+                isDark
+                  ? 'text-slate-300 hover:text-white hover:bg-slate-800'
+                  : 'text-slate-700 hover:text-slate-950 hover:bg-white'
+              }`}
               title="เพิ่มขนาดตัวอักษร (+)"
             >
               A+
             </button>
           </div>
 
+          {/* Day/Night Mode Switcher */}
+          <ThemeToggle variant={isDark ? 'dark-surface' : 'auto'} />
+
           <button
             onClick={toggleNativeFullscreen}
-            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition"
+            className={`p-2 rounded-xl border transition ${
+              isDark
+                ? 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border-slate-800'
+                : 'bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 border-slate-200'
+            }`}
             title={isNativeFullscreen ? "ออกจากโหมดเต็มจอเบราว์เซอร์ (F)" : "โหมดเต็มจอเบราว์เซอร์ (F หรือ F11)"}
           >
             {isNativeFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -230,7 +292,11 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-900 hover:bg-rose-600 text-slate-400 hover:text-white border border-slate-800 hover:border-rose-600 transition"
+            className={`p-2 rounded-xl border hover:bg-rose-600 hover:text-white hover:border-rose-600 transition ${
+              isDark
+                ? 'bg-slate-900 text-slate-400 border-slate-800'
+                : 'bg-slate-100 text-slate-600 border-slate-200'
+            }`}
             title="ปิดสไลด์ (Esc)"
           >
             <X className="w-4 h-4" />
@@ -239,19 +305,33 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
       </header>
 
       {/* Main Slide Canvas (Fullscreen Presentation Area) */}
-      <main className="flex-1 overflow-y-auto px-5 sm:px-10 lg:px-14 xl:px-16 py-5 sm:py-7 flex flex-col justify-between bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 select-text">
+      <main
+        className={`flex-1 overflow-y-auto px-5 sm:px-10 lg:px-14 xl:px-16 py-5 sm:py-7 flex flex-col justify-between select-text transition-colors ${
+          isDark
+            ? 'bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950'
+            : 'bg-gradient-to-b from-white via-slate-50 to-slate-100'
+        }`}
+      >
         <div className="w-full max-w-[1800px] mx-auto my-auto">
           {/* Slide Title Header */}
-          <div className="mb-6 lg:mb-8 pb-4 border-b border-slate-800/80">
+          <div
+            className={`mb-6 lg:mb-8 pb-4 border-b ${
+              isDark ? 'border-slate-800/80' : 'border-slate-200'
+            }`}
+          >
             <h1
-              className="font-extrabold text-white tracking-tight leading-tight"
+              className={`font-extrabold tracking-tight leading-tight ${
+                isDark ? 'text-white' : 'text-slate-900'
+              }`}
               style={{ fontSize: `calc(clamp(1.85rem, 3.2vw, 3.5rem) * ${fontScale})` }}
             >
               {currentSlide.title}
             </h1>
             {currentSlide.subtitle && (
               <p
-                className="text-brand-300 mt-2.5 font-semibold leading-snug"
+                className={`mt-2.5 font-semibold leading-snug ${
+                  isDark ? 'text-brand-300' : 'text-brand-700'
+                }`}
                 style={{ fontSize: `calc(clamp(1.15rem, 1.8vw, 2rem) * ${fontScale})` }}
               >
                 {currentSlide.subtitle}
@@ -268,15 +348,23 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
                   {currentSlide.bullets.map((bullet, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-4 text-slate-100 leading-relaxed"
+                      className={`flex items-start gap-4 leading-relaxed ${
+                        isDark ? 'text-slate-100' : 'text-slate-800'
+                      }`}
                       style={{
                         fontSize: currentSlide.hasCode
                           ? `calc(clamp(1.1rem, 1.45vw, 1.7rem) * ${fontScale})`
                           : `calc(clamp(1.25rem, 2.0vw, 2.25rem) * ${fontScale})`
                       }}
                     >
-                      <span className="w-3 h-3 lg:w-3.5 lg:h-3.5 rounded-full bg-brand-400 shrink-0 mt-[0.55em] shadow-sm shadow-brand-400/50"></span>
-                      <span>{renderInlineCode(bullet)}</span>
+                      <span
+                        className={`w-3 h-3 lg:w-3.5 lg:h-3.5 rounded-full shrink-0 mt-[0.55em] shadow-sm ${
+                          isDark
+                            ? 'bg-brand-400 shadow-brand-400/50'
+                            : 'bg-brand-600 shadow-brand-600/30'
+                        }`}
+                      ></span>
+                      <span>{renderInlineCode(bullet, isDark)}</span>
                     </li>
                   ))}
                 </ul>
@@ -285,7 +373,11 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
               {/* Optional Diagram Box */}
               {currentSlide.diagramMermaid && (
                 <div
-                  className="mt-6 p-5 sm:p-6 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-brand-200 whitespace-pre-wrap leading-relaxed shadow-inner overflow-x-auto"
+                  className={`mt-6 p-5 sm:p-6 rounded-2xl border font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto ${
+                    isDark
+                      ? 'bg-slate-950 border-slate-800 text-brand-200 shadow-inner'
+                      : 'bg-slate-100 border-slate-300 text-brand-900 shadow-sm'
+                  }`}
                   style={{ fontSize: `calc(clamp(0.9rem, 1.1vw, 1.3rem) * ${fontScale})` }}
                 >
                   {currentSlide.diagramMermaid}
@@ -295,21 +387,31 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
               {/* Instructor Notes Card if active */}
               {showNotes && currentSlide.instructorNote && (
                 <div
-                  className="mt-5 p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 flex items-start gap-3.5 leading-relaxed"
+                  className={`mt-5 p-5 rounded-xl border flex items-start gap-3.5 leading-relaxed ${
+                    isDark
+                      ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                      : 'bg-amber-50 border-amber-300 text-amber-950 shadow-sm'
+                  }`}
                   style={{ fontSize: `calc(clamp(0.95rem, 1.15vw, 1.35rem) * ${fontScale})` }}
                 >
-                  <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
+                  <Lightbulb className={`w-6 h-6 shrink-0 mt-0.5 ${isDark ? 'text-amber-400' : 'text-amber-600'}`} />
                   <div>
-                    <strong className="text-amber-300 block mb-1">💡 คำแนะนำสำหรับผู้สอน:</strong>
+                    <strong className={`block mb-1 ${isDark ? 'text-amber-300' : 'text-amber-900'}`}>
+                      💡 คำแนะนำสำหรับผู้สอน:
+                    </strong>
                     <span>{currentSlide.instructorNote}</span>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Code Column (If Slide has code) */}
+            {/* Code Column (If Slide has code - keep high-contrast dark editor card on both themes) */}
             {currentSlide.hasCode && (
-              <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-2xl flex flex-col">
+              <div
+                className={`lg:col-span-7 rounded-2xl border bg-slate-950 overflow-hidden flex flex-col ${
+                  isDark ? 'border-slate-800 shadow-2xl' : 'border-slate-300 shadow-lg'
+                }`}
+              >
                 {/* Code Tabs Header */}
                 <div className="flex items-center justify-between px-5 py-3 bg-slate-900 border-b border-slate-800">
                   <div className="flex items-center space-x-2.5">
@@ -371,15 +473,23 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
       </main>
 
       {/* Bottom Fullscreen Presentation Dock */}
-      <footer className="h-14 sm:h-16 px-4 sm:px-6 border-t border-slate-800 bg-slate-950 flex items-center justify-between shrink-0 select-none">
+      <footer
+        className={`h-14 sm:h-16 px-4 sm:px-6 border-t flex items-center justify-between shrink-0 select-none transition-colors ${
+          isDark ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-white/95'
+        }`}
+      >
         {/* Prev Slide Button */}
         <button
           onClick={() => setCurrentSlideIndex(prev => Math.max(prev - 1, 0))}
           disabled={currentSlideIndex === 0}
-          className={`flex items-center space-x-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+          className={`flex items-center space-x-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border ${
             currentSlideIndex === 0
-              ? 'opacity-30 cursor-not-allowed bg-slate-900 text-slate-600 border border-slate-800'
-              : 'bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 hover:border-slate-600'
+              ? isDark
+                ? 'opacity-30 cursor-not-allowed bg-slate-900 text-slate-600 border-slate-800'
+                : 'opacity-40 cursor-not-allowed bg-slate-100 text-slate-400 border-slate-200'
+              : isDark
+              ? 'bg-slate-900 hover:bg-slate-800 text-white border-slate-700 hover:border-slate-600'
+              : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
           }`}
         >
           <ChevronLeft className="w-5 h-5" />
@@ -395,7 +505,9 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
               className={`transition-all duration-200 rounded-lg text-xs font-mono font-bold flex items-center justify-center ${
                 currentSlideIndex === idx
                   ? 'bg-brand-600 text-white w-8 sm:w-10 h-8 shadow-lg shadow-brand-600/40'
-                  : 'bg-slate-900 hover:bg-slate-800 text-slate-400 w-7 sm:w-8 h-8 border border-slate-800'
+                  : isDark
+                  ? 'bg-slate-900 hover:bg-slate-800 text-slate-400 w-7 sm:w-8 h-8 border border-slate-800'
+                  : 'bg-slate-100 hover:bg-slate-200 text-slate-600 w-7 sm:w-8 h-8 border border-slate-200'
               }`}
               title={`สไลด์ ${idx + 1}: ${slide.title}`}
             >
@@ -410,7 +522,9 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
           disabled={currentSlideIndex === chapter.slides.length - 1}
           className={`flex items-center space-x-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
             currentSlideIndex === chapter.slides.length - 1
-              ? 'opacity-30 cursor-not-allowed bg-slate-900 text-slate-600 border border-slate-800'
+              ? isDark
+                ? 'opacity-30 cursor-not-allowed bg-slate-900 text-slate-600 border border-slate-800'
+                : 'opacity-40 cursor-not-allowed bg-slate-100 text-slate-400 border border-slate-200'
               : 'bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/30'
           }`}
         >

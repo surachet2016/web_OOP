@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { LabWorksheetItem } from '../data/labWorksheetsData';
 import { X, Copy, Check, Terminal, FileText, CheckCircle2, Bot, Award, Printer, ArrowLeft, Clock, Sparkles, Maximize2, Minimize2 } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 interface LabWorksheetModalProps {
   lab: LabWorksheetItem | null;
@@ -95,6 +96,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
           </div>
 
           <div className="flex items-center space-x-2">
+            <ThemeToggle variant="dark-surface" />
             <button
               onClick={handlePrint}
               className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"

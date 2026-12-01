@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, Code2, Award, Rocket, Menu, X, Sparkles, Presentation, FileText, Laptop } from 'lucide-react';
 import { COURSE_INFO } from '../data/cloData';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
   activeSection: string;
@@ -31,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection 
   };
 
   return (
-    <nav className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all">
+    <nav className="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between min-h-[4.25rem] py-2">
           {/* Logo & Course Title */}
@@ -77,23 +78,23 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection 
             })}
           </div>
 
-          {/* Right Action Button */}
-          <div className="hidden sm:flex items-center space-x-2 shrink-0 ml-2">
+          {/* Right Controls: Always-visible Day/Night Toggle + CTA + Mobile Menu */}
+          <div className="flex items-center space-x-2 shrink-0 ml-2">
+            <ThemeToggle />
+
             <a
               href="#practical"
               onClick={() => handleNavClick('practical')}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap"
+              className="hidden xl:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap"
             >
               <Laptop className="w-3.5 h-3.5" />
               <span>ห้องทดลองภาคปฏิบัติ</span>
             </a>
-          </div>
 
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center">
+            {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -104,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection 
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+        <div className="lg:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-lg">
           {navLinks.map((link) => {
             const Icon = link.icon;
             return (
