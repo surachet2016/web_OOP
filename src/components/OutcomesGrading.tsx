@@ -109,14 +109,14 @@ export const OutcomesGrading: React.FC = () => {
               {ASSESSMENT_BREAKDOWN.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between text-xs"
+                  className="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2 text-xs"
                 >
-                  <div className="flex items-center space-x-3">
-                    <span className={`w-2 h-2 rounded-full ${
+                  <div className="flex items-center space-x-3 min-w-0">
+                    <span className={`w-2 h-2 rounded-full shrink-0 ${
                       item.category === 'summative' ? 'bg-rose-500' : 'bg-brand-500'
                     }`}></span>
-                    <div>
-                      <div className="font-bold text-slate-800 flex items-center gap-1.5">
+                    <div className="min-w-0">
+                      <div className="font-bold text-slate-800 flex flex-wrap items-center gap-1.5">
                         <span>{item.name}</span>
                         {item.noAI && (
                           <span className="text-[10px] bg-rose-50 text-rose-700 border border-rose-200 px-1.5 py-0.2 rounded font-semibold">

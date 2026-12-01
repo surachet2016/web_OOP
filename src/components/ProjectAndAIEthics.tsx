@@ -225,19 +225,19 @@ export const ProjectAndAIEthics: React.FC = () => {
                 <Layers className="w-4 h-4 text-brand-400" />
                 <span>แผนภาพสถาปัตยกรรม UML Class Diagram ของโปรเจกต์ต้นแบบ:</span>
               </h4>
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 font-mono text-xs text-brand-300 whitespace-pre-wrap leading-relaxed overflow-x-auto">
+              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 font-mono text-xs text-brand-300 whitespace-pre-wrap break-words leading-relaxed">
                 {REFERENCE_PROTOTYPE_PROJECT.mermaidDiagram}
               </div>
             </div>
 
             {/* Module File Tabs */}
             <div>
-              <div className="flex items-center space-x-2 overflow-x-auto pb-2 border-b border-slate-800 mb-4">
+              <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-slate-800 mb-4">
                 {REFERENCE_PROTOTYPE_PROJECT.modules.map((mod, idx) => (
                   <button
                     key={mod.fileName}
                     onClick={() => setActiveModuleIdx(idx)}
-                    className={`font-mono text-xs px-3.5 py-2 rounded-xl transition whitespace-nowrap ${
+                    className={`font-mono text-xs px-3 sm:px-3.5 py-2 rounded-xl transition ${
                       activeModuleIdx === idx
                         ? 'bg-brand-600 text-white font-bold shadow'
                         : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-850'
@@ -250,26 +250,26 @@ export const ProjectAndAIEthics: React.FC = () => {
 
               {/* Active Module Code Viewer */}
               <div className="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden shadow-inner">
-                <div className="flex items-center justify-between px-5 py-3 bg-slate-850 border-b border-slate-800">
-                  <div>
-                    <span className="font-mono text-xs text-brand-400 block">{currentModule.fileName}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-slate-850 border-b border-slate-800">
+                  <div className="min-w-0">
+                    <span className="font-mono text-xs text-brand-400 block break-words">{currentModule.fileName}</span>
                     <span className="text-xs text-slate-400">{currentModule.role}</span>
                   </div>
 
                   <button
                     onClick={() => handleCopyPrototypeCode(prototypeCodeLang === 'js' ? currentModule.jsCode : currentModule.tsCode)}
-                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition"
+                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition shrink-0"
                   >
                     {copiedCode ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                     <span>{copiedCode ? 'คัดลอกสำเร็จ!' : 'คัดลอกโมดูลนี้'}</span>
                   </button>
                 </div>
 
-                <div className="px-5 py-2.5 bg-slate-900/60 border-b border-slate-800 text-xs text-slate-300 italic">
+                <div className="px-4 sm:px-5 py-2.5 bg-slate-900/60 border-b border-slate-800 text-xs text-slate-300 italic">
                   💡 {currentModule.explanation}
                 </div>
 
-                <pre className="p-5 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed max-h-96">
+                <pre className="p-4 sm:p-5 text-xs sm:text-sm font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed max-h-96 overflow-y-auto">
                   <code>{prototypeCodeLang === 'js' ? currentModule.jsCode : currentModule.tsCode}</code>
                 </pre>
               </div>
@@ -277,20 +277,20 @@ export const ProjectAndAIEthics: React.FC = () => {
 
             {/* Vitest Suite for Prototype */}
             <div className="rounded-2xl border border-emerald-900/40 bg-slate-900 overflow-hidden shadow-xl">
-              <div className="flex items-center justify-between px-5 py-3 bg-slate-850 border-b border-emerald-900/30">
-                <div className="flex items-center space-x-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-slate-850 border-b border-emerald-900/30">
+                <div className="flex items-center space-x-2 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
                   <span className="text-xs sm:text-sm font-bold text-emerald-300">ชุดทดสอบ Vitest ของระบบต้นแบบ (รันผ่าน 100%):</span>
                 </div>
                 <button
                   onClick={() => handleCopyPrototypeCode(REFERENCE_PROTOTYPE_PROJECT.vitestCode)}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition"
+                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition shrink-0"
                 >
                   <Copy className="w-4 h-4" />
                   <span>คัดลอก Test Suite</span>
                 </button>
               </div>
-              <pre className="p-5 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed max-h-80">
+              <pre className="p-4 sm:p-5 text-xs sm:text-sm font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed max-h-80 overflow-y-auto">
                 <code>{REFERENCE_PROTOTYPE_PROJECT.vitestCode}</code>
               </pre>
             </div>
@@ -431,17 +431,17 @@ export const ProjectAndAIEthics: React.FC = () => {
 
             {/* AI Disclosure Log Template Box */}
             <div className="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-xl">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                <div className="flex items-center space-x-2">
-                  <FileCheck className="w-5 h-5 text-brand-400" />
-                  <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                <div className="flex items-center space-x-2 min-w-0">
+                  <FileCheck className="w-5 h-5 text-brand-400 shrink-0" />
+                  <div className="min-w-0">
                     <h4 className="font-bold text-sm text-white">แบบฟอร์ม AI Disclosure Log</h4>
                     <span className="text-[11px] text-slate-400">เทมเพลตสำหรับแนบในใบงานและโครงงาน</span>
                   </div>
                 </div>
                 <button
                   onClick={handleCopyLog}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition shadow"
+                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition shadow shrink-0"
                 >
                   {copiedLog ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedLog ? 'คัดลอกสำเร็จ!' : 'คัดลอก Template'}</span>
@@ -449,7 +449,7 @@ export const ProjectAndAIEthics: React.FC = () => {
               </div>
 
               <div className="mt-4">
-                <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 overflow-x-auto max-h-72 leading-relaxed">
+                <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 whitespace-pre-wrap break-words max-h-72 overflow-y-auto leading-relaxed">
                   <code>{aiLogTemplate}</code>
                 </pre>
               </div>

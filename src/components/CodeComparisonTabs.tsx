@@ -28,12 +28,12 @@ export const CodeComparisonTabs: React.FC = () => {
             เปรียบเทียบแนวคิด OOP: JavaScript (ES6) vs TypeScript
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-400 leading-relaxed">
-            เลือกหัวข้อ OOP ที่ต้องการเรียนรู้ และสลับแท็บเพื่อดูความเหมือน-ความต่าง ช่วยให้อาจารย์และนักศึกษาเข้าใจได้ทันทีโดยไม่ต้องจำ語ใหม่ทั้งหมด
+            เลือกหัวข้อ OOP ที่ต้องการเรียนรู้ และสลับแท็บเพื่อดูความเหมือน-ความต่าง ช่วยให้อาจารย์และนักศึกษาเข้าใจได้ทันทีโดยไม่ต้องจำภาษาใหม่ทั้งหมด
           </p>
         </div>
 
         {/* Topic Pills */}
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto gap-2 pb-4 mb-6 scrollbar-none">
+        <div className="flex flex-wrap items-center justify-center gap-2 pb-2 mb-6">
           {OOP_COMPARISONS.map((topic) => {
             const isSelected = topic.id === activeTopicId;
             return (
@@ -43,7 +43,7 @@ export const CodeComparisonTabs: React.FC = () => {
                   setActiveTopicId(topic.id);
                   setCopied(false);
                 }}
-                className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border ${
+                className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border ${
                   isSelected
                     ? 'bg-brand-600 text-white border-brand-500 shadow-lg shadow-brand-600/30'
                     : 'bg-slate-800/80 hover:bg-slate-800 text-slate-300 border-slate-700/80'
@@ -58,19 +58,19 @@ export const CodeComparisonTabs: React.FC = () => {
         {/* Main Comparison Container */}
         <div className="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
           {/* Header Bar with Tabs & Mode Switcher */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90 gap-4">
-            <div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-800 bg-slate-900/90 gap-4">
+            <div className="min-w-0">
               <div className="text-xs text-brand-400 font-mono font-semibold uppercase tracking-wider">
                 {currentTopic.category}
               </div>
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                {currentTopic.titleTh}
+              <h3 className="text-base sm:text-lg font-bold text-white flex flex-wrap items-center gap-2">
+                <span>{currentTopic.titleTh}</span>
                 <span className="text-xs font-normal text-slate-400 font-mono">({currentTopic.titleEn})</span>
               </h3>
             </div>
 
             {/* TAB SELECTOR: JS vs TS vs Side-by-Side */}
-            <div className="flex items-center gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start sm:self-auto">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start sm:self-auto max-w-full">
               <button
                 onClick={() => setActiveTab('js')}
                 className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
@@ -118,46 +118,46 @@ export const CodeComparisonTabs: React.FC = () => {
           </div>
 
           {/* Code Viewer Area */}
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             {activeTab === 'split' ? (
               // Side by Side View
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* JS Column */}
-                <div className="rounded-xl bg-slate-900 border border-amber-900/30 overflow-hidden flex flex-col">
-                  <div className="flex items-center justify-between px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/50">
+                <div className="min-w-0 rounded-xl bg-slate-900 border border-amber-900/30 overflow-hidden flex flex-col">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/50">
                     <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                      <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                       JavaScript (ES6)
                     </span>
                     <button
                       onClick={() => handleCopy(currentTopic.jsCode)}
-                      className="text-slate-400 hover:text-white p-1 rounded text-xs flex items-center gap-1"
+                      className="text-slate-400 hover:text-white p-1 rounded text-xs flex items-center gap-1 shrink-0"
                     >
                       <Copy className="w-3 h-3" />
                       <span>คัดลอก</span>
                     </button>
                   </div>
-                  <pre className="p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed flex-1">
+                  <pre className="p-4 text-xs font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed flex-1">
                     <code>{currentTopic.jsCode}</code>
                   </pre>
                 </div>
 
                 {/* TS Column */}
-                <div className="rounded-xl bg-slate-900 border border-blue-900/30 overflow-hidden flex flex-col">
-                  <div className="flex items-center justify-between px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/50">
+                <div className="min-w-0 rounded-xl bg-slate-900 border border-blue-900/30 overflow-hidden flex flex-col">
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/50">
                     <span className="text-xs font-bold text-blue-400 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-blue-400"></span>
+                      <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
                       TypeScript (TS)
                     </span>
                     <button
                       onClick={() => handleCopy(currentTopic.tsCode)}
-                      className="text-slate-400 hover:text-white p-1 rounded text-xs flex items-center gap-1"
+                      className="text-slate-400 hover:text-white p-1 rounded text-xs flex items-center gap-1 shrink-0"
                     >
                       <Copy className="w-3 h-3" />
                       <span>คัดลอก</span>
                     </button>
                   </div>
-                  <pre className="p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed flex-1">
+                  <pre className="p-4 text-xs font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed flex-1">
                     <code>{currentTopic.tsCode}</code>
                   </pre>
                 </div>
@@ -165,8 +165,8 @@ export const CodeComparisonTabs: React.FC = () => {
             ) : (
               // Single Tab View (JS or TS)
               <div className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden relative">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-slate-850 border-b border-slate-800">
-                  <div className="flex items-center space-x-2 text-xs font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-850 border-b border-slate-800">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono min-w-0">
                     <span className={`px-2 py-0.5 rounded font-bold ${
                       activeTab === 'js' ? 'bg-amber-500/20 text-amber-400' : 'bg-blue-500/20 text-blue-400'
                     }`}>
@@ -178,14 +178,14 @@ export const CodeComparisonTabs: React.FC = () => {
                   </div>
                   <button
                     onClick={() => handleCopy(activeTab === 'js' ? currentTopic.jsCode : currentTopic.tsCode)}
-                    className="flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                    className="flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 transition shrink-0"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'คัดลอกสำเร็จ!' : 'คัดลอกโค้ด'}</span>
                   </button>
                 </div>
 
-                <pre className="p-5 text-xs sm:text-sm font-mono text-slate-200 overflow-x-auto leading-relaxed">
+                <pre className="p-4 sm:p-5 text-xs sm:text-sm font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed">
                   <code>{activeTab === 'js' ? currentTopic.jsCode : currentTopic.tsCode}</code>
                 </pre>
               </div>

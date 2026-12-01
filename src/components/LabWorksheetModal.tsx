@@ -76,20 +76,20 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
       {/* Modal Container */}
       <div className={`w-full bg-white flex flex-col overflow-hidden shadow-2xl transition-all duration-300 ${
         isFullscreen
-          ? 'w-screen h-screen max-w-none max-h-none rounded-none border-none'
+          ? 'w-full h-full max-w-none max-h-none rounded-none border-none'
           : 'max-w-6xl max-h-[92vh] h-[880px] rounded-2xl border border-slate-300'
       }`}>
         {/* Header Bar */}
-        <div className="px-5 sm:px-8 py-3.5 sm:py-4 bg-slate-950 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
-          <div className="flex items-center space-x-3 sm:space-x-4">
-            <span className="font-mono text-xs sm:text-sm font-bold px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+        <div className="px-4 sm:px-8 py-3.5 sm:py-4 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 shrink-0">
+          <div className="flex items-center space-x-3 sm:space-x-4 min-w-0 flex-1">
+            <span className="font-mono text-xs sm:text-sm font-bold px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap shrink-0">
               ใบงานที่ {lab.labNumber}
             </span>
-            <div>
-              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-white leading-tight">
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-lg lg:text-xl font-extrabold text-white leading-tight break-words">
                 {lab.titleTh}
               </h2>
-              <p className="text-xs text-slate-400 font-mono">
+              <p className="text-xs text-slate-400 font-mono break-words">
                 บทที่ {lab.chapterNumber} • {lab.week} • ระยะเวลา {lab.durationHours} ชั่วโมงปฏิบัติการ (FMS504)
               </p>
             </div>
@@ -190,8 +190,8 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                   <span className="text-sm sm:text-base font-bold text-white">โค้ดเริ่มต้นสำหรับใบงาน (Starter Code):</span>
                 </div>
 
-                <div className="flex items-center space-x-2">
-                  <div className="flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800">
                     <button
                       onClick={() => setCodeTab('js')}
                       className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition ${
@@ -216,7 +216,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
 
                   <button
                     onClick={() => handleCopy(codeTab === 'js' ? lab.starterCodeJs : lab.starterCodeTs, 'starter')}
-                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition"
+                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition shrink-0"
                   >
                     {copiedSection === 'starter' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                     <span>{copiedSection === 'starter' ? 'คัดลอกแล้ว' : 'คัดลอกโค้ด'}</span>
@@ -224,27 +224,27 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                 </div>
               </div>
 
-              <pre className="p-5 sm:p-6 text-xs sm:text-sm lg:text-base font-mono text-slate-200 overflow-x-auto leading-relaxed max-h-[500px]">
+              <pre className="p-4 sm:p-6 text-xs sm:text-sm lg:text-base font-mono text-slate-200 whitespace-pre-wrap break-words overflow-y-auto leading-relaxed max-h-[500px]">
                 <code>{codeTab === 'js' ? lab.starterCodeJs : lab.starterCodeTs}</code>
               </pre>
             </div>
 
             {/* VITEST TEST CODE */}
             <div className="rounded-2xl border border-emerald-900/40 bg-slate-950 overflow-hidden shadow-2xl">
-              <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-slate-900 border-b border-emerald-900/30">
-                <div className="flex items-center space-x-2.5">
-                  <span className="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 bg-slate-900 border-b border-emerald-900/30">
+                <div className="flex items-center space-x-2.5 min-w-0">
+                  <span className="w-3 h-3 rounded-full bg-emerald-400 shrink-0"></span>
                   <span className="text-sm sm:text-base font-bold text-emerald-300">ชุดทดสอบอัตโนมัติที่ต้องรันให้ผ่าน (Vitest Test Suite):</span>
                 </div>
                 <button
                   onClick={() => handleCopy(lab.vitestTestCode, 'vitest')}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition"
+                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition shrink-0"
                 >
                   {copiedSection === 'vitest' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                   <span>{copiedSection === 'vitest' ? 'คัดลอกแล้ว' : 'คัดลอก Test'}</span>
                 </button>
               </div>
-              <pre className="p-5 sm:p-6 text-xs sm:text-sm lg:text-base font-mono text-slate-200 overflow-x-auto leading-relaxed max-h-[450px]">
+              <pre className="p-4 sm:p-6 text-xs sm:text-sm lg:text-base font-mono text-slate-200 whitespace-pre-wrap break-words overflow-y-auto leading-relaxed max-h-[450px]">
                 <code>{lab.vitestTestCode}</code>
               </pre>
             </div>
@@ -284,7 +284,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
 
               {/* Rubrics */}
               <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
-                <h4 className="font-extrabold text-slate-900 text-sm sm:text-base uppercase tracking-wider mb-4 flex items-center justify-between">
+                <h4 className="font-extrabold text-slate-900 text-sm sm:text-base uppercase tracking-wider mb-4 flex flex-wrap items-center justify-between gap-2">
                   <span>เกณฑ์การให้คะแนน (Rubrics)</span>
                   <span className="text-emerald-700 font-extrabold bg-emerald-50 px-3 py-1 rounded-full text-xs sm:text-sm border border-emerald-200">
                     เต็ม 10 คะแนน
@@ -292,8 +292,8 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                 </h4>
                 <div className="space-y-3">
                   {lab.rubrics.map((r, i) => (
-                    <div key={i} className="flex items-start justify-between text-xs sm:text-sm pb-2.5 border-b border-slate-100 last:border-none">
-                      <div>
+                    <div key={i} className="flex items-start justify-between gap-2 text-xs sm:text-sm pb-2.5 border-b border-slate-100 last:border-none">
+                      <div className="min-w-0">
                         <div className="font-bold text-slate-900 text-sm sm:text-base">{r.criterion}</div>
                         <div className="text-xs sm:text-sm text-slate-500 mt-0.5">{r.description}</div>
                       </div>
@@ -309,11 +309,11 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3.5 sm:py-4 bg-slate-100 border-t border-slate-200 flex items-center justify-between shrink-0 text-xs sm:text-sm">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs sm:text-sm">
           <span className="text-slate-600 font-medium">
             รายวิชา 07-034-206 คณะวิทยาการจัดการ มหาวิทยาลัยนราธิวาสราชนครินทร์
           </span>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 shrink-0">
             <button
               onClick={toggleFullscreen}
               className="px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold transition flex items-center gap-1.5"

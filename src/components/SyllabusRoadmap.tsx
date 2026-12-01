@@ -190,7 +190,7 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between sm:justify-end space-x-2 text-xs text-slate-500 shrink-0">
+                  <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 text-xs text-slate-500 shrink-0">
                     {/* View Slides Button */}
                     {chapter && onSelectChapter && (
                       <button
@@ -234,14 +234,14 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
 
                 {/* Expanded Content Details */}
                 {isExpanded && (
-                  <div className="px-5 pb-6 pt-2 border-t border-slate-100 space-y-6">
+                  <div className="px-4 sm:px-5 pb-6 pt-2 border-t border-slate-100 space-y-6">
                     {/* Summary & View Actions Banner */}
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="text-sm text-slate-700 leading-relaxed">
+                      <div className="text-sm text-slate-700 leading-relaxed min-w-0">
                         <strong className="text-slate-900 block mb-1">📖 ภาพรวมบทเรียน:</strong>
                         {week.summary}
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
                         {chapter && onSelectChapter && (
                           <button
                             onClick={() => onSelectChapter(chapter)}
@@ -318,11 +318,11 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
                     {/* CODE TABS: JavaScript vs TypeScript */}
                     <div className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden shadow-inner">
                       {/* Tabs Header */}
-                      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
-                        <div className="flex items-center space-x-2">
-                          <Terminal className="w-4 h-4 text-brand-400" />
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
+                          <Terminal className="w-4 h-4 text-brand-400 shrink-0" />
                           <span className="text-xs font-semibold text-slate-300">ตัวอย่างโค้ดประจำสัปดาห์:</span>
-                          <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                          <div className="flex flex-wrap items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800">
                             <button
                               onClick={() => setTabForWeek(week.week, 'js')}
                               className={`px-2.5 py-1 rounded text-xs font-semibold transition ${
@@ -348,7 +348,7 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
 
                         <button
                           onClick={() => handleCopy(currentTab === 'js' ? week.jsCode : week.tsCode, `w-${week.week}`)}
-                          className="flex items-center space-x-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition"
+                          className="flex items-center space-x-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition shrink-0"
                         >
                           {copiedCode === `w-${week.week}` ? (
                             <>
@@ -365,7 +365,7 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
                       </div>
 
                       {/* Code Content */}
-                      <pre className="p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed">
+                      <pre className="p-4 text-xs font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed">
                         <code>{currentTab === 'js' ? week.jsCode : week.tsCode}</code>
                       </pre>
                     </div>

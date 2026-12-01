@@ -71,11 +71,11 @@ export const ResourcesSection: React.FC = () => {
               {commands.map((c) => (
                 <div key={c.id} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
                   <div className="text-[11px] text-slate-400 mb-1">{c.label}</div>
-                  <div className="flex items-center justify-between font-mono text-xs text-brand-300">
-                    <span>{c.cmd}</span>
+                  <div className="flex items-center justify-between gap-2 font-mono text-xs text-brand-300">
+                    <span className="break-all min-w-0">{c.cmd}</span>
                     <button
                       onClick={() => handleCopy(c.cmd, c.id)}
-                      className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition"
+                      className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition shrink-0"
                     >
                       {copiedCmd === c.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>

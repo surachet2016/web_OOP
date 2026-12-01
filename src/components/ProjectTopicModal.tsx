@@ -15,22 +15,22 @@ export const ProjectTopicModal: React.FC<ProjectTopicModalProps> = ({ topic, onC
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-2 sm:p-4 lg:p-6 overflow-hidden">
       <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl flex flex-col max-h-[92vh] h-[850px] overflow-hidden border border-slate-200">
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-950 text-white flex items-center justify-between border-b border-slate-800 shrink-0">
-          <div className="flex items-center space-x-3">
-            <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+        <div className="px-4 sm:px-6 py-4 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 shrink-0">
+          <div className="flex items-center space-x-3 min-w-0 flex-1">
+            <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
               โจทย์มินิโปรเจกต์
             </span>
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-white leading-tight">
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-lg font-bold text-white leading-tight break-words">
                 {topic.titleTh}
               </h2>
-              <p className="text-xs text-slate-400 font-mono">
+              <p className="text-xs text-slate-400 font-mono break-words">
                 {topic.titleEn} • หมวด: {topic.category}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 shrink-0">
             <ThemeToggle variant="dark-surface" />
             <button
               onClick={() => window.print()}
@@ -50,7 +50,7 @@ export const ProjectTopicModal: React.FC<ProjectTopicModalProps> = ({ topic, onC
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 bg-slate-50 text-slate-800 text-sm leading-relaxed">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 bg-slate-50 text-slate-800 text-sm leading-relaxed break-words">
           {/* Team Size & Category Banner */}
           <div className="p-4 rounded-xl bg-indigo-50/80 border border-indigo-200 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 text-indigo-900 font-bold">
@@ -148,13 +148,13 @@ export const ProjectTopicModal: React.FC<ProjectTopicModalProps> = ({ topic, onC
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-slate-100 border-t border-slate-200 flex items-center justify-between text-xs">
+        <div className="px-4 sm:px-6 py-3 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-slate-500">
             โจทย์มินิโปรเจกต์รายวิชา 07-034-206 OOP
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition"
+            className="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition shrink-0"
           >
             ปิดหน้าต่าง
           </button>

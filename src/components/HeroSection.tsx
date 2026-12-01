@@ -70,15 +70,15 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="bg-white/90 backdrop-blur rounded-2xl p-6 border border-slate-200 shadow-xl shadow-slate-200/50 space-y-4">
               <div className="flex items-center space-x-4 pb-4 border-b border-slate-100">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white text-xl font-bold shadow-md">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white text-xl font-bold shadow-md shrink-0">
                   อส
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center space-x-1.5 text-xs text-brand-700 font-semibold uppercase tracking-wider">
-                    <UserCheck className="w-3.5 h-3.5" />
+                    <UserCheck className="w-3.5 h-3.5 shrink-0" />
                     <span>{COURSE_INFO.instructorRole}</span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-slate-900 break-words">
                     {COURSE_INFO.instructor}
                   </h3>
                   <p className="text-xs text-slate-500">{COURSE_INFO.faculty} {COURSE_INFO.university}</p>
@@ -86,10 +86,10 @@ export const HeroSection: React.FC = () => {
               </div>
 
               {/* Course Meta Details */}
-              <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
                   <div className="flex items-center space-x-1.5 text-slate-500 mb-1">
-                    <Clock className="w-3.5 h-3.5 text-brand-600" />
+                    <Clock className="w-3.5 h-3.5 text-brand-600 shrink-0" />
                     <span className="font-medium">หน่วยกิต</span>
                   </div>
                   <div className="font-bold text-slate-800 text-sm">{COURSE_INFO.credits}</div>
@@ -98,20 +98,20 @@ export const HeroSection: React.FC = () => {
 
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
                   <div className="flex items-center space-x-1.5 text-slate-500 mb-1">
-                    <MapPin className="w-3.5 h-3.5 text-rose-500" />
+                    <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                     <span className="font-medium">สถานที่เรียน</span>
                   </div>
                   <div className="font-bold text-slate-800 text-sm">FMS504</div>
                   <div className="text-[11px] text-slate-500">ห้องปฏิบัติการคอมพิวเตอร์</div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 col-span-2">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 sm:col-span-2">
                   <div className="flex items-center space-x-1.5 text-slate-500 mb-1">
-                    <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+                    <Calendar className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span className="font-medium">เวลาให้คำปรึกษา (Office Hours)</span>
                   </div>
                   <div className="font-semibold text-slate-800">{COURSE_INFO.officeHours}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
+                  <div className="text-[11px] text-slate-500 mt-0.5 break-words">
                     {COURSE_INFO.office} | ติดต่อ: {COURSE_INFO.email}
                   </div>
                 </div>

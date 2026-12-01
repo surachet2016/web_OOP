@@ -365,8 +365,8 @@ export const PracticalHub: React.FC = () => {
             </div>
 
             {/* Language & Action Controls */}
-            <div className="flex items-center gap-2 self-start lg:self-center">
-              <div className="flex items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800">
+            <div className="flex flex-wrap items-center gap-2 self-start lg:self-center w-full lg:w-auto">
+              <div className="flex flex-wrap items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800">
                 <button
                   onClick={() => handleLangSwitch('js')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
@@ -413,11 +413,11 @@ export const PracticalHub: React.FC = () => {
           </div>
 
           {/* Description & Hint Banner */}
-          <div className="px-5 py-3 bg-slate-900/50 border-b border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
+          <div className="px-4 sm:px-5 py-3 bg-slate-900/50 border-b border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="min-w-0">
               <strong className="text-white">คำอธิบายโจทย์:</strong> {selectedEx.description}
             </div>
-            <div className="text-amber-300 italic shrink-0">
+            <div className="text-amber-300 italic min-w-0">
               💡 {selectedEx.hint}
             </div>
           </div>
@@ -425,8 +425,8 @@ export const PracticalHub: React.FC = () => {
           {/* Editor & Console Split View */}
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[400px]">
             {/* Left: Code Editor Area */}
-            <div className="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col">
-              <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+            <div className="lg:col-span-7 min-w-0 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col">
+              <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
                 <span>📝 แก้ไขโค้ดและทดสอบตรรกะ:</span>
                 <span className="text-brand-400">{activeCodeLang === 'js' ? 'executable: main.js' : 'definition: main.ts'}</span>
               </div>
@@ -439,10 +439,10 @@ export const PracticalHub: React.FC = () => {
             </div>
 
             {/* Right: Output Console Area */}
-            <div className="lg:col-span-5 bg-slate-950 flex flex-col">
-              <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+            <div className="lg:col-span-5 min-w-0 bg-slate-950 flex flex-col">
+              <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
                 <span className="flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                  <Terminal className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>คอนโซลแสดงผล (Terminal Output):</span>
                 </span>
                 <button
@@ -453,7 +453,7 @@ export const PracticalHub: React.FC = () => {
                 </button>
               </div>
 
-              <div className="p-4 flex-1 font-mono text-xs overflow-y-auto max-h-[400px] space-y-1">
+              <div className="p-4 flex-1 font-mono text-xs overflow-y-auto max-h-[400px] space-y-1 break-words whitespace-pre-wrap">
                 {consoleOutput.length === 0 ? (
                   <div className="text-slate-600 italic py-10 text-center">
                     กดปุ่ม <span className="text-emerald-400 font-bold">"▶️ รันโค้ดทันที (Run)"</span> เพื่อดูผลลัพธ์การทำงานของโปรแกรม
