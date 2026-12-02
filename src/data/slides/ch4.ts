@@ -11,7 +11,7 @@ export const CH4_SLIDES: ChapterSlides = {
   slides: [
     {
       id: 1,
-      title: "บทที่ 4: ก้าวข้าม console.log() สู่ Automated Unit Testing",
+      title: "บทที่ 4: เมธอดและการทดสอบอัตโนมัติ (Automated Unit Testing)",
       subtitle: "การสร้างความมั่นใจในคุณภาพของระบบด้วยการทดสอบซอฟต์แวร์อัตโนมัติ",
       bullets: [
         "นักศึกษาส่วนใหญ่มักทดสอบโค้ดด้วยการพิมพ์ `console.log()` แล้วดูผลด้วยตาตนเอง",

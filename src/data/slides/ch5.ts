@@ -11,7 +11,7 @@ export const CH5_SLIDES: ChapterSlides = {
   slides: [
     {
       id: 1,
-      title: "บทที่ 5: ก้าวเข้าสู่ OOP แท้จริง (Classes & Objects)",
+      title: "บทที่ 5: คลาส วัตถุ และการห่อหุ้มข้อมูล (Encapsulation)",
       subtitle: "การสร้างแม่พิมพ์ทางธุรกิจและการควบคุมความถูกต้องของข้อมูล",
       bullets: [
         "ในบทที่ 1–4 เราได้เรียนรู้ชนิดข้อมูล ฟังก์ชัน และการเขียน Unit Test ไปแล้ว",
