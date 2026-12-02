@@ -12,14 +12,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { id: 'pathway', label: 'เส้นทาง 4 ปี', icon: Rocket },
-    { id: 'comparison', label: 'เปรียบเทียบ JS vs TS', icon: Code2 },
-    { id: 'slides', label: 'ภาคทฤษฎี (สไลด์)', icon: Presentation },
-    { id: 'practical', label: 'ภาคปฏิบัติ (Playground)', icon: Laptop },
-    { id: 'worksheets', label: 'ใบงานแล็บ', icon: FileText },
-    { id: 'syllabus', label: 'แผนการสอน 15 สัปดาห์', icon: BookOpen },
-    { id: 'grading', label: 'CLOs & ประเมินผล', icon: Award },
-    { id: 'project', label: 'โครงงาน & AI จริยธรรม', icon: Sparkles },
+    { id: 'pathway', label: 'เส้นทาง 4 ปี', shortLabel: 'เส้นทาง 4 ปี', icon: Rocket },
+    { id: 'comparison', label: 'เปรียบเทียบ JS vs TS', shortLabel: 'JS vs TS', icon: Code2 },
+    { id: 'slides', label: 'ภาคทฤษฎี (สไลด์)', shortLabel: 'สไลด์ทฤษฎี', icon: Presentation },
+    { id: 'practical', label: 'ภาคปฏิบัติ (Playground)', shortLabel: 'ปฏิบัติการ', icon: Laptop },
+    { id: 'worksheets', label: 'ใบงานแล็บ', shortLabel: 'ใบงานแล็บ', icon: FileText },
+    { id: 'syllabus', label: 'แผนการสอน 15 สัปดาห์', shortLabel: 'แผน 15 สัปดาห์', icon: BookOpen },
+    { id: 'grading', label: 'CLOs & ประเมินผล', shortLabel: 'CLOs & เกรด', icon: Award },
+    { id: 'project', label: 'โครงงาน & AI จริยธรรม', shortLabel: 'โครงงาน & AI', icon: Sparkles },
   ];
 
   const handleNavClick = (id: string) => {
@@ -33,11 +33,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection 
 
   return (
     <nav className="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-all">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="flex items-center justify-between min-h-[4.25rem] py-2 gap-2">
           {/* Logo & Course Title */}
           <div
-            className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer min-w-0 flex-1 xl:flex-none xl:mr-3"
+            className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer min-w-0 flex-1 xl:flex-none xl:mr-2"
             onClick={() => handleNavClick('hero')}
           >
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 flex items-center justify-center text-white font-bold shadow-md shadow-brand-500/20 shrink-0">
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection 
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden xl:flex items-center space-x-0.5 2xl:space-x-1 min-w-0">
+          <div className="hidden xl:flex flex-wrap items-center justify-center gap-0.5 2xl:gap-1 min-w-0 flex-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = activeSection === link.id;
@@ -65,14 +65,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection 
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`flex items-center space-x-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-colors whitespace-nowrap ${
+                  title={link.label}
+                  className={`flex items-center space-x-1 px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs 2xl:text-[13px] font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-brand-50 text-brand-700 font-semibold'
                       : 'text-slate-600 hover:text-brand-600 hover:bg-slate-50'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{link.label}</span>
+                  <Icon className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" />
+                  <span>{link.shortLabel}</span>
                 </button>
               );
             })}
