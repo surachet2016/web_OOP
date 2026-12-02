@@ -177,7 +177,7 @@ function validateAndProcessOrder(order: OrderInput): OrderResult {
       "String formatting, Template literals, และการค้นหาข้อความ",
       "ความแตกต่างระหว่าง Value Equality กับ Reference Equality"
     ],
-    labWorksheet: "ใบงานที่ 3: นำเข้าข้อมูลสินค้า 10 รายการ ใช้ filter คัดกรองสินค้าตามหมวดหมู่ คำนวณยอดขายรวมด้วย reduce และค้นหาสินค้าขายดี",
+    labWorksheet: "ใบงานที่ 3: สร้างชุดข้อมูลสินค้า 8 รายการ ใช้ .filter() กรองสินค้าหมวด IT ที่ยอดขายเกิน 1,000 บาท ใช้ .map() สร้างรายงาน และใช้ .reduce() คำนวณยอดรวมพร้อม VAT 7% โดยคงหลัก Immutability",
     aiPromptTask: "ส่งโค้ดการคำนวณยอดขายด้วย for loop ธรรมดา ให้ AI แนะนำวิธีเขียนใหม่ด้วย modern functional methods (.filter, .reduce) แล้วเปรียบเทียบผล",
     jsCode: `// === JavaScript (ES6) ===
 const products = [

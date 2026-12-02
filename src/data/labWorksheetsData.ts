@@ -236,84 +236,202 @@ describe("Lab 2: Order Calculator Tests", () => {
     durationHours: 2,
     clos: ["CLO1", "CLO3", "CLO4"],
     objective: [
-      "สามารถสร้างและจัดการ Typed Arrays ของออบเจกต์ทางธุรกิจได้",
-      "สามารถประยุกต์ใช้ `.filter()`, `.map()`, และ `.reduce()` แก้ปัญหาทางธุรกิจได้",
-      "เข้าใจหลักการ Immutability และสามารถป้องกัน Side Effects ในหน่วยความจำได้"
+      "สามารถสร้างและจัดการ Typed Arrays ของออบเจกต์ทางธุรกิจ (`ProductSale[]`) ได้",
+      "สามารถประยุกต์ใช้ `.filter()`, `.map()`, และ `.reduce()` แก้ปัญหาทางธุรกิจอย่างเป็นขั้นตอนได้",
+      "เข้าใจหลักการ Immutability และสามารถยืนยันได้ว่าอาร์เรย์ต้นฉบับไม่ถูกแก้ไขในหน่วยความจำ"
     ],
-    scenario: "ฝ่ายบัญชีและการเงินต้องการสคริปต์ประมวลผลข้อมูลยอดขายประจำวัน เพื่อกรองเฉพาะรายการสินค้าหมวด IT ที่มียอดขายเกิน 1,000 บาท สรุปเป็นรายงานยอดขายและคำนวณภาษีมูลค่าเพิ่มสะสม",
+    scenario: "ฝ่ายบัญชีและการเงินต้องการสคริปต์ประมวลผลข้อมูลยอดขายประจำวัน โดยคัดกรองเฉพาะรายการสินค้าหมวด \"IT\" ที่มียอดขายต่อรายการ (price * quantity) เกิน 1,000 บาท จัดทำข้อความรายงานสรุปเป็นรายบรรทัด และคำนวณยอดขายรวม พร้อมภาษีมูลค่าเพิ่ม (VAT 7%)",
     instructions: [
-      "1. สร้าง Interface `ProductSale` กำหนดโครงสร้างข้อมูลสินค้า (id, category, price, quantity)",
-      "2. สร้างชุดข้อมูลจำลองอย่างน้อย 8 รายการ ประกอบด้วยสินค้าหลายหมวดหมู่",
-      "3. ใช้ `.filter()` คัดกรองสินค้าตามเงื่อนไขที่กำหนด",
-      "4. ใช้ `.map()` สรุปผลยอดขายต่อรายการ (price * quantity)",
-      "5. ใช้ `.reduce()` หาผลรวมยอดขายทั้งสิ้นของหมวดหมู่ IT",
-      "6. เขียน Vitest ตรวจสอบผลลัพธ์การคำนวณ"
+      "1. เตรียมโฟลเดอร์และติดตั้งเครื่องมือ: เปิด Terminal รัน `mkdir oop-lab-03 && cd oop-lab-03` แล้วรัน `npm init -y` และ `npm install -D typescript tsx vitest`",
+      "2. สร้างไฟล์ `salesAnalytics.ts` (หรือ `salesAnalytics.js`) กำหนด Interface `ProductSale` (`id`, `name`, `category`, `price`, `quantity`) และชุดข้อมูลจำลอง `salesData` 8 รายการ (ให้มีสินค้าหมวด IT ทั้งที่ยอดขายเกิน 1,000 บาท และไม่เกิน 1,000 บาท)",
+      "3. ศึกษาตัวอย่างฟังก์ชัน `getHighValueITSales(sales, minTotal = 1000)` ที่ใช้ `.filter()` คัดกรองเฉพาะหมวด `\"IT\"` ที่ `item.price * item.quantity > minTotal` โดยไม่แก้ไขอาร์เรย์ต้นฉบับ",
+      "4. เติมโค้ดส่วน `// TODO 1` ในฟังก์ชัน `formatSalesReport(sales)` ด้วย `.map()` เพื่อคืนค่าอาร์เรย์ข้อความรูปแบบ `\"ชื่อสินค้า (จำนวน ชิ้น): ยอดรวม บาท\"`",
+      "5. เติมโค้ดส่วน `// TODO 2` ในฟังก์ชัน `calculateTotalWithVat(sales, vatRate = 0.07)` ด้วย `.reduce()` เพื่อคำนวณ `{ subtotal, vat, grandTotal }` (ปัดทศนิยม 2 ตำแหน่งด้วย `Number((...).toFixed(2))`)",
+      "6. รันทดสอบผลลัพธ์บน Terminal ด้วยคำสั่ง `npx tsx salesAnalytics.ts` (หรือ `node salesAnalytics.js`) และตรวจว่ายอดรวมก่อน VAT = 12000, VAT 7% = 840, ยอดสุทธิ = 12840 บาท",
+      "7. สร้างไฟล์ `salesAnalytics.test.ts` จากชุดทดสอบด้านล่าง แล้วรัน `npx vitest run` ให้ผ่านครบทั้ง 5 กรณีทดสอบ (รวมถึงเคสตรวจสอบ Immutability)"
     ],
     starterCodeJs: `// salesAnalytics.js
 const salesData = [
-  { id: "S1", name: "จอมอนิเตอร์", category: "IT", price: 4500, qty: 2 },
-  { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, qty: 50 },
-  { id: "S3", name: "เมาส์ไร้สาย", category: "IT", price: 650, qty: 4 },
-  { id: "S4", name: "สมุดโน้ต", category: "OFFICE", price: 45, qty: 10 }
+  { id: "S1", name: "จอมอนิเตอร์ 27 นิ้ว", category: "IT", price: 4500, quantity: 2 },
+  { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, quantity: 50 },
+  { id: "S3", name: "เมาส์ไร้สาย", category: "IT", price: 650, quantity: 2 },
+  { id: "S4", name: "สายชาร์จ USB-C", category: "IT", price: 250, quantity: 3 },
+  { id: "S5", name: "สมุดโน้ต", category: "OFFICE", price: 45, quantity: 10 },
+  { id: "S6", name: "คีย์บอร์ดเกมมิ่ง", category: "IT", price: 1700, quantity: 1 },
+  { id: "S7", name: "ขนมปังโฮลวีต", category: "FOOD", price: 40, quantity: 30 },
+  { id: "S8", name: "กระดาษ A4 (รีม)", category: "OFFICE", price: 120, quantity: 10 }
 ];
 
-function getCategoryTotal(sales, category) {
-  return sales
-    .filter(item => item.category === category)
-    .reduce((sum, item) => sum + (item.price * item.qty), 0);
-}`,
+// [ตัวอย่าง] 1. ใช้ .filter() คัดกรองหมวด IT ที่ยอดขายเกิน 1,000 บาท
+function getHighValueITSales(sales, minTotal = 1000) {
+  return sales.filter(
+    (item) => item.category === "IT" && item.price * item.quantity > minTotal
+  );
+}
+
+// TODO 1: ใช้ .map() แปลงเป็นข้อความ "ชื่อสินค้า (จำนวน ชิ้น): ยอดรวม บาท"
+function formatSalesReport(sales) {
+  return sales.map((item) => {
+    const lineTotal = item.price * item.quantity;
+    return \`\${item.name} (\${item.quantity} ชิ้น): \${lineTotal} บาท\`;
+  });
+}
+
+// TODO 2: ใช้ .reduce() หายอดรวมก่อน VAT, VAT 7% และยอดสุทธิ
+function calculateTotalWithVat(sales, vatRate = 0.07) {
+  const subtotal = sales.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+  const vat = Number((subtotal * vatRate).toFixed(2));
+  const grandTotal = Number((subtotal + vat).toFixed(2));
+  return { subtotal, vat, grandTotal };
+}
+
+// ทดสอบรันผลลัพธ์ (node salesAnalytics.js)
+const highValueIT = getHighValueITSales(salesData, 1000);
+console.log("=== รายงานสินค้า IT ยอดขายเกิน 1,000 บาท ===");
+console.log(formatSalesReport(highValueIT));
+console.log("=== สรุปยอดขายรวม VAT 7% ===");
+console.log(calculateTotalWithVat(highValueIT));
+// ผลลัพธ์ที่คาดหวัง: { subtotal: 12000, vat: 840, grandTotal: 12840 }`,
     starterCodeTs: `// salesAnalytics.ts
+export type ProductCategory = "IT" | "FOOD" | "OFFICE";
+
 export interface ProductSale {
   id: string;
   name: string;
-  category: "IT" | "FOOD" | "OFFICE";
+  category: ProductCategory;
   price: number;
-  qty: number;
+  quantity: number;
 }
 
-export function getCategoryTotal(sales: ProductSale[], targetCategory: "IT" | "FOOD" | "OFFICE"): number {
-  return sales
-    .filter((item: ProductSale): boolean => item.category === targetCategory)
-    .reduce((sum: number, item: ProductSale): number => sum + (item.price * item.qty), 0);
+export interface SalesSummary {
+  subtotal: number;
+  vat: number;
+  grandTotal: number;
 }
 
-export function getTopSellingItems(sales: ProductSale[], minTotal: number): string[] {
-  return sales
-    .filter((item: ProductSale) => item.price * item.qty >= minTotal)
-    .map((item: ProductSale) => \`\${item.name} (\${item.price * item.qty} บาท)\`);
+export const salesData: ProductSale[] = [
+  { id: "S1", name: "จอมอนิเตอร์ 27 นิ้ว", category: "IT", price: 4500, quantity: 2 },
+  { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, quantity: 50 },
+  { id: "S3", name: "เมาส์ไร้สาย", category: "IT", price: 650, quantity: 2 },
+  { id: "S4", name: "สายชาร์จ USB-C", category: "IT", price: 250, quantity: 3 },
+  { id: "S5", name: "สมุดโน้ต", category: "OFFICE", price: 45, quantity: 10 },
+  { id: "S6", name: "คีย์บอร์ดเกมมิ่ง", category: "IT", price: 1700, quantity: 1 },
+  { id: "S7", name: "ขนมปังโฮลวีต", category: "FOOD", price: 40, quantity: 30 },
+  { id: "S8", name: "กระดาษ A4 (รีม)", category: "OFFICE", price: 120, quantity: 10 }
+];
+
+// [ตัวอย่าง] 1. ใช้ .filter() คัดกรองหมวด IT ที่ยอดขายเกิน 1,000 บาท
+export function getHighValueITSales(
+  sales: ProductSale[],
+  minTotal: number = 1000
+): ProductSale[] {
+  return sales.filter(
+    (item: ProductSale): boolean =>
+      item.category === "IT" && item.price * item.quantity > minTotal
+  );
+}
+
+// TODO 1: ใช้ .map() แปลงเป็นข้อความ "ชื่อสินค้า (จำนวน ชิ้น): ยอดรวม บาท"
+export function formatSalesReport(sales: ProductSale[]): string[] {
+  return sales.map((item: ProductSale): string => {
+    const lineTotal = item.price * item.quantity;
+    return \`\${item.name} (\${item.quantity} ชิ้น): \${lineTotal} บาท\`;
+  });
+}
+
+// TODO 2: ใช้ .reduce() หายอดรวมก่อน VAT, VAT 7% และยอดสุทธิ
+export function calculateTotalWithVat(
+  sales: ProductSale[],
+  vatRate: number = 0.07
+): SalesSummary {
+  const subtotal = sales.reduce(
+    (sum: number, item: ProductSale): number => sum + item.price * item.quantity,
+    0
+  );
+  const vat = Number((subtotal * vatRate).toFixed(2));
+  const grandTotal = Number((subtotal + vat).toFixed(2));
+  return { subtotal, vat, grandTotal };
+}
+
+// ทดสอบรันผลลัพธ์บน Terminal: npx tsx salesAnalytics.ts
+if (!process.env.VITEST) {
+  const highValueIT = getHighValueITSales(salesData, 1000);
+  console.log("=== รายงานสินค้า IT ยอดขายเกิน 1,000 บาท ===");
+  console.log(formatSalesReport(highValueIT));
+  console.log("=== สรุปยอดขายรวม VAT 7% ===");
+  console.log(calculateTotalWithVat(highValueIT));
+  // ผลลัพธ์ที่คาดหวัง: { subtotal: 12000, vat: 840, grandTotal: 12840 }
 }`,
-    vitestTestCode: `// salesAnalytics.test.ts
+    vitestTestCode: `// salesAnalytics.test.ts (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect } from "vitest";
-import { getCategoryTotal, ProductSale } from "./salesAnalytics";
+import {
+  getHighValueITSales,
+  formatSalesReport,
+  calculateTotalWithVat,
+  ProductSale
+} from "./salesAnalytics";
 
 describe("Lab 3: Sales Analytics Tests", () => {
   const mockSales: ProductSale[] = [
-    { id: "S1", name: "จอมอนิเตอร์", category: "IT", price: 4000, qty: 2 },
-    { id: "S2", name: "ขนมปัง", category: "FOOD", price: 30, qty: 10 },
-    { id: "S3", name: "คีย์บอร์ด", category: "IT", price: 1500, qty: 1 }
+    { id: "S1", name: "จอมอนิเตอร์", category: "IT", price: 4000, quantity: 2 },
+    { id: "S2", name: "ขนมปัง", category: "FOOD", price: 50, quantity: 30 },
+    { id: "S3", name: "แฟลชไดรฟ์", category: "IT", price: 500, quantity: 2 },
+    { id: "S4", name: "คีย์บอร์ด", category: "IT", price: 2000, quantity: 1 }
   ];
 
-  it("ควรคำนวณยอดขายรวมหมวด IT ได้ถูกต้อง (8000 + 1500 = 9500)", () => {
-    const totalIT = getCategoryTotal(mockSales, "IT");
-    expect(totalIT).toBe(9500);
+  it("1. ควรกรองเฉพาะสินค้าหมวด IT ที่ยอดขายเกิน 1,000 บาท (> 1000)", () => {
+    const filtered = getHighValueITSales(mockSales, 1000);
+    expect(filtered).toHaveLength(2);
+    expect(filtered.map((item) => item.id)).toEqual(["S1", "S4"]);
   });
 
-  it("กรณีหมวดหมู่ที่ไม่มีในรายการ ควรคืนค่า 0", () => {
-    const totalOffice = getCategoryTotal(mockSales, "OFFICE");
-    expect(totalOffice).toBe(0);
+  it("2. ควรจัดรูปแบบข้อความรายงานด้วย .map() ได้ถูกต้อง", () => {
+    const filtered = getHighValueITSales(mockSales, 1000);
+    expect(formatSalesReport(filtered)).toEqual([
+      "จอมอนิเตอร์ (2 ชิ้น): 8000 บาท",
+      "คีย์บอร์ด (1 ชิ้น): 2000 บาท"
+    ]);
+  });
+
+  it("3. ควรคำนวณยอดรวมและ VAT 7% ด้วย .reduce() ได้ถูกต้อง", () => {
+    const filtered = getHighValueITSales(mockSales, 1000);
+    expect(calculateTotalWithVat(filtered)).toEqual({
+      subtotal: 10000,
+      vat: 700,
+      grandTotal: 10700
+    });
+  });
+
+  it("4. กรณีส่งอาร์เรย์ว่าง ต้องคืนค่า subtotal, vat, grandTotal เป็น 0", () => {
+    expect(calculateTotalWithVat([])).toEqual({
+      subtotal: 0,
+      vat: 0,
+      grandTotal: 0
+    });
+  });
+
+  it("5. Immutability: ต้องไม่แก้ไขอาร์เรย์ mockSales ต้นฉบับ", () => {
+    const beforeSnapshot = JSON.stringify(mockSales);
+    const filtered = getHighValueITSales(mockSales, 1000);
+    formatSalesReport(filtered);
+    calculateTotalWithVat(filtered);
+    expect(JSON.stringify(mockSales)).toBe(beforeSnapshot);
   });
 });`,
-    aiPromptChallenge: "ให้นักศึกษาเขียน for-loop แบบดั้งเดิม แล้วป้อนให้ AI แปลงเป็น .filter().map().reduce() จากนั้นเปรียบเทียบข้อดีข้อเสียเรื่องประสิทธิภาพและอ่านง่าย",
+    aiPromptChallenge: "ให้นักศึกษาเขียนโค้ดชุดเดียวกันนี้ด้วย for-loop แบบดั้งเดิม แล้วป้อนให้ AI ช่วยแปลงเป็น .filter().map().reduce() จากนั้นเปรียบเทียบความแตกต่างเรื่อง Immutability, ความยาวโค้ด และความอ่านง่าย",
     submissionRequirements: [
-      "ไฟล์ `salesAnalytics.ts` และ `salesAnalytics.test.ts`",
-      "ภาพแสดงผลการรัน Vitest ผ่านทุกกรณีทดสอบ",
-      "ตาราง AI Disclosure Log"
+      "ไฟล์ `salesAnalytics.ts` ที่มีข้อมูลครบ 8 รายการและฟังก์ชันทั้ง 3 ตัวครบถ้วน",
+      "ไฟล์ `salesAnalytics.test.ts` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 5 เคส",
+      "ตาราง AI Disclosure Log ในไฟล์ `README.md`"
     ],
     rubrics: [
-      { criterion: "การใช้งาน Higher-Order Functions ถูกต้อง", points: 4, description: "ใช้ filter, map, reduce อย่างเหมาะสม" },
-      { criterion: "Type Safety และการป้องกัน Immutability", points: 3, description: "ไม่แก้ไขอาร์เรย์ต้นฉบับโดยตรง" },
-      { criterion: "ชุดทดสอบ Vitest ครบถ้วน", points: 2, description: "ทดสอบทั้งกรณีปกติและกรณีขอบเขต" },
-      { criterion: "การบันทึกการใช้ AI (AI Disclosure Log)", points: 1, description: "บันทึกโปร่งใส" }
+      { criterion: "การใช้งาน Higher-Order Functions (.filter, .map, .reduce)", points: 4, description: "กรองหมวด IT > 1,000, สร้างรายงาน และคิด VAT 7% ถูกต้อง" },
+      { criterion: "Type Safety และ Immutability", points: 3, description: "กำหนด ProductSale ครบถ้วน และไม่แก้ไขอาร์เรย์ต้นฉบับ" },
+      { criterion: "ชุดทดสอบ Vitest ครบทั้ง 5 กรณี", points: 2, description: "รัน `npx vitest run` ผ่านทุกเคส รวมถึงเคส Immutability" },
+      { criterion: "การบันทึกการใช้ AI (AI Disclosure Log)", points: 1, description: "บันทึก Prompt และการตรวจสอบด้วยตนเองอย่างโปร่งใส" }
     ]
   },
   {

@@ -60,6 +60,99 @@ console.log("ยอดสุทธิรวม VAT (TS) =", net.toFixed(2), "บ
     hint: "ลองแก้ไขราคาเป็น -100 เพื่อดูว่าระบบโยน Error ออกมาอย่างถูกต้องหรือไม่"
   },
   {
+    id: "ex-lab3",
+    labNumber: 3,
+    title: "แล็บ 3: วิเคราะห์ยอดขายด้วย filter, map & reduce",
+    description: "กรองสินค้าหมวด IT ที่มียอดขายต่อรายการเกิน 1,000 บาท สร้างรายงานสรุปด้วย map และคำนวณยอดสุทธิรวม VAT 7% ด้วย reduce",
+    defaultJsCode: `// ทดสอบภาคปฏิบัติ แล็บ 3: Higher-Order Functions & Immutability
+const salesData = [
+  { id: "S1", name: "จอมอนิเตอร์ 27 นิ้ว", category: "IT", price: 4500, quantity: 2 },
+  { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, quantity: 50 },
+  { id: "S3", name: "เมาส์ไร้สาย", category: "IT", price: 650, quantity: 2 },
+  { id: "S4", name: "สายชาร์จ USB-C", category: "IT", price: 250, quantity: 3 },
+  { id: "S5", name: "สมุดโน้ต", category: "OFFICE", price: 45, quantity: 10 },
+  { id: "S6", name: "คีย์บอร์ดเกมมิ่ง", category: "IT", price: 1700, quantity: 1 },
+  { id: "S7", name: "ขนมปังโฮลวีต", category: "FOOD", price: 40, quantity: 30 },
+  { id: "S8", name: "กระดาษ A4 (รีม)", category: "OFFICE", price: 120, quantity: 10 }
+];
+
+function getHighValueITSales(sales, minTotal = 1000) {
+  return sales.filter(
+    (item) => item.category === "IT" && item.price * item.quantity > minTotal
+  );
+}
+
+function formatSalesReport(sales) {
+  return sales.map(
+    (item) => \`\${item.name} (\${item.quantity} ชิ้น): \${item.price * item.quantity} บาท\`
+  );
+}
+
+function calculateTotalWithVat(sales, vatRate = 0.07) {
+  const subtotal = sales.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const vat = Number((subtotal * vatRate).toFixed(2));
+  const grandTotal = Number((subtotal + vat).toFixed(2));
+  return { subtotal, vat, grandTotal };
+}
+
+const highValueIT = getHighValueITSales(salesData, 1000);
+console.log("=== รายการสินค้า IT ยอดขายเกิน 1,000 บาท ===");
+formatSalesReport(highValueIT).forEach((line) => console.log("-", line));
+
+const summary = calculateTotalWithVat(highValueIT);
+console.log("ยอดรวมก่อน VAT:", summary.subtotal, "บาท");
+console.log("VAT 7%:", summary.vat, "บาท");
+console.log("ยอดสุทธิ:", summary.grandTotal, "บาท");`,
+    defaultTsCode: `// TypeScript Equivalent (salesAnalytics.ts)
+type ProductCategory = "IT" | "FOOD" | "OFFICE";
+
+interface ProductSale {
+  id: string;
+  name: string;
+  category: ProductCategory;
+  price: number;
+  quantity: number;
+}
+
+interface SalesSummary {
+  subtotal: number;
+  vat: number;
+  grandTotal: number;
+}
+
+function getHighValueITSales(sales: ProductSale[], minTotal = 1000): ProductSale[] {
+  return sales.filter(
+    (item: ProductSale): boolean =>
+      item.category === "IT" && item.price * item.quantity > minTotal
+  );
+}
+
+function formatSalesReport(sales: ProductSale[]): string[] {
+  return sales.map(
+    (item: ProductSale): string =>
+      \`\${item.name} (\${item.quantity} ชิ้น): \${item.price * item.quantity} บาท\`
+  );
+}
+
+function calculateTotalWithVat(sales: ProductSale[], vatRate = 0.07): SalesSummary {
+  const subtotal = sales.reduce(
+    (sum: number, item: ProductSale): number => sum + item.price * item.quantity,
+    0
+  );
+  const vat = Number((subtotal * vatRate).toFixed(2));
+  const grandTotal = Number((subtotal + vat).toFixed(2));
+  return { subtotal, vat, grandTotal };
+}`,
+    expectedOutput: `=== รายการสินค้า IT ยอดขายเกิน 1,000 บาท ===
+- จอมอนิเตอร์ 27 นิ้ว (2 ชิ้น): 9000 บาท
+- เมาส์ไร้สาย (2 ชิ้น): 1300 บาท
+- คีย์บอร์ดเกมมิ่ง (1 ชิ้น): 1700 บาท
+ยอดรวมก่อน VAT: 12000 บาท
+VAT 7%: 840 บาท
+ยอดสุทธิ: 12840 บาท`,
+    hint: "ลองเปลี่ยน minTotal จาก 1000 เป็น 500 ใน getHighValueITSales(salesData, 500) เพื่อดูรายการ 'สายชาร์จ USB-C (750 บาท)' เพิ่มเข้ามาในรายงาน"
+  },
+  {
     id: "ex2",
     labNumber: 5,
     title: "แล็บ 5: การสร้างคลาส BankAccount และ Encapsulation",
