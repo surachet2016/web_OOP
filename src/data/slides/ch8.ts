@@ -29,7 +29,7 @@ export const CH8_SLIDES: ChapterSlides = {
         "ใน JavaScript เดิมเราใช้ Object Literal `{}` เป็น Dictionary แต่มีข้อจำกัด:",
         "• Key ของ Object เป็นได้แค่ string หรือ symbol เท่านั้น",
         "• ไม่มีฟังก์ชันตรวจสอบขนาด `.size` ในตัว",
-        "`Map` ยุคใหม่ใน TypeScript:",
+        "`Map` ใน JavaScript (ES6+) และ TypeScript:",
         "• รองรับ Key ทุกชนิด (รวมถึงออบเจกต์)",
         "• มีเมธอดประสิทธิภาพสูง: `.set(key, value)`, `.get(key)`, `.has(key)`, `.delete(key)`, `.clear()`",
         "• มี Property `.size` บอกจำนวนข้อมูลได้ทันที"
@@ -93,10 +93,15 @@ function checkAccess(role: string): boolean {
         "TypeScript จะจำว่าคุณส่งชนิดข้อมูลใดเข้ามา และส่งมอบผลลัพธ์ที่เป็นชนิดข้อมูลนั้นกลับคืนให้อย่างแม่นยำ"
       ],
       hasCode: true,
-      jsCode: `// JS: ฟังก์ชันสลับตำแหน่งข้อมูล (ไม่รู้ชนิดข้อมูล)
-function getFirst(arr) {
-  return arr[0];
-}`,
+      jsCode: `// JS (ES6+): ฟังก์ชันอเนกประสงค์ ใช้ได้กับอาเรย์ทุกชนิดข้อมูล
+function getFirst(items) {
+  if (!Array.isArray(items) || items.length === 0) return undefined;
+  return items[0];
+}
+
+const num = getFirst([10, 20, 30]);       // 10
+const str = getFirst(["ก", "ข", "ค"]);   // "ก"
+console.log({ num, str });`,
       tsCode: `// TS: Generic Function <T>
 function getFirst<T>(items: T[]): T | undefined {
   return items[0];
@@ -114,11 +119,21 @@ const str = getFirst<string>(["ก", "ข", "ค"]); // คืนค่า strin
         "ตัวอย่าง: คลาส `DataStore<T>` ที่ทำหน้าที่เป็นคลังจัดเก็บข้อมูลในหน่วยความจำ"
       ],
       hasCode: true,
-      jsCode: `// JS
+      jsCode: `// JS (ES6+): คลาส DataStore ห่อหุ้มข้อมูลด้วย Private Field (#items)
 class DataStore {
-  constructor() { this.items = []; }
-  add(item) { this.items.push(item); }
-  getAll() { return this.items; }
+  #items = [];
+
+  add(item) {
+    this.#items.push(item);
+  }
+
+  getAll() {
+    return [...this.#items];
+  }
+
+  count() {
+    return this.#items.length;
+  }
 }`,
       tsCode: `// TS: Generic Class <T>
 class DataStore<T> {
@@ -146,7 +161,21 @@ const productStore = new DataStore<Product>();
         "ตัวอย่าง: จำกัดว่า T ต้องเป็นออบเจกต์ที่มี property `id: string` เท่านั้น เพื่อให้สามารถเขียนเมธอดค้นหาตาม id ได้"
       ],
       hasCode: true,
-      jsCode: `// JS: ต้องลุ้นเอาเองตอนรันว่า item จะมี .id หรือไม่`,
+      jsCode: `// JS (ES6+): ตรวจสอบเงื่อนไข .id ตอน Runtime ก่อนบันทึก
+class Repository {
+  #data = new Map();
+
+  save(item) {
+    if (!item || typeof item.id !== "string" || !item.id.trim()) {
+      throw new Error("ข้อมูลต้องมี property id ที่เป็นข้อความ");
+    }
+    this.#data.set(item.id, item);
+  }
+
+  findById(id) {
+    return this.#data.get(id);
+  }
+}`,
       tsCode: `// TS: กำหนด Generic Constraint
 interface Identifiable {
   id: string;
@@ -214,11 +243,18 @@ export class InsufficientFundsError extends Error {
         "ตัวอย่างการดักจับข้อผิดพลาดในระบบบัญชีธนาคาร"
       ],
       hasCode: true,
-      jsCode: `// JS
+      jsCode: `// JS (ES6+): ดักจับ Error เฉพาะทางด้วย instanceof
 try {
   account.withdraw(50000);
 } catch (err) {
-  console.error("เกิดข้อผิดพลาด:", err.message);
+  if (err instanceof InsufficientFundsError) {
+    console.warn(\`แจ้งเตือนลูกค้า: \${err.message}\`);
+    console.info(\`ยอดเงินคงเหลือจริง: \${err.current} บาท\`);
+  } else {
+    console.error("เกิดข้อผิดพลาดที่ไม่คาดคิด:", err.message);
+  }
+} finally {
+  console.log("บันทึกประวัติการทำรายการเสร็จสิ้น");
 }`,
       tsCode: `// TS
 try {
@@ -253,11 +289,12 @@ try {
       hasCode: true,
       jsCode: `// exception.test.js
 import { describe, it, expect } from "vitest";
+import { BankAccount, InsufficientFundsError } from "./BankAccount.js";
 
-describe("Exception Test", () => {
-  it("ควรโยนข้อผิดพลาดเมื่อถอนเงินเกินบัญชี", () => {
+describe("Exception Test (JS)", () => {
+  it("ควรโยน InsufficientFundsError เมื่อถอนเงินเกินบัญชี", () => {
     const acc = new BankAccount(100);
-    expect(() => acc.withdraw(500)).toThrow();
+    expect(() => acc.withdraw(500)).toThrowError(InsufficientFundsError);
   });
 });`,
       tsCode: `// exception.test.ts
@@ -277,7 +314,7 @@ describe("Exception Test (TypeScript)", () => {
       bullets: [
         "กำหนดส่ง: สัปดาห์ที่ 13 (น้ำหนัก 3% ของโครงงาน)",
         "สิ่งที่ต้องส่งมอบบน GitHub:",
-        "1. คลาสหลักทั้งหมดของโครงงานที่เขียนด้วย TypeScript เสร็จสมบูรณ์",
+        "1. คลาสหลักทั้งหมดของโครงงานที่เขียนด้วย JavaScript (ES6+) / TypeScript เสร็จสมบูรณ์",
         "2. มีการประยุกต์ใช้ Encapsulation, Inheritance, Interface และ Generics อย่างถูกต้อง",
         "3. มีการดักจับข้อผิดพลาดด้วย Custom Exception Classes",
         "4. มีชุดทดสอบ Unit Test (Vitest) ครอบคลุมการทำงานหลักทั้งหมด และรันผ่าน 100%"
@@ -287,11 +324,11 @@ describe("Exception Test (TypeScript)", () => {
       id: 14,
       title: "สรุปบทที่ 8 และกิจกรรมปฏิบัติการใบงานที่ 8",
       bullets: [
-        "สรุป: Generics ช่วยสร้างพิมพ์เขียวที่ยืดหยุ่นและปลอดภัย ขณะที่ Exception Handling ช่วยให้ระบบธุรกิจมีความแข็งแกร่งและฟื้นฟูตนเองได้",
-        "ใบงานที่ 8 ในห้องแล็บ:",
-        "• สร้างคลาส Generic Repository `<T extends Identifiable>`",
-        "• สร้าง Custom Error สำหรับระบบคำสั่งซื้อ (เช่น `OutOfStockError`)",
-        "• เขียนชุดทดสอบ Vitest ดักจับทั้งการทำงานปกติและการเกิด Exception",
+        "สรุป: คอลเลกชัน (`Map`, `Set`) และ Exception Handling ช่วยให้ระบบธุรกิจแข็งแกร่ง ส่วน TypeScript Generics `<T>` ช่วยเพิ่มความปลอดภัยของชนิดข้อมูล",
+        "ใบงานที่ 8 ในห้องแล็บ (GenericRepository.js):",
+        "• สร้างคลาส `InMemoryRepository` (ใช้ `#items = new Map()`) พร้อมเมธอด `add`, `getById`, `getAll`, `delete(id)`",
+        "• สร้าง Custom Error สำหรับคลังข้อมูล (`ItemNotFoundError` และ `DuplicateItemError`)",
+        "• เขียนชุดทดสอบ Vitest (`GenericRepository.test.js`) 5 กรณี + ส่วนเสริม TS Generic `<T extends Identifiable>`",
         "สัปดาห์หน้า: บทที่ 9 การนำสถาปัตยกรรม OOP เชื่อมต่อกับ Web UI และ API"
       ]
     }

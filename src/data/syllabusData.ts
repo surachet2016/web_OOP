@@ -19,20 +19,20 @@ export const SYLLABUS_WEEKS: WeekData[] = [
   {
     week: 1,
     chapter: "บทที่ 1",
-    title: "แนวคิด OOP ยุคใหม่ และการตั้งค่าสภาพแวดล้อม Node.js/TS",
+    title: "แนวคิด OOP ยุคใหม่ และการตั้งค่าสภาพแวดล้อม Node.js (JS & TS)",
     badge: "เริ่มต้นรายวิชา",
     badgeType: "default",
     clos: ["CLO1", "CLO6"],
     theoryHours: 2,
     labHours: 2,
-    summary: "ทบทวนการเปลี่ยนผ่านจาก Procedural (วิชา Python) สู่ Object-Oriented ทำความเข้าใจ Class, Object, Instance และการติดตั้ง Node.js, tsx, Git และข้อตกลงการใช้ AI อย่างมีจริยธรรม",
+    summary: "ทบทวนการเปลี่ยนผ่านจาก Procedural (วิชา Python) สู่ Object-Oriented ด้วย JavaScript (ES6+) เป็นหลัก พร้อมแนะนำ TypeScript เป็นส่วนเสริม ทำความเข้าใจ Class, Object, การตั้งค่า Node.js/Vitest/Git และข้อตกลง AI",
     topics: [
-      "กระบวนทัศน์การเขียนโปรแกรม: Procedural vs Object Oriented",
-      "วิวัฒนาการจาก JS สู่ TypeScript และภาพรวมสู่วิชา Web/Mobile",
-      "การติดตั้ง Node.js, VS Code, tsx (รัน TS โดยตรงไม่ต้องคอมไพล์มือ)",
+      "กระบวนทัศน์การเขียนโปรแกรม: Procedural vs Object-Oriented",
+      "วิวัฒนาการของ JavaScript (ES6+ Classes) และส่วนเสริม TypeScript สู่วิชา Web/Mobile",
+      "การติดตั้ง Node.js, VS Code, Vitest (และ tsx สำหรับรัน TS)",
       "จริยธรรมและข้อตกลงการใช้ AI (AI Disclosure Log) ในการเรียน"
     ],
-    labWorksheet: "ใบงานที่ 1: ติดตั้งสภาพแวดล้อม รันโปรแกรมแรกด้วย tsx สร้าง repository บน GitHub และทดลองเขียน AI Disclosure บันทึกแรก",
+    labWorksheet: "ใบงานที่ 1 (profile.js): ติดตั้ง Node.js รันคลาส StudentProfile ด้วย node profile.js ทดสอบด้วย Vitest (profile.test.js) สร้าง Repository บน GitHub และแนบ AI Disclosure Log ฉบับแรก",
     aiPromptTask: "ให้ AI อธิบายความแตกต่างระหว่าง Procedural Programming กับ OOP โดยยกตัวอย่างระบบร้านค้า จากนั้นบันทึกคำตอบและตรวจสอบความถูกต้อง",
     jsCode: `// === JavaScript (ES6) ===
 // บทที่ 1: ออบเจกต์พื้นฐานใน JS
@@ -69,20 +69,20 @@ console.log("ข้อมูลสินค้า:", product.getInfo());`
   {
     week: 2,
     chapter: "บทที่ 2",
-    title: "พื้นฐานภาษา ชนิดข้อมูล และระบบ Type Safety",
-    badge: "Type System",
+    title: "พื้นฐานภาษา ชนิดข้อมูล และระบบความปลอดภัยของข้อมูล (JS & TS)",
+    badge: "JS & Type Safety",
     badgeType: "default",
     clos: ["CLO1", "CLO3"],
     theoryHours: 2,
     labHours: 2,
-    summary: "เปรียบเทียบ Dynamic Typing ใน JS กับ Static Typing ใน TS, Primitive Types, Union Types, Functions และการคำนวณราคาสินค้าทางธุรกิจ",
+    summary: "การตรวจสอบชนิดข้อมูลขณะรัน (Runtime Validation) ใน JavaScript (ES6+) เป็นหลัก และเปรียบเทียบกับ Static Typing ใน TypeScript พร้อมการเขียนฟังก์ชันคำนวณราคาสินค้าทางธุรกิจ",
     topics: [
-      "Dynamic Types (JS) vs Static Types (TS)",
-      "Primitive Types: string, number, boolean, any vs unknown",
-      "Type Inference และ Type Annotations",
-      "Function Parameters and Return Types"
+      "Dynamic Types & Runtime Validation (JS) เทียบกับ Static Types (TS)",
+      "ชนิดข้อมูลพื้นฐาน (string, number, boolean) และการตรวจด้วย typeof / Number.isFinite",
+      "Type Inference และ Type Annotations (ส่วนเสริม TypeScript)",
+      "Function Parameters, Default Parameters และ Return Values"
     ],
-    labWorksheet: "ใบงานที่ 2 ส่วนที่ 1: พัฒนาระบบคำนวณราคาสินค้า โปรโมชันส่วนลด และภาษีมูลค่าเพิ่ม (VAT 7%) ด้วยฟังก์ชันที่มี Type กำกับรัดกุม",
+    labWorksheet: "ใบงานที่ 2 ส่วนที่ 1 (orderCalculator.js): พัฒนาฟังก์ชัน calculateOrderSummary คำนวณราคาสินค้า ส่วนลด และ VAT 7% พร้อมตรวจสอบชนิดข้อมูลใน JS และทดสอบด้วย orderCalculator.test.js",
     aiPromptTask: "ส่งฟังก์ชันคำนวณที่เขียนใน JS ให้ AI วิเคราะห์ว่าหากผู้ใช้ส่ง string เข้ามาแทน number จะเกิดผลอย่างไร และขอให้ AI แปลงเป็น TypeScript ที่ปลอดภัย",
     jsCode: `// === JavaScript (ES6) ===
 function calculateTotal(price, quantity, discountRate = 0) {
@@ -125,7 +125,7 @@ console.log("ยอดรวม:", calculateTotal(500, 2, 10)); // 963
       "การเขียนคำสั่งวนซ้ำและการประมวลผลรายการสินค้า",
       "ทดสอบย่อยครั้งที่ 1: วัดความรู้พื้นฐาน Type & Logic (ปิดการใช้ AI)"
     ],
-    labWorksheet: "ใบงานที่ 2 ส่วนที่ 2: เขียนโปรแกรมคัดกรองข้อมูลคำสั่งซื้อที่ผิดพลาด ป้องกันยอดติดลบ และทำแบบทดสอบย่อย 1 (15 นาที)",
+    labWorksheet: "ใบงานที่ 2 ส่วนที่ 2 (orderCalculator.js): เขียนฟังก์ชัน validateAndProcessOrder() คัดกรองข้อมูลคำสั่งซื้อที่ผิดพลาด ป้องกันยอดติดลบ และทำแบบทดสอบย่อย 1 (15 นาที)",
     aiPromptTask: "ให้ AI ช่วยสร้างชุดข้อมูลทดสอบ (Edge Cases) เช่น ราคาสินค้าเป็นลบ, จำนวนศูนย์, ข้อความว่างเปล่า เพื่อนำมาใช้ทดสอบโค้ด",
     jsCode: `// === JavaScript (ES6) ===
 function validateAndProcessOrder(order) {
@@ -172,12 +172,12 @@ function validateAndProcessOrder(order: OrderInput): OrderResult {
     labHours: 2,
     summary: "การจัดการ Array 1D และ 2D, Higher-order Functions (map, filter, reduce), String manipulation, และการเปรียบเทียบค่าแบบ Primitive vs Reference",
     topics: [
-      "Typed Arrays ใน TypeScript (เช่น string[], number[], Product[])",
+      "การจัดการ Array ใน JavaScript (ES6+) และ Typed Arrays ใน TS (เช่น ProductSale[])",
       "การใช้งาน map, filter, find, reduce เพื่อวิเคราะห์ยอดขาย",
       "String formatting, Template literals, และการค้นหาข้อความ",
       "ความแตกต่างระหว่าง Value Equality กับ Reference Equality"
     ],
-    labWorksheet: "ใบงานที่ 3: สร้างชุดข้อมูลสินค้า 8 รายการ ใช้ .filter() กรองสินค้าหมวด IT ที่ยอดขายเกิน 1,000 บาท ใช้ .map() สร้างรายงาน และใช้ .reduce() คำนวณยอดรวมพร้อม VAT 7% โดยคงหลัก Immutability",
+    labWorksheet: "ใบงานที่ 3 (salesAnalytics.js): สร้างชุดข้อมูล ProductSale 8 รายการ ใช้ .filter() กรองหมวด IT ที่ยอดขายเกิน 1,000 บาท ใช้ .map() สร้างรายงาน และใช้ .reduce() คำนวณยอดรวมพร้อม VAT 7% โดยทดสอบ Immutability ใน salesAnalytics.test.js",
     aiPromptTask: "ส่งโค้ดการคำนวณยอดขายด้วย for loop ธรรมดา ให้ AI แนะนำวิธีเขียนใหม่ด้วย modern functional methods (.filter, .reduce) แล้วเปรียบเทียบผล",
     jsCode: `// === JavaScript (ES6) ===
 const products = [
@@ -305,7 +305,7 @@ describe("เครื่องคิดเลขอย่างง่าย (Ty
       "ความแตกต่างระหว่าง Instance Member กับ Static Member (Utility Methods)",
       "การอ่านและเขียนสัญลักษณ์ UML Class Diagram เบื้องต้น"
     ],
-    labWorksheet: "ใบงานที่ 5 ส่วนที่ 1: วาด Class Diagram ระบบจัดการสินค้า (Product) และแปลงเป็นคลาสใน TypeScript พร้อมสร้าง Instance ทดสอบ 3 ชิ้น",
+    labWorksheet: "ใบงานที่ 5 ส่วนที่ 1 (BankAccount.js): วาด Class Diagram ระบบบัญชีธนาคาร และแปลงเป็นคลาส BankAccount ด้วย JavaScript (ES6+) พร้อมเมธอด deposit, withdraw และประวัติธุรกรรม",
     aiPromptTask: "ให้ AI อ่านคำอธิบายโจทย์ร้านกาแฟ แล้วเสนอ Class Diagram ในรูปแบบ Mermaid.js จากนั้นนักศึกษาตรวจทานและปรับปรุงให้ตรงกับเงื่อนไข",
     jsCode: `// === JavaScript (ES6) ===
 class CoffeeCup {
@@ -363,15 +363,15 @@ console.log("ยอดแก้วสะสม:", CoffeeCup.totalCupsSold);`
     clos: ["CLO2", "CLO3", "CLO5", "CLO6"],
     theoryHours: 2,
     labHours: 2,
-    summary: "หัวใจเสาหลักที่ 1 ของ OOP: การห่อหุ้มข้อมูล (Encapsulation), Access Modifiers (private, protected, public, readonly), Getters/Setters, การนำเสนอแบบร่างโครงงานครั้งที่ 1 และ Quiz 2",
+    summary: "หัวใจเสาหลักที่ 1 ของ OOP: การห่อหุ้มข้อมูล (Encapsulation) ด้วย Private Fields (#) ใน JS และ Access Modifiers ใน TS, Getters/Setters, การนำเสนอแบบร่างโครงงานครั้งที่ 1 และ Quiz 2",
     topics: [
       "แนวคิด Information Hiding และ Data Integrity",
-      "Access Modifiers: public, private, protected, readonly",
+      "การห่อหุ้มข้อมูลใน JS (#private field) และ Access Modifiers ใน TS (public, private, protected, readonly)",
       "การเขียน Getter และ Setter เพื่อตรวจสอบข้อมูลก่อนบันทึก",
       "ส่งแบบร่างโครงงานครั้งที่ 1 (Problem Domain & Initial Class Diagram)",
       "ทดสอบย่อยครั้งที่ 2: การออกแบบคลาสและการห่อหุ้มข้อมูล (ห้ามใช้ AI)"
     ],
-    labWorksheet: "ใบงานที่ 5 ส่วนที่ 2: ปรับปรุงคลาสให้ข้อมูลสำคัญทั้งหมดเป็น private และเขียน Setter ตรวจสอบความถูกต้อง พร้อมส่งโครงงานร่าง 1",
+    labWorksheet: "ใบงานที่ 5 ส่วนที่ 2 (BankAccount.js): ใช้ #balance แบบ Private ป้องกันการแก้ไขยอดเงินโดยตรง เขียน Getter/Setter ตรวจสอบยอดติดลบ ทดสอบด้วย BankAccount.test.js (5 เคส) และส่งโครงงานร่าง 1",
     aiPromptTask: "ให้ AI ช่วยวิเคราะห์ว่า Class ของเรามีช่องโหว่ด้าน Data Integrity ตรงไหนบ้าง (เช่น ตัวแปรใดยังถูกแก้ไขจากภายนอกได้โดยตรง)",
     jsCode: `// === JavaScript (ES6 / ES2022) ===
 class UserProfile {
@@ -428,13 +428,26 @@ class UserProfile {
     topics: [
       "สอบข้อเขียน/ปฏิบัติการในห้องแล็บ FMS504 (2 ชั่วโมง)",
       "วิเคราะห์โจทย์ธุรกิจ ออกแบบ Class Diagram",
-      "เขียนโปรแกรมด้วย TypeScript/JS บังคับใช้ Encapsulation และ Methods",
+      "เขียนโปรแกรมด้วย JavaScript (ES6+) หรือ TypeScript บังคับใช้ Encapsulation และ Methods",
       "เขียน Unit Test ด้วย Vitest ให้ผ่านตามข้อกำหนดที่กำหนดให้"
     ],
     labWorksheet: "ข้อสอบกลางภาค: พัฒนาระบบคำนวณและประมวลผลคำสั่งซื้อสินค้าตาม Spec ที่กำหนด พร้อม Unit Test ตรวจสอบ 4 เคส",
     aiPromptTask: "ไม่อนุญาตให้ใช้เครื่องมือ AI ในช่วงการสอบกลางภาค",
-    jsCode: `// === ข้อสอบเน้นการเขียนฟังก์ชันและคลาสด้วยตนเอง ===
-// ทดสอบความเข้าใจเรื่อง Scope, Reference และการจัดการข้อมูล`,
+    jsCode: `// === แนวข้อสอบกลางภาค (JavaScript ES6+) ===
+class OrderItem {
+  #price;
+  #qty;
+  constructor(name, price, qty) {
+    if (price <= 0 || qty <= 0) throw new Error("ข้อมูลราคาหรือจำนวนไม่ถูกต้อง");
+    this.name = name;
+    this.#price = price;
+    this.#qty = qty;
+  }
+  getSubtotal() {
+    return this.#price * this.#qty;
+  }
+}
+console.log(new OrderItem("เมาส์ไร้สาย", 450, 2).getSubtotal()); // 900`,
     tsCode: `// === ข้อสอบประเมิน Type Safety, Encapsulation, และ Unit Test ===
 // นักศึกษาพัฒนาคลาสตาม UML Diagram ที่ระบุในข้อสอบ`
   },
@@ -454,7 +467,7 @@ class UserProfile {
       "ความสัมพันธ์แบบ 'has-a' (Composition & Aggregation) เช่น Order มี OrderItems",
       "ข้อควรระวัง: Composition over Inheritance ในการออกแบบซอฟต์แวร์ยุคใหม่"
     ],
-    labWorksheet: "ใบงานที่ 6: สร้างคลาสแม่ Vehicle และคลาสลูก Car, ElectricCar พร้อมคลาส CustomerOrder ที่ประกอบด้วยสินค้าหลายรายการ",
+    labWorksheet: "ใบงานที่ 6 (Employee.js): สร้างคลาสแม่ Employee และคลาสลูก FullTimeEmployee, HourlyEmployee (Inheritance & super()) พร้อมคลาส DepartmentManager (Composition) และทดสอบใน Employee.test.js",
     aiPromptTask: "ให้ AI อธิบายความแตกต่างระหว่าง is-a (Inheritance) กับ has-a (Composition) พร้อมยกตัวอย่างระบบร้านค้า E-Commerce",
     jsCode: `// === JavaScript (ES6) ===
 class Account {
@@ -515,14 +528,14 @@ class SavingsAccount extends Account {
     clos: ["CLO1", "CLO2", "CLO3"],
     theoryHours: 2,
     labHours: 2,
-    summary: "เสาหลักที่ 3 ของ OOP: การพ้องรูป (Polymorphism), Method Overriding, คีย์เวิร์ด override, และการสร้าง Abstract Classes เพื่อกำหนดมาตรฐานให้คลาสลูก",
+    summary: "เสาหลักที่ 3 ของ OOP: การพ้องรูป (Polymorphism) และ Method Overriding ใน JavaScript (ES6+) พร้อมเรียนรู้คีย์เวิร์ด override และ Abstract Class ใน TypeScript เป็นส่วนเสริม",
     topics: [
       "แนวคิด Polymorphism: อินเทอร์เฟซเดียว มีหลายพฤติกรรม",
-      "Method Overriding และคีย์เวิร์ด override ใน TypeScript",
-      "Abstract Class และ Abstract Methods",
-      "Dynamic Dispatch: การเรียกเมธอดผ่านตัวแปรประเภทคลาสแม่"
+      "Method Overriding ใน JavaScript (ES6+) และคีย์เวิร์ด override ใน TypeScript",
+      "การจำลอง Abstract Method (JS) และ Abstract Class (TS)",
+      "Dynamic Dispatch: การเรียกเมธอดผ่านออบเจกต์หลายชนิดในคอลเลกชันเดียว"
     ],
-    labWorksheet: "ใบงานที่ 7 ส่วนที่ 1: สร้าง Abstract Class Employee และคลาสลูก FullTimeEmployee กับ HourlyEmployee ที่คำนวณเงินเดือนต่างกัน",
+    labWorksheet: "ใบงานที่ 7 ส่วนที่ 1 (PaymentGateway.js): สร้างคลาสฐาน PaymentGateway และคลาสลูก PromptPayPayment, CreditCardPayment, TrueMoneyPayment ที่คำนวณค่าธรรมเนียมและชำระเงินต่างกัน",
     aiPromptTask: "ให้ AI ช่วยตรวจสอบโค้ดการทำ Polymorphism ว่าเขียนได้ถูกต้องตามหลัก OOP หรือไม่ และมีข้อใดควรระวังเรื่อง Type",
     jsCode: `// === JavaScript (ES6) ===
 class NotificationSender {
@@ -582,14 +595,14 @@ senders.forEach(s => {
     clos: ["CLO2", "CLO3", "CLO4"],
     theoryHours: 2,
     labHours: 2,
-    summary: "เสาหลักที่ 4 ของ OOP: Abstraction ผ่าน TypeScript Interfaces, คีย์เวิร์ด implements, การลดการผูกมัด (Loose Coupling) และปูพื้นฐานสู่ Props ใน React/Vue",
+    summary: "เสาหลักที่ 4 ของ OOP: Abstraction ผ่าน Duck Typing & Contract Pattern ใน JS และ TypeScript Interfaces (implements), การลดการผูกมัด (Loose Coupling) ปูพื้นฐานสู่ Web/Mobile",
     topics: [
-      "ความแตกต่างระหว่าง Class, Abstract Class และ Interface",
-      "การใช้ implements สำหรับหลายอินเทอร์เฟซ (Multiple Interface Implementation)",
+      "ความแตกต่างระหว่าง Class, Duck Typing Contract (JS) และ Abstract Class / Interface (TS)",
+      "การใช้ contract ร่วมกันและ implements ใน TypeScript",
       "Dependency Inversion เบื้องต้น: ขึ้นกับ Abstraction ไม่ขึ้นกับ Concrete Class",
-      "การนำ Interface ไปใช้กำหนด Data Models และ API Response สู่ Web/Mobile"
+      "การนำ Contract/Interface ไปใช้กำหนด Data Models และ API Response สู่ Web/Mobile"
     ],
-    labWorksheet: "ใบงานที่ 7 ส่วนที่ 2: สร้าง Interface IRepository และพัฒนาคลาส MockDataRepository กับ FileDataRepository ที่ทำตามสัญญาเดียวกัน",
+    labWorksheet: "ใบงานที่ 7 ส่วนที่ 2 (PaymentGateway.js): พัฒนา CheckoutManager รับช่องทางชำระเงินแบบ Loose Coupling และทดสอบด้วย PaymentGateway.test.js (4 เคส)",
     aiPromptTask: "ส่งข้อกำหนดระบบคลังสินค้าให้ AI ช่วยสกัด Interface ที่จำเป็น พร้อมอธิบายว่าแต่ละเมธอดควรรับ parameter อะไรและคืนค่าประเภทใด",
     jsCode: `// === JavaScript (ES6) ===
 // JS ไม่มี interface จึงต้องอาศัย Duck Typing
@@ -630,14 +643,14 @@ class DatabaseService {
     clos: ["CLO3", "CLO4"],
     theoryHours: 2,
     labHours: 2,
-    summary: "การจัดเก็บและค้นหาข้อมูลด้วย Collections (Map, Set), แนวคิด Generics `<T>` เพื่อความยืดหยุ่นและปลอดภัยของ Type และการทดสอบย่อยครั้งที่ 3",
+    summary: "การจัดเก็บและค้นหาข้อมูลด้วย Collections (Map, Set) ใน JavaScript (ES6+), แนวคิด Repository สำหรับจัดการ Entity และส่วนเสริม Generics `<T>` ใน TypeScript พร้อมทดสอบย่อยครั้งที่ 3",
     topics: [
-      "Collections ยุคใหม่: Map (Key-Value) และ Set (ข้อมูลไม่ซ้ำ)",
-      "Generic Functions และ Generic Classes `<T>`",
-      "การสร้าง Generic Repository สำหรับจัดการข้อมูล Entity ใดๆ ก็ได้",
-      "ทดสอบย่อยครั้งที่ 3: Inheritance, Polymorphism และ Interface (ห้ามใช้ AI)"
+      "Collections ยุคใหม่: Map (Key-Value) และ Set (ข้อมูลไม่ซ้ำ) ใน JS/TS",
+      "การสร้าง Reusable Repository ใน JS และ Generic Functions/Classes `<T>` ใน TS",
+      "การสร้าง InMemoryRepository สำหรับจัดการข้อมูล Entity ใดๆ ก็ได้",
+      "ทดสอบย่อยครั้งที่ 3: Inheritance, Polymorphism และ Contract/Interface (ห้ามใช้ AI)"
     ],
-    labWorksheet: "ใบงานที่ 8 ส่วนที่ 1: สร้างคลาส DataStore<T> ที่รองรับการเพิ่ม ค้นหาตาม id และลบข้อมูลของ Entity ใดๆ และทำ Quiz 3",
+    labWorksheet: "ใบงานที่ 8 ส่วนที่ 1 (GenericRepository.js): สร้างคลาส InMemoryRepository ด้วย Map (#items) รองรับ add, getById, getAll, delete(id) และทำ Quiz 3",
     aiPromptTask: "ให้ AI อธิบายแนวคิด Generics <T> โดยเปรียบเทียบกับกล่องพัสดุที่ใส่ของได้ทุกอย่างแต่ระบุประเภทของข้างในได้อย่างปลอดภัย",
     jsCode: `// === JavaScript (ES6) ===
 class DataStore {
@@ -689,7 +702,7 @@ class DataStore<T extends Identifiable> {
       "เทคนิค Code Refactoring: Clean Code, DRY (Don't Repeat Yourself)",
       "ส่งความก้าวหน้าโครงงานครั้งที่ 2 (Core Classes + Unit Tests เสร็จสมบูรณ์)"
     ],
-    labWorksheet: "ใบงานที่ 8 ส่วนที่ 2: สร้าง Custom Errors สำหรับระบบ เช่น InsufficientFundsError, ProductNotFoundError และเขียน Unit Test ดักจับ",
+    labWorksheet: "ใบงานที่ 8 ส่วนที่ 2 (GenericRepository.js): สร้าง Custom Error Classes (ItemNotFoundError, DuplicateItemError) และเขียน Unit Test ดักจับใน GenericRepository.test.js (5 เคส) พร้อมส่งความก้าวหน้า 2",
     aiPromptTask: "ส่งโค้ดฟังก์ชันที่มี if-else ซ้อนกันหลายชั้นให้ AI ช่วย Refactor ให้อ่านง่ายขึ้นตามแนวทาง Clean Code แล้วทดสอบว่าผลลัพธ์ยังเหมือนเดิม",
     jsCode: `// === JavaScript (ES6) ===
 class InsufficientFundsError extends Error {
@@ -730,7 +743,7 @@ export class InsufficientFundsError extends Error {
       "การจำลอง Service Layer สำหรับสร้าง API Endpoint แบบเบื้องต้น",
       "เตรียมพร้อมข้อมูลและสถาปัตยกรรมเพื่อเชื่อมต่อกับ Database (Supabase)"
     ],
-    labWorksheet: "ใบงานที่ 9: สร้างหน้าเว็บ HTML/TS แสดงผลรายการสินค้าจาก ProductStore Class พร้อมปุ่มกดสั่งซื้อและตัดสต็อกแบบเรียลไทม์",
+    labWorksheet: "ใบงานที่ 9 (posService.js): สร้าง Service Class PosService (#cart, addItem, removeItem, getCartItems, calculateTotal, clearCart) เชื่อมต่อหน้าเว็บ index.html/app.js และทดสอบ posService.test.js (4 เคส)",
     aiPromptTask: "ให้ AI ช่วยแนะนำวิธีเขียน Service Class เพื่อทำหน้าที่สื่อสารระหว่าง UI กับ DataStore โดยไม่มีการผูกมัดโค้ดเข้าหากันแน่นเกินไป",
     jsCode: `// === JavaScript (ES6) ===
 // Service Layer ที่เรียกใช้ Model
@@ -776,11 +789,32 @@ export class CartService implements ICartService {
       "การตรวจสอบ Test Coverage และความถูกต้องของระบบ",
       "การนำเสนอโครงงาน การส่งมอบ Repository และแบบบันทึก AI Disclosure Log"
     ],
-    labWorksheet: "ใบงานที่ 10: จัดทำคู่มือ README.md บน GitHub ตรวจสอบโค้ดด้วย Linter/Test Suite นำเสนอผลงาน และส่ง AI Disclosure Log ฉบับสมบูรณ์",
+    labWorksheet: "ใบงานที่ 10 (integrationCheck.js): จัดทำคู่มือ README.md สร้างฟังก์ชัน runPreDeliveryAudit ตรวจสอบความพร้อมโครงงาน ทำ Peer Review และส่ง AI Disclosure Log ฉบับสมบูรณ์",
     aiPromptTask: "ให้นักศึกษาใช้ AI ช่วยสรุป Release Note และคู่มือการติดตั้งโปรแกรม จากนั้นตรวจทานความถูกต้องด้วยตนเองก่อนเผยแพร่",
-    jsCode: `// === JavaScript (ES6) ===
-// README.md Summary & Project Integration Check`,
+    jsCode: `// === JavaScript (ES6+) ===
+// integrationCheck.js: ตรวจสอบความพร้อมก่อนส่งมอบ
+export function runPreDeliveryAudit(project) {
+  const issues = [];
+  if (!project.hasReadme) issues.push("ขาดไฟล์ README.md");
+  if (!project.hasAiLog) issues.push("ขาด AI Disclosure Log");
+  if (!project.allTestsPassed) issues.push("ชุดทดสอบ Vitest ยังไม่ผ่านทั้งหมด");
+  return { ready: issues.length === 0, issues };
+}
+
+console.log(runPreDeliveryAudit({ hasReadme: true, hasAiLog: true, allTestsPassed: true }));`,
     tsCode: `// === TypeScript (TS) ===
-// Full Architecture: Domain Classes + Interfaces + Vitest Suite + AI Disclosure`
+export interface ProjectAuditInput {
+  hasReadme: boolean;
+  hasAiLog: boolean;
+  allTestsPassed: boolean;
+}
+
+export function runPreDeliveryAudit(project: ProjectAuditInput): { ready: boolean; issues: string[] } {
+  const issues: string[] = [];
+  if (!project.hasReadme) issues.push("ขาดไฟล์ README.md");
+  if (!project.hasAiLog) issues.push("ขาด AI Disclosure Log");
+  if (!project.allTestsPassed) issues.push("ชุดทดสอบ Vitest ยังไม่ผ่านทั้งหมด");
+  return { ready: issues.length === 0, issues };
+}`
   }
 ];

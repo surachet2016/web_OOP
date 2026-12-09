@@ -16,7 +16,7 @@ export const CH9_SLIDES: ChapterSlides = {
       bullets: [
         "ในบทที่ 1–8 เราได้พัฒนาคลาสและทดสอบผลลัพธ์ผ่าน Terminal และ Vitest",
         "ในอดีต วิชา OOP มักใช้ JavaFX หรือ Swing ในการสร้างหน้าต่างเดสก์ท็อป ซึ่งปัจจุบันแทบไม่มีการใช้งานในตลาดงานแล้ว",
-        "ในหลักสูตรปรับปรุงปี 2569 เรานำคลาส TypeScript ที่เขียนไว้ไปเชื่อมต่อกับ **Modern Web Interface (HTML/CSS/TS)** ทันที",
+        "ในหลักสูตรปรับปรุงปี 2569 เรานำคลาส JavaScript (ES6+) และ TypeScript ที่เขียนไว้ไปเชื่อมต่อกับ **Modern Web Interface (HTML/CSS/JS)** ทันที",
         "นี่คือสะพานเชื่อมที่ส่งตรงสู่วิชา 'การพัฒนาเว็บแอปพลิเคชัน (React/Vue + Hono)' ในเทอมถัดไปอย่างไร้รอยต่อ!"
       ]
     },
@@ -51,17 +51,26 @@ export const CH9_SLIDES: ChapterSlides = {
     },
     {
       id: 4,
-      title: "การสร้างโมเดลบริการ (Service Layer) ใน TypeScript",
+      title: "การสร้างโมเดลบริการ (Service Layer) ใน JS และ TS",
       bullets: [
-        "สร้าง Interface `ICartService` เพื่อเป็นสัญญาระหว่าง UI กับ Business Logic"
+        "แยก Business Logic ออกจาก UI ด้วย Service Class (ใน JS เขียนคลาสตรงๆ และเพิ่ม Interface `CheckoutResult` ได้ใน TS)"
       ],
       hasCode: true,
-      jsCode: `// JS: Service
-class CartService {
-  constructor(cart) { this.cart = cart; }
+      jsCode: `// JS (ES6+): Service Layer แยกการคำนวณออกจากหน้าเว็บ
+export class CartService {
+  #cart;
+
+  constructor(cart) {
+    this.#cart = cart;
+  }
+
   checkout() {
-    const total = this.cart.calculateTotal();
-    return { success: true, total };
+    const total = this.#cart.calculateTotal();
+    return {
+      success: true,
+      total,
+      transactionTime: new Date().toISOString()
+    };
   }
 }`,
       tsCode: `// TS: มี Interface ควบคุมผลลัพธ์
@@ -88,16 +97,21 @@ export class CartService {
       id: 5,
       title: "การเชื่อมต่อกับ DOM (Document Object Model)",
       bullets: [
-        "เราสามารถใช้ TypeScript ดึง Element จากหน้าเว็บได้อย่างปลอดภัยด้วย Type Assertion หรือ Type Narrowing:",
-        "• `const btn = document.getElementById('checkout-btn') as HTMLButtonElement;`",
-        "• `const input = document.getElementById('qty-input') as HTMLInputElement;`",
-        "ผูก Event Listener เช่น `click` หรือ `submit` เข้ากับเมธอดของ Service Class"
+        "ใช้ JavaScript ดึง Element จากหน้าเว็บและผูก Event Listener เข้ากับเมธอดของ Service Class:",
+        "• `const btn = document.getElementById('checkout-btn');` (ใน TS ระบุ Type เพิ่มด้วย `as HTMLButtonElement | null`)",
+        "• `const input = document.getElementById('qty-input');`",
+        "ผูก Event Listener เช่น `click` หรือ `submit` เข้ากับเมธอดของ Service Class โดยไม่เขียนสูตรคำนวณปนใน Event Handler"
       ],
       hasCode: true,
-      jsCode: `// JS
-document.getElementById("btn").addEventListener("click", () => {
-  cartService.checkout();
-});`,
+      jsCode: `// JS (ES6+): เชื่อมต่อ DOM เข้ากับ Service Layer
+const checkoutBtn = document.getElementById("checkout-btn");
+
+if (checkoutBtn) {
+  checkoutBtn.addEventListener("click", () => {
+    const result = cartService.checkout();
+    alert(\`ชำระเงินสำเร็จ ยอดรวม \${result.total} บาท\`);
+  });
+}`,
       tsCode: `// TS
 const checkoutBtn = document.getElementById("checkout-btn") as HTMLButtonElement | null;
 
@@ -171,7 +185,7 @@ if (checkoutBtn) {
       id: 12,
       title: "การใช้ AI ช่วยสร้างส่วนติดต่อผู้ใช้ (UI Prototyping)",
       bullets: [
-        "นักศึกษาสามารถนำคลาส TypeScript ที่ออกแบบเสร็จแล้ว ป้อนให้ AI แล้วขอให้ AI ช่วยออกแบบหน้าจอ HTML/Tailwind CSS เบื้องต้นสำหรับทดสอบได้",
+        "นักศึกษาสามารถนำคลาส JavaScript (ES6+) / TypeScript ที่ออกแบบเสร็จแล้ว ป้อนให้ AI แล้วขอให้ AI ช่วยออกแบบหน้าจอ HTML/CSS เบื้องต้นสำหรับทดสอบได้",
         "เงื่อนไข: ต้องเข้าใจโค้ดที่ AI สร้าง และผูก Event Listener กับคลาสของตนเองอย่างถูกต้อง พร้อมบันทึกใน AI Disclosure Log"
       ]
     },
@@ -180,10 +194,10 @@ if (checkoutBtn) {
       title: "สรุปบทที่ 9 และกิจกรรมปฏิบัติการใบงานที่ 9",
       bullets: [
         "สรุป: สถาปัตยกรรม 3 ชั้น (Presentation, Service, Data) ทำให้ซอฟต์แวร์มีความยืดหยุ่นสูง พร้อมเชื่อมต่อกับ Web, Mobile และ Database",
-        "ใบงานที่ 9 ในห้องแล็บ:",
-        "• สร้างหน้าเว็บ Mini POS Dashboard ด้วย HTML, CSS และ TypeScript",
-        "• เชื่อมต่อหน้าจอกับ `ProductStore` และ `CartService`",
-        "• ทดสอบการสั่งซื้อและตัดสต็อกสินค้าผ่านเบราว์เซอร์จริง",
+        "ใบงานที่ 9 ในห้องแล็บ (posService.js):",
+        "• สร้าง Service Class `PosService` (มี `#cart`, `addItem`, `removeItem`, `getCartItems`, `calculateTotal`, `clearCart`)",
+        "• เชื่อมต่อกับหน้าเว็บ `index.html` และ `app.js` ผ่าน DOM Events",
+        "• เขียนชุดทดสอบ Vitest (`posService.test.js`) 4 กรณีทดสอบโดยไม่ต้องเปิดเบราว์เซอร์",
         "สัปดาห์หน้า: บทที่ 10 การบูรณาการระบบ การตรวจทานโค้ด (Peer Review) และส่งมอบผลงาน"
       ]
     },

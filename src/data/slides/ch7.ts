@@ -16,7 +16,7 @@ export const CH7_SLIDES: ChapterSlides = {
       bullets: [
         "ในบทนี้ เราจะเรียนรู้ 2 เสาหลักสุดท้ายที่ทำให้ OOP ทรงพลังที่สุด:",
         "1. Polymorphism (การพ้องรูป): ความสามารถในการตอบสนองคำสั่งเดียวกันด้วยพฤติกรรมเฉพาะตัว",
-        "2. Abstraction ผ่าน Interface: การกำหนด 'สัญญาข้อตกลง (Contract)' โดยไม่ผูกติดกับการทำงานภายใน",
+        "2. Abstraction ผ่าน Duck Typing / Contract (JS) และ Interface (TS): การกำหนด 'สัญญาข้อตกลง (Contract)' โดยไม่ผูกติดกับการทำงานภายใน",
         "ความรู้ในบทนี้คือ 'แก่นแท้' ที่จะนำไปใช้โดยตรงในวิชา Web Application (React/Vue + Hono) ในชั้นปีที่ 3!"
       ]
     },
@@ -39,11 +39,20 @@ export const CH7_SLIDES: ChapterSlides = {
         "แบบมี Polymorphism: สั่ง `customer.calculateDiscount()` คำสั่งเดียว จบ! ออบเจกต์แต่ละตัวจะรู้สูตรคำนวณของตัวเองโดยอัตโนมัติ"
       ],
       hasCode: true,
-      jsCode: `// แบบไม่มี Polymorphism (แก้ยาก โตยาก)
-function getDiscount(type, price) {
-  if (type === "VIP") return price * 0.8;
-  if (type === "Gold") return price * 0.9;
-  return price;
+      jsCode: `// JS (ES6+): ใช้ Polymorphism (ทุกคลาสมี getDiscount(price) เหมือนกัน)
+class VipCustomer {
+  getDiscount(price) { return price * 0.8; }
+}
+class GoldCustomer {
+  getDiscount(price) { return price * 0.9; }
+}
+class RegularCustomer {
+  getDiscount(price) { return price; }
+}
+
+// ฟังก์ชันเรียกใช้เมธอดเดียว ไม่ต้องเขียน if-else แยกประเภท
+function checkout(customer, price) {
+  return customer.getDiscount(price);
 }`,
       tsCode: `// แบบ Polymorphism: เรียกเมธอดเดียวกัน พฤติกรรมต่างกัน
 interface Customer {
@@ -89,10 +98,22 @@ function checkout(c: Customer, total: number): number {
         "สร้างคลาสแม่ `PaymentProcessor` และมี abstract method `processPayment`"
       ],
       hasCode: true,
-      jsCode: `// ใน JS ไม่มี keyword abstract แท้ ต้อง throw error ใน constructor เอาเอง
+      jsCode: `// JS (ES6+): จำลอง Abstract Class ด้วย new.target และต่อยอดด้วย extends
 class PaymentProcessor {
   constructor() {
-    if (new.target === PaymentProcessor) throw new Error("ห้าม new Abstract Class");
+    if (new.target === PaymentProcessor) {
+      throw new Error("ห้าม new Abstract Class โดยตรง");
+    }
+  }
+  process(amount) {
+    throw new Error("คลาสลูกต้อง override เมธอด process()");
+  }
+}
+
+class PromptPayProcessor extends PaymentProcessor {
+  process(amount) {
+    console.log(\`ชำระผ่าน PromptPay ยอด \${amount} บาท\`);
+    return true;
   }
 }`,
       tsCode: `// ใน TypeScript มีคีย์เวิร์ด abstract แท้จริงเหมือน Java
@@ -126,7 +147,21 @@ abstract class PaymentProcessor {
         "เราสามารถแบ่ง Interface ออกเป็นชิ้นเล็กๆ ที่ชัดเจน (Interface Segregation Principle)"
       ],
       hasCode: true,
-      jsCode: `// JS: ไม่มี keyword interface`,
+      jsCode: `// JS (ES6+): ใช้ Duck Typing — คลาสที่มีเมธอด print() และ shareViaEmail() ครบตามข้อตกลง
+class TaxInvoice {
+  constructor(invoiceNumber) {
+    this.invoiceNumber = invoiceNumber;
+  }
+
+  print() {
+    console.log(\`กำลังพิมพ์ใบแจ้งหนี้: \${this.invoiceNumber}\`);
+  }
+
+  shareViaEmail(email) {
+    console.log(\`ส่งใบเสร็จ \${this.invoiceNumber} ไปยัง \${email}\`);
+    return true;
+  }
+}`,
       tsCode: `// TS: แบ่งสัญญาเป็นชิ้นเล็กๆ
 interface Printable {
   print(): void;
@@ -172,7 +207,25 @@ class TaxInvoice implements Printable, Shareable {
         "ช่วยให้เราสามารถสร้างสัญญาระดับสูงที่ต่อยอดจากสัญญาระดับพื้นฐานได้"
       ],
       hasCode: true,
-      jsCode: `// JS: ไม่มี`,
+      jsCode: `// JS (ES6+): ขยายคุณสมบัติและพฤติกรรมผ่าน extends
+class User {
+  constructor(id, name) {
+    this.id = id;
+    this.name = name;
+  }
+}
+
+class AdminUser extends User {
+  constructor(id, name, role, permissions = []) {
+    super(id, name);
+    this.role = role; // "SUPER_ADMIN" | "MANAGER"
+    this.permissions = permissions;
+  }
+
+  hasPermission(action) {
+    return this.permissions.includes(action);
+  }
+}`,
       tsCode: `// TS
 interface User {
   id: string;
@@ -224,14 +277,19 @@ interface AdminUser extends User {
         "สร้างอาร์เรย์ของ Interface `IPaymentGateway[]` แล้ววนลูปสั่งชำระเงินทุกช่องทาง พร้อมตรวจผลลัพธ์"
       ],
       hasCode: true,
-      jsCode: `// payment.test.js
+      jsCode: `// PaymentGateway.test.js
 import { describe, it, expect } from "vitest";
+import { PromptPayPayment, CreditCardPayment, TrueMoneyPayment } from "./PaymentGateway.js";
 
-describe("Polymorphism Test", () => {
-  it("ทุกช่องทางชำระเงินต้องมีเมธอด pay และคืนค่า boolean", () => {
-    const gateways = [new PromptPay(), new CreditCard()];
-    gateways.forEach(g => {
-      expect(typeof g.pay(100)).toBe("boolean");
+describe("Polymorphism Payment Test (JS)", () => {
+  it("ทุกช่องทางชำระเงินต้องมีเมธอด processPayment และคืนค่าบูลีน", () => {
+    const gateways = [
+      new PromptPayPayment("0812345678"),
+      new CreditCardPayment("4111-xxxx-1111"),
+      new TrueMoneyPayment("0899999999")
+    ];
+    gateways.forEach((g) => {
+      expect(typeof g.processPayment(100)).toBe("boolean");
     });
   });
 });`,
@@ -259,9 +317,9 @@ describe("Polymorphism Test (TypeScript)", () => {
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 12 ในห้องปฏิบัติการ FMS504 (ระยะเวลา 20 นาที)",
         "หัวข้อที่ออกสอบ:",
-        "• การสร้างและการสืบทอดด้วย `extends` และ `super`",
-        "• การประกาศ `abstract class` และการเขียน method overriding ด้วยคีย์เวิร์ด `override`",
-        "• การประกาศ `interface` และการผูกมัดด้วย `implements`",
+        "• การสร้างและการสืบทอดด้วย `extends` และ `super` ใน JS/TS",
+        "• การเขียน Method Overriding และการจำลองสัญญาข้อตกลง (Duck Typing) ใน JS",
+        "• ส่วนเสริม TS: `abstract class`, `override` และ `interface` + `implements`",
         "กติกา: สอบเดี่ยวในห้องแล็บ ปิดการใช้ AI ทุกชนิด"
       ]
     },
@@ -269,11 +327,11 @@ describe("Polymorphism Test (TypeScript)", () => {
       id: 16,
       title: "สรุปบทที่ 7 และกิจกรรมปฏิบัติการใบงานที่ 7",
       bullets: [
-        "สรุป: Polymorphism และ Interface คือหัวใจของการออกแบบระบบที่ยืดหยุ่น ปลอดภัย และต่อขยายได้ไม่รู้จบ",
-        "ใบงานที่ 7 ในห้องแล็บ:",
-        "1. สร้าง Interface `IRepository` สำหรับระบบจัดเก็บข้อมูล",
-        "2. พัฒนาคลาส `InMemoryRepository` และ `MockDatabaseRepository` ที่ทำตามสัญญาเดียวกัน",
-        "3. เขียนชุดทดสอบ Vitest ทดสอบการทำงานของทั้งสองคลาส",
+        "สรุป: Polymorphism และสัญญาข้อตกลง (Contract / Interface) คือหัวใจของการออกแบบระบบที่ยืดหยุ่นและต่อขยายได้",
+        "ใบงานที่ 7 ในห้องแล็บ (PaymentGateway.js):",
+        "1. สร้างคลาสฐาน `PaymentGateway` และคลาสลูก `PromptPayPayment`, `CreditCardPayment`, `TrueMoneyPayment`",
+        "2. สร้าง `CheckoutManager` ที่รับช่องทางชำระเงินใดก็ได้แบบ Polymorphism",
+        "3. เขียนชุดทดสอบ Vitest (`PaymentGateway.test.js`) ครบ 4 กรณีทดสอบ (และเทียบส่วนเสริม TypeScript Interface)",
         "สัปดาห์หน้า: บทที่ 8 การจัดการกลุ่มข้อมูล คอลเลกชัน เจเนริกส์ และการจัดการข้อยกเว้น"
       ]
     }

@@ -6,7 +6,7 @@ export const CH5_SLIDES: ChapterSlides = {
   titleTh: "บทที่ 5: คลาส วัตถุ และการห่อหุ้มข้อมูล (Encapsulation)",
   titleEn: "Classes, Objects, UML Diagrams & Encapsulation",
   weekRange: "สัปดาห์ที่ 6 - 7",
-  description: "แม่พิมพ์และออบเจกต์จริง, Constructor, Parameter Properties, เสาหลักที่ 1: Encapsulation, สิทธิ์การเข้าถึง (private, protected, public, readonly), Getters/Setters, UML Class Diagram, และส่งแบบร่างโครงงานครั้งที่ 1",
+  description: "แม่พิมพ์และออบเจกต์จริง, Constructor, เสาหลักที่ 1: Encapsulation (#private ใน JS ES2022+ และ private/protected/readonly ใน TS), Getters/Setters, UML Class Diagram และส่งแบบร่างโครงงานครั้งที่ 1",
   totalSlides: 16,
   slides: [
     {
@@ -77,21 +77,27 @@ class Product {
     },
     {
       id: 4,
-      title: "ทางลัดใน TypeScript: Parameter Properties",
+      title: "การประกาศ Properties: JavaScript (ES6+) vs Parameter Properties ใน TypeScript",
       bullets: [
-        "ในภาษาอย่าง Java หรือ TypeScript แบบเดิม เราต้องเขียนชื่อ Property ถึง 3 รอบ (ประกาศ, ใน parameter, และ `this.x = x`)",
-        "TypeScript มีไวยากรณ์พิเศษที่เรียกว่า 'Parameter Properties':",
-        "เพียงใส่ Access Modifier (`public`, `private`, `readonly`) หน้าพารามิเตอร์ใน constructor TypeScript จะสร้างฟิลด์และผูกค่าให้ทันทีในบรรทัดเดียว!",
-        "ประโยชน์: โค้ดสั้นลง สะอาด และลดโอกาสลืมกำหนดค่า `this.x = x`"
+        "ใน JavaScript (ES6+): กำหนด Property ด้วย `this.x = x` ภายใน `constructor` อย่างตรงไปตรงมา",
+        "ต่อยอดใน TypeScript (Parameter Properties): เพียงใส่ `public`, `private` หรือ `readonly` หน้าพารามิเตอร์ใน constructor",
+        "TypeScript จะสร้างฟิลด์ + กำหนด Type + ผูก `this.x = x` ให้ทันทีในบรรทัดเดียว ลดโอกาสลืมกำหนดค่า"
       ],
       hasCode: true,
-      jsCode: `// JS: ต้องเขียน this ทุกตัว
+      jsCode: `// JavaScript (ES6+): กำหนดฟิลด์ใน constructor ชัดเจน
 class User {
-  constructor(id, email) {
+  #age;
+  constructor(id, email, age) {
     this.id = id;
     this.email = email;
+    this.#age = age;
   }
-}`,
+  getSummary() {
+    return \`\${this.id}: \${this.email} (อายุ \${this.#age})\`;
+  }
+}
+const u = new User("U01", "somchai@pnu.ac.th", 20);
+console.log(u.getSummary());`,
       tsCode: `// TS: สั้น กระชับ ด้วย Parameter Properties
 class User {
   // บรรทัดเดียวสร้าง Property + กำหนด Type + ผูก this อัตโนมัติ!
@@ -115,21 +121,22 @@ class User {
     },
     {
       id: 6,
-      title: "สิทธิ์การเข้าถึง (Access Modifiers) ใน TypeScript",
+      title: "การควบคุมสิทธิ์เข้าถึงข้อมูล: JS (#private) vs TS Access Modifiers",
       bullets: [
-        "1. `public`: เข้าถึงได้จากทุกที่ ทั้งภายในและภายนอกคลาส (เป็นค่า Default หากไม่ระบุ)",
-        "2. `private`: เข้าถึงได้ 'เฉพาะภายในคลาสของตัวเองเท่านั้น' ห้ามภายนอกหรือคลาสลูกเข้าถึง",
-        "3. `protected`: เข้าถึงได้เฉพาะ 'ภายในคลาสของตัวเอง' และ 'คลาสลูกที่สืบทอดไป (Subclasses)'",
-        "4. `readonly`: กำหนดค่าได้เฉพาะตอนประกาศหรือภายใน constructor เท่านั้น หลังจากนั้นอ่านได้อย่างเดียว ห้ามแก้ไข"
+        "ใน JavaScript (ES2022+) ใช้ `#` นำหน้าชื่อฟิลด์ เช่น `#balance` -> บังคับซ่อนจริงในระดับ Runtime (ใครแอบเข้าถึงจะ Error ทันที)",
+        "ต่อยอดใน TypeScript ใช้คีย์เวิร์ดตามมาตรฐาน OOP สากล:",
+        "• `public`: เข้าถึงได้จากทุกที่ (ค่า Default)",
+        "• `private`: เข้าถึงได้เฉพาะภายในคลาสตัวเองเท่านั้น",
+        "• `protected`: เข้าถึงได้ในคลาสตัวเองและคลาสลูกที่สืบทอดไป",
+        "• `readonly`: อ่านได้อย่างเดียว ห้ามแก้ไขหลังสร้างออบเจกต์"
       ]
     },
     {
       id: 7,
-      title: "เปรียบเทียบการทำ Private: JS ES2022 (#) vs TypeScript (private)",
+      title: "เปรียบเทียบการทำ Private: JavaScript (#) vs TypeScript (private)",
       bullets: [
-        "ใน JavaScript ยุคใหม่ ใช้เครื่องหมาย `#` นำหน้าชื่อตัวแปร เช่น `#balance`",
-        "ใน TypeScript ใช้คำว่า `private balance: number` ซึ่งตรงตามหลักทฤษฎี OOP สากล (เหมือน Java และ C#)",
-        "VS Code จะขีดเส้นใต้สีแดงเตือนทันทีเมื่อมีโค้ดภายนอกพยายามแอบเข้าถึงตัวแปร private"
+        "ใน JavaScript (ES2022+): ใช้ `#balance = 0;` — ปลอดภัยระดับ Runtime จริง ๆ",
+        "ต่อยอดใน TypeScript: ใช้ `private balance: number = 0;` ให้ VS Code ขีดเส้นใต้สีแดงเตือนตั้งแต่ก่อนรันโปรแกรม"
       ],
       hasCode: true,
       jsCode: `// JavaScript (ใช้เครื่องหมาย #)
@@ -163,14 +170,25 @@ const acc = new BankAccount();
         "ประโยชน์: ป้องกันไม่ให้ข้อมูลที่ไม่สมเหตุสมผลหลุดรอดเข้าไปในระบบ"
       ],
       hasCode: true,
-      jsCode: `// JS
+      jsCode: `// JavaScript (ES2022+ #salary)
 class Employee {
-  get salary() { return this._salary; }
-  set salary(val) {
-    if (val < 15000) throw new Error("เงินเดือนต่ำกว่าขั้นต่ำ");
-    this._salary = val;
+  #salary = 15000;
+
+  get salary() {
+    return this.#salary;
   }
-}`,
+
+  set salary(newSalary) {
+    if (newSalary < 15000) {
+      throw new Error("เงินเดือนต้องไม่ต่ำกว่าค่าจ้างขั้นต่ำ 15,000 บาท");
+    }
+    this.#salary = newSalary;
+  }
+}
+
+const emp = new Employee();
+emp.salary = 18000;
+console.log("เงินเดือนล่าสุด:", emp.salary); // 18000`,
       tsCode: `// TS
 class Employee {
   private _salary: number = 15000;
@@ -197,11 +215,23 @@ class Employee {
         "ตัวอย่างการใช้งาน: เก็บค่านับจำนวนออบเจกต์ที่ถูกสร้างขึ้นทั้งหมด, หรือสร้าง Factory / Helper Methods"
       ],
       hasCode: true,
-      jsCode: `// JS
+      jsCode: `// JavaScript (ES6+)
 class Order {
-  static orderCount = 0;
-  constructor() { Order.orderCount++; }
-}`,
+  static totalOrders = 0;
+
+  constructor(orderId) {
+    this.orderId = orderId;
+    Order.totalOrders++;
+  }
+
+  static getReport() {
+    return \`ยอดคำสั่งซื้อสะสมทั้งหมด: \${Order.totalOrders} รายการ\`;
+  }
+}
+
+new Order("ORD-01");
+new Order("ORD-02");
+console.log(Order.getReport()); // 2 รายการ`,
       tsCode: `// TS
 class Order {
   public static totalOrders: number = 0;
@@ -240,22 +270,37 @@ class Order {
     },
     {
       id: 11,
-      title: "การแปลง UML Class Diagram สู่โค้ด TypeScript",
+      title: "การแปลง UML Class Diagram สู่โค้ด JavaScript (และ TypeScript)",
       bullets: [
-        "เมื่อเห็นแผนภาพ UML สามารถแปลงเป็นโค้ดได้อย่างตรงไปตรงมา:",
-        "1. `-` กลายเป็น `private`",
-        "2. `+` กลายเป็น `public`",
-        "3. ชนิดข้อมูลหลังเครื่องหมาย `:` กลายเป็น Type Annotation ใน TypeScript"
+        "เมื่อเห็นแผนภาพ UML สามารถแปลงเป็นโค้ด JavaScript (ES6+/ES2022) และ TypeScript ได้ตรงไปตรงมา:",
+        "1. `-` (`private`) -> ใช้ `#` ใน JavaScript (หรือ `private` ใน TypeScript)",
+        "2. `+` (`public`) -> เมธอด/พร็อพเพอร์ตี้ปกติใน JavaScript (หรือ `public` ใน TypeScript)",
+        "3. ชนิดข้อมูลหลังเครื่องหมาย `:` นำไปใช้ตรวจสอบค่าใน JS และเขียน Type Annotation ใน TS"
       ],
       hasCode: true,
-      jsCode: `// แปลงเป็น JS
+      jsCode: `// แปลงเป็น JavaScript (ES2022+) ตรงตาม UML
 class BankAccount {
   #accountNumber;
   #balance = 0;
+
   constructor(accountNumber) {
     this.#accountNumber = accountNumber;
   }
-  deposit(amount) { this.#balance += amount; }
+
+  deposit(amount) {
+    if (amount <= 0) throw new Error("ยอดเงินต้องมากกว่า 0");
+    this.#balance += amount;
+  }
+
+  withdraw(amount) {
+    if (amount > this.#balance) return false;
+    this.#balance -= amount;
+    return true;
+  }
+
+  getBalance() {
+    return this.#balance;
+  }
 }`,
       tsCode: `// แปลงเป็น TypeScript ตรงตาม UML เป๊ะๆ
 class BankAccount {
@@ -290,14 +335,22 @@ class BankAccount {
         "ทดสอบว่าเมธอด `deposit` เพิ่มเงินถูกต้อง และทดสอบว่าเมธอด `withdraw` ปฏิเสธเมื่อเงินไม่พอ"
       ],
       hasCode: true,
-      jsCode: `// account.test.js
+      jsCode: `// BankAccount.test.js (JavaScript + Vitest)
 import { describe, it, expect } from "vitest";
+import { BankAccount } from "./BankAccount.js";
 
-describe("BankAccount Test", () => {
+describe("BankAccount Test (JavaScript)", () => {
   it("ควรฝากเงินเข้าบัญชีได้ถูกต้อง", () => {
     const acc = new BankAccount("001");
     acc.deposit(500);
     expect(acc.getBalance()).toBe(500);
+  });
+
+  it("ควรปฏิเสธการถอนเงินเกินบัญชี", () => {
+    const acc = new BankAccount("001");
+    acc.deposit(200);
+    expect(acc.withdraw(500)).toBe(false);
+    expect(acc.getBalance()).toBe(200);
   });
 });`,
       tsCode: `// account.test.ts
@@ -338,8 +391,8 @@ describe("BankAccount Test (TypeScript)", () => {
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 7 ในห้องปฏิบัติการ FMS504 (20 นาที)",
         "หัวข้อที่ออกสอบ:",
-        "• การเขียน Class, Constructor และ Parameter Properties ใน TypeScript",
-        "• การบังคับใช้ Encapsulation ด้วย `private` และการเขียน Getter/Setter",
+        "• การเขียน Class, Constructor และเมธอดใน JavaScript (ES6+)",
+        "• การบังคับใช้ Encapsulation ด้วย `#private` และการเขียน Getter/Setter ตรวจสอบค่า",
         "• การอ่านแผนภาพ UML แล้วเขียนโค้ดตามที่กำหนดให้ถูกต้อง",
         "กติกา: สอบเดี่ยว ปิดการใช้ AI ทุกชนิด"
       ]
@@ -349,18 +402,18 @@ describe("BankAccount Test (TypeScript)", () => {
       title: "เตรียมตัวสอบกลางภาค (Midterm Exam - 20%)",
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 8 ในห้องแล็บ FMS504 (ระยะเวลา 2 ชั่วโมงเต็ม)",
-        "ขอบเขตเนื้อหา: บทที่ 1 ถึง บทที่ 5 (การตั้งค่า, Type System, Arrays, Unit Testing, และ Class Design)",
+        "ขอบเขตเนื้อหา: บทที่ 1 ถึง บทที่ 5 (JS ES6+ / OOP, Validation, Arrays, Unit Testing, และ Class Design)",
         "รูปแบบข้อสอบ: สอบปฏิบัติการเขียนโปรแกรมบนเครื่องคอมพิวเตอร์ตามโจทย์สเปกระบบธุรกิจ",
-        "เกณฑ์การให้คะแนน: โค้ดคอมไพล์ผ่าน, ออกแบบคลาสถูกต้อง, มีการห่อหุ้มข้อมูล, และชุดทดสอบ Vitest รันผ่านครบถ้วน"
+        "เกณฑ์การให้คะแนน: โค้ดรันผ่าน, ออกแบบคลาสถูกต้อง, มีการห่อหุ้มข้อมูล, และชุดทดสอบ Vitest รันผ่านครบถ้วน"
       ]
     },
     {
       id: 16,
       title: "สรุปบทที่ 5 และข้อปฏิบัติประจำสัปดาห์",
       bullets: [
-        "สรุป: คลาสคือพิมพ์เขียว ออบเจกต์คือของจริง และ Encapsulation คือเกราะป้องกันข้อมูลทางธุรกิจ",
+        "สรุป: คลาสคือพิมพ์เขียว ออบเจกต์คือของจริง และ Encapsulation (`#private` + Getter/Setter) คือเกราะป้องกันข้อมูลทางธุรกิจ",
         "สิ่งที่นักศึกษาต้องทำในสัปดาห์นี้:",
-        "1. ทำใบงานที่ 5: ออกแบบคลาส Product และ BankAccount พร้อมเขียน Vitest",
+        "1. ทำใบงานที่ 5 (`BankAccount.js`): สร้างคลาส `#balance`, Getter/Setter, `static` และรัน Vitest 5 เคส",
         "2. ประชุมกับคู่โครงงาน เพื่อสรุปหัวข้อโครงงานและวาด UML Class Diagram ส่งในสัปดาห์ที่ 7",
         "3. ทบทวนเนื้อหาบทที่ 1–5 เพื่อเตรียมพร้อมสอบกลางภาคในสัปดาห์ที่ 8"
       ]

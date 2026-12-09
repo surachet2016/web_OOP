@@ -6,18 +6,18 @@ export const CH2_SLIDES: ChapterSlides = {
   titleTh: "บทที่ 2: พื้นฐานภาษา ชนิดข้อมูล และ Data Validation",
   titleEn: "Syntax, Types, Functions & Data Validation",
   weekRange: "สัปดาห์ที่ 2 - 3",
-  description: "เปรียบเทียบ Dynamic Typing vs Static Typing, ระบบ Type Safety, Union Types, Functions, Defensive Programming, การป้องกัน Null Pointer และเตรียมตัวสอบ Quiz 1",
+  description: "ชนิดข้อมูลใน JavaScript (ES6+), Defensive Programming, การป้องกัน Null/Undefined (?. และ ??), การต่อยอดสู่ Static Typing / Union Types ใน TypeScript และเตรียมสอบ Quiz 1",
   totalSlides: 14,
   slides: [
     {
       id: 1,
       title: "บทที่ 2: พื้นฐานภาษา ชนิดข้อมูล และ Data Validation",
-      subtitle: "การสร้างโปรแกรมทางธุรกิจที่ไม่พังกลางคันด้วยระบบ Type Safety",
+      subtitle: "เขียน JavaScript เชิงธุรกิจอย่างปลอดภัยด้วย Defensive Validation และต่อยอด Type Safety ด้วย TypeScript",
       bullets: [
-        "ในระบบธุรกิจ ความผิดพลาดของประเภทข้อมูลสร้างความเสียหายมหาศาล (เช่น คำนวณยอดเงินผิด, ระบบตัดสต็อกเพี้ยน)",
-        "JavaScript เป็นภาษาแบบ Dynamic Typing: กำหนดและเปลี่ยนชนิดข้อมูลได้ตามใจ แต่เสี่ยงพังตอนรัน (Runtime Error)",
-        "TypeScript เพิ่มระบบ Static Typing: ตรวจสอบความถูกต้องตั้งแต่ตอนพิมพ์โค้ด (Compile-time)",
-        "หัวใจของบทนี้: ทำความเข้าใจว่า Type ช่วยปกป้องโค้ดและเสริมสร้างความน่าเชื่อถือให้กับระบบอย่างไร"
+        "ในระบบธุรกิจ ความผิดพลาดของประเภทข้อมูลสร้างความเสียหายมหาศาล (เช่น คำนวณยอดเงินผิด, ได้ค่า NaN, สต็อกติดลบ)",
+        "JavaScript (ES6+) เป็นภาษาหลักที่มีความยืดหยุ่นแบบ Dynamic Typing จึงต้องอาศัย `typeof` และการตรวจสอบข้อมูล (Validation) อย่างรัดกุม",
+        "ต่อยอดใน TypeScript: เพิ่มระบบ Static Typing ช่วยตรวจจับชนิดข้อมูลผิดพลาดตั้งแต่ตอนพิมพ์โค้ด (Compile-time)",
+        "หัวใจของบทนี้: เขียนฟังก์ชัน JS ที่ตรวจจับข้อมูลผิดพลาดได้แม่นยำ และเข้าใจบทบาทของ Type Safety ในการพัฒนาซอฟต์แวร์"
       ]
     },
     {
@@ -64,28 +64,34 @@ let productPrice: number = 500;
         "คำแนะนำ: ตัวแปรทั่วไปสามารถปล่อยให้ TS ทำ Inference ได้ แต่พารามิเตอร์ของฟังก์ชันควรระบุ Type เสมอ"
       ],
       hasCode: true,
-      jsCode: `// JavaScript
+      jsCode: `// JavaScript (ES6+): ตรวจสอบชนิดด้วย typeof ก่อนใช้งาน
 let storeName = "ร้านสะดวกซื้อ MIT";
-storeName = 12345; // ทำได้`,
-      tsCode: `// TypeScript (Inference อัตโนมัติ)
+console.log(typeof storeName); // "string"
+
+if (typeof storeName !== "string") {
+  throw new Error("ชื่อร้านต้องเป็นข้อความเท่านั้น");
+}`,
+      tsCode: `// TypeScript (ต่อยอด - Inference อัตโนมัติ)
 let storeName = "ร้านสะดวกซื้อ MIT"; // TS รู้ทันทีว่าเป็น string
 // storeName = 12345; // Error: ไม่สามารถเปลี่ยนเป็น number ได้!`
     },
     {
       id: 5,
-      title: "ชนิดข้อมูลพิเศษ: any vs unknown",
+      title: "การรับข้อมูลที่ไม่ทราบชนิด (Runtime Check ใน JS vs unknown ใน TS)",
       bullets: [
-        "`any`: ปิดระบบการตรวจสอบ Type ของ TypeScript ทั้งหมด (กลายร่างเป็น JavaScript ปกติ)",
-        "• ⚠️ คำเตือน: หลีกเลี่ยงการใช้ `any` เพราะทำให้สูญเสียประโยชน์ของ TypeScript ทั้งหมด",
-        "`unknown`: แสดงถึงข้อมูลที่ยังไม่ทราบประเภทในตอนนี้ แต่ 'ปลอดภัยกว่า any'",
-        "• หากจะนำค่าตัวแปร `unknown` ไปใช้ ต้องทำ 'Type Narrowing' (เช่น `typeof x === 'string'`) เสียก่อน"
+        "ใน JavaScript ข้อมูลจากผู้ใช้หรือ API อาจเป็นอะไรก็ได้ จึงต้องใช้ Type Narrowing (`typeof`, `Array.isArray`) ตรวจสอบก่อนใช้เสมอ",
+        "ต่อยอดใน TypeScript: มี `unknown` ที่บังคับให้ทำ Type Narrowing ก่อนใช้งาน (ปลอดภัยกว่า `any` ที่ปิดการตรวจทั้งหมด)"
       ],
       hasCode: true,
-      jsCode: `// JavaScript
-let data;
-data = JSON.parse(response);
-data.runSomething(); // อาจพังตอนรันถ้าไม่มีเมธอดนี้`,
-      tsCode: `// TypeScript
+      jsCode: `// JavaScript (ES6+): ป้องกัน Crash ด้วยการเช็ก typeof
+function handleApiPayload(data) {
+  if (typeof data === "string") {
+    return data.trim().toUpperCase();
+  }
+  throw new Error("ข้อมูลจาก API ต้องเป็นข้อความ");
+}
+console.log(handleApiPayload("  hello oop  ")); // "HELLO OOP"`,
+      tsCode: `// TypeScript (ต่อยอด)
 let inputData: unknown = "ข้อความจาก API";
 
 // ต้องตรวจสอบ Type ก่อนนำไปใช้งาน (Type Narrowing)
@@ -114,18 +120,25 @@ let orderStatus: OrderStatus = "PENDING";
     },
     {
       id: 7,
-      title: "Union Types (|): ความยืดหยุ่นที่ควบคุมได้",
+      title: "ค่าที่อนุญาตและการตรวจสอบหลายชนิด (Validation ใน JS vs Union/Literal ใน TS)",
       bullets: [
-        "Union Type ใช้เครื่องหมาย Pipe (`|`) เพื่ออนุญาตให้ตัวแปรมีค่าได้มากกว่าหนึ่งประเภท",
-        "ตัวอย่าง: รหัสสินค้าอาจเป็นได้ทั้งตัวเลขหรือข้อความ (`string | number`)",
-        "ผลลัพธ์: โค้ดยืดหยุ่นแต่ยังคงปลอดภัย ไม่หลุดกรอบการควบคุม"
+        "ใน JavaScript นิยมสร้างอาร์เรย์ค่าคงที่ `const VALID = [...]` หรือใช้ `typeof` จัดการกรณีที่พารามิเตอร์รับได้หลายชนิด",
+        "ต่อยอดใน TypeScript: ใช้ Union Type (`|`) และ Literal Type ช่วยล็อกค่าที่อนุญาตตั้งแต่ตอนเขียนโค้ด"
       ],
       hasCode: true,
-      jsCode: `// JS
+      jsCode: `// JavaScript (ES6+): รองรับรหัสได้ทั้ง string และ number
 function printId(id) {
-  console.log("ID is: " + id);
-}`,
-      tsCode: `// TS
+  if (typeof id === "string") {
+    console.log("ID ข้อความ:", id.toUpperCase());
+  } else if (typeof id === "number") {
+    console.log("ID ตัวเลข:", id.toFixed(0));
+  } else {
+    throw new Error("ID ต้องเป็น string หรือ number");
+  }
+}
+printId("p-001");
+printId(105);`,
+      tsCode: `// TypeScript (ต่อยอด)
 function printId(id: string | number): void {
   if (typeof id === "string") {
     console.log("ID ข้อความ:", id.toUpperCase());
@@ -136,45 +149,53 @@ function printId(id: string | number): void {
     },
     {
       id: 8,
-      title: "ฟังก์ชันและ Type Annotations ใน TypeScript",
+      title: "ฟังก์ชันและการตรวจสอบค่าเข้า-ออก (JS Primary & TS Type Annotations)",
       bullets: [
-        "1. Parameter Type: กำหนดประเภทของอาร์กิวเมนต์ที่ส่งเข้ามา",
-        "2. Return Type: กำหนดประเภทของผลลัพธ์ที่ฟังก์ชันต้องส่งกลับคืน",
-        "3. ฟังก์ชันที่ไม่คืนค่า ให้ระบุเป็น `void`",
-        "รูปแบบ: `function name(param: Type): ReturnType { ... }` หรือ Arrow Function `const fn = (param: Type): ReturnType => { ... }`"
+        "1. ใน JavaScript การเขียนฟังก์ชันที่ดีต้องตรวจสอบพารามิเตอร์ (Guard Clause) ก่อนคำนวณและคืนค่าที่ชัดเจน",
+        "2. ต่อยอดใน TypeScript: เพิ่ม Parameter Type และ Return Type (หรือ `void` ถ้าไม่คืนค่า) กำกับที่หัวฟังก์ชัน",
+        "รูปแบบ: `function name(a, b) { ... }` (JS) -> `function name(a: number, b: number): number { ... }` (TS)"
       ],
       hasCode: true,
-      jsCode: `// JS: คำนวณยอดสุทธิ
-function calculateInvoice(subtotal, vatRate) {
-  return subtotal + (subtotal * vatRate);
-}`,
-      tsCode: `// TS: มี Type สัญญากำกับชัดเจน
-function calculateInvoice(subtotal: number, vatRate: number): number {
+      jsCode: `// JavaScript (ES6+): ตรวจพารามิเตอร์ก่อนคำนวณ
+function calculateInvoice(subtotal, vatRate = 0.07) {
+  if (typeof subtotal !== "number" || subtotal < 0) {
+    throw new Error("ยอดเงินต้องเป็นตัวเลขและไม่ติดลบ");
+  }
+  return Number((subtotal + subtotal * vatRate).toFixed(2));
+}
+console.log("ยอดรวม VAT:", calculateInvoice(1000)); // 1070`,
+      tsCode: `// TypeScript (ต่อยอด): มี Type สัญญากำกับชัดเจน
+function calculateInvoice(subtotal: number, vatRate: number = 0.07): number {
   if (subtotal < 0) throw new Error("ยอดเงินต้องไม่ติดลบ");
-  return subtotal + (subtotal * vatRate);
+  return Number((subtotal + subtotal * vatRate).toFixed(2));
 }`
     },
     {
       id: 9,
-      title: "Optional Parameters (?) และ Default Values",
+      title: "Default Parameters และ Optional Parameters (?)",
       bullets: [
-        "Default Parameter: กำหนดค่าเริ่มต้นเมื่อไม่มีการส่งอาร์กิวเมนต์เข้ามา เช่น `rate: number = 0.07`",
-        "Optional Parameter (`?`): พารามิเตอร์ที่จะส่งหรือไม่ส่งก็ได้ โดยค่าจะมีโอกาสเป็น `undefined`",
-        "กฎเหล็ก: พารามิเตอร์ที่เป็น Optional จะต้องอยู่ 'หลังสุด' ของรายการพารามิเตอร์เสมอ"
+        "Default Parameter (ใช้ได้เหมือนกันทั้ง JS และ TS): กำหนดค่าเริ่มต้นเมื่อไม่มีการส่งอาร์กิวเมนต์ เช่น `discountPercent = 5`",
+        "ใน JS: หากไม่ส่ง `couponCode` ค่าจะเป็น `undefined` จึงควรใช้ `?.` หรือตรวจ `if (couponCode)` ก่อนใช้",
+        "ต่อยอดใน TS: ใส่ `?` หลังชื่อพารามิเตอร์ (เช่น `couponCode?: string`) เพื่อบอกว่าเป็นทางเลือกและวางไว้หลังสุด"
       ],
       hasCode: true,
-      jsCode: `// JS
+      jsCode: `// JavaScript (ES6+): Default & Optional handling
 function applyDiscount(price, discountPercent = 5, couponCode) {
-  // ...
-}`,
-      tsCode: `// TS
+  const extra = couponCode?.toUpperCase() === "VIP10" ? 10 : 0;
+  const totalRate = (discountPercent + extra) / 100;
+  return Number((price * (1 - totalRate)).toFixed(2));
+}
+console.log("ลดปกติ:", applyDiscount(1000));           // 950
+console.log("ใช้คูปอง:", applyDiscount(1000, 5, "vip10")); // 850`,
+      tsCode: `// TypeScript (ต่อยอด)
 function applyDiscount(
   price: number,
   discountPercent: number = 5,
   couponCode?: string // Optional
 ): number {
-  const discount = price * (discountPercent / 100);
-  return price - discount;
+  const extra = couponCode?.toUpperCase() === "VIP10" ? 10 : 0;
+  const totalRate = (discountPercent + extra) / 100;
+  return Number((price * (1 - totalRate)).toFixed(2));
 }`
     },
     {
@@ -195,12 +216,14 @@ function applyDiscount(
         "เปรียบเทียบกับ `||`: ตัวดำเนินการ `||` จะใช้ค่าสำรองเมื่อค่าข้างหน้าเป็น `0` หรือ `\"\"` (Falsey) ด้วย ซึ่งมักทำให้เกิดบั๊กในระบบคำนวณเงิน"
       ],
       hasCode: true,
-      jsCode: `// JS ES2020+
-const user = { name: "สมเกียรติ", balance: 0 };
+      jsCode: `// JavaScript (ES2020+)
+const user = { name: "สมเกียรติ", balance: 0, contact: undefined };
 // ใช้ || มีบั๊ก: ยอดเงิน 0 บาทกลายเป็น 100 บาท!
-const display1 = user.balance || 100; // ได้ 100 (ผิด!)
-// ใช้ ?? ถูกต้อง: ยอดเงิน 0 ยังคงเป็น 0 บาท
-const display2 = user.balance ?? 100; // ได้ 0 (ถูกต้อง)`,
+const display1 = user.balance || 100; // 100 (ผิด!)
+// ใช้ ?? และ ?. ถูกต้องและไม่ Crash เมื่อ contact ว่าง
+const display2 = user.balance ?? 100; // 0 (ถูกต้อง!)
+const phone = user.contact?.phone ?? "ไม่มีเบอร์โทร";
+console.log(\`\${user.name} - เบอร์: \${phone}, ยอดเงิน: \${display2} บาท\`);`,
       tsCode: `// TS
 interface UserAccount {
   name: string;
@@ -232,11 +255,11 @@ function printInfo(acc: UserAccount): void {
       title: "เตรียมตัวสอบย่อยครั้งที่ 1 (Quiz 1 - ไม่ใช้ AI)",
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 3 ในห้องแล็บ FMS504 (ระยะเวลา 15-20 นาที)",
-        "รูปแบบ: ปฏิบัติการเขียนโค้ดเดี่ยว โดยปิดระบบ AI และอินเทอร์เน็ตทั้งหมด",
+        "รูปแบบ: ปฏิบัติการเขียนโค้ด JavaScript (ES6+) เดี่ยว โดยปิดระบบ AI และอินเทอร์เน็ตทั้งหมด",
         "เนื้อหาที่ออกสอบ:",
-        "• การประกาศตัวแปรด้วย Type Annotations และ Union Types",
-        "• การเขียนฟังก์ชันที่มีการตรวจสอบ Parameter และ Return Type",
-        "• การเขียนคำสั่งเงื่อนไข Data Validation ป้องกันข้อมูลราคาหรือยอดเงินผิดพลาด",
+        "• การเขียนฟังก์ชันคำนวณพร้อม Default Value, `?.` และ `??`",
+        "• การเขียนคำสั่งเงื่อนไข Defensive Data Validation (`typeof`, ตรวจค่าติดลบ, ส่วนลดเกินขอบเขต)",
+        "• การโยน Error ด้วย `throw new Error(...)` เมื่อข้อมูลไม่ถูกต้อง",
         "คะแนน: คิดเป็นส่วนหนึ่งของสัดส่วน Quizzes รวม 10%"
       ]
     },
@@ -244,12 +267,12 @@ function printInfo(acc: UserAccount): void {
       id: 14,
       title: "สรุปบทที่ 2 และกิจกรรมในใบงานที่ 2",
       bullets: [
-        "สรุป: TypeScript ช่วยป้องกัน Runtime Error ได้ตั้งแต่ต้นทางด้วย Static Typing, Type Annotations และ Union Types",
-        "ใบงานที่ 2 (ชั่วโมงแล็บ):",
-        "• พัฒนาระบบคำนวณส่วนลดร้านค้าออนไลน์และภาษีมูลค่าเพิ่ม",
-        "• สร้างฟังก์ชันตรวจสอบความถูกต้องของข้อมูลคำสั่งซื้อ",
-        "• บันทึกการทดสอบโค้ดด้วย Node.js/tsx และส่งลิงก์ผ่าน GitHub",
-        "สัปดาห์หน้า: บทที่ 3 การประมวลผลอาร์เรย์ ข้อความ และ Higher-Order Functions"
+        "สรุป: การใช้ Defensive Validation (`?.`, `??`, Guard Clause) ใน JavaScript ช่วยป้องกัน Runtime Error และต่อยอดสู่ Static Typing ใน TypeScript ได้อย่างสมบูรณ์",
+        "ใบงานที่ 2 ในห้องแล็บ (`orderCalculator.js`):",
+        "• พัฒนาฟังก์ชัน `calculateOrder(order)` คำนวณส่วนลดและ VAT 7%",
+        "• ดัก Error กรณีราคาติดลบ จำนวนศูนย์ ส่วนลดเกิน 100% และช่องทางชำระเงินผิด",
+        "• ทดสอบรันด้วย `node orderCalculator.js` และ `npx vitest run` (4 เคส) แล้วส่งขึ้น GitHub",
+        "สัปดาห์หน้า: บทที่ 3 อาร์เรย์ ข้อความ และการประมวลผลข้อมูลด้วย Higher-Order Functions"
       ]
     }
   ]

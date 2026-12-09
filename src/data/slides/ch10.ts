@@ -28,7 +28,7 @@ export const CH10_SLIDES: ChapterSlides = {
       title: "การบูรณาการระบบ (System Integration Checklist)",
       bullets: [
         "ก่อนนำเสนอผลงาน ต้องตรวจสอบความพร้อมของระบบตาม Checklist สากล:",
-        "• 1. Type Check: รัน `npx tsc --noEmit` ต้องไม่มีข้อผิดพลาดสีแดงแม้แต่จุดเดียว",
+        "• 1. Pre-Delivery Audit & Code Check: รัน `node integrationCheck.js` ตรวจสอบความพร้อมใน JS (หรือ `npx tsc --noEmit` สำหรับโปรเจกต์ TS)",
         "• 2. Automated Test: รัน `npx vitest run` ชุดทดสอบทั้งหมดต้องผ่าน 100% (แถบเขียว)",
         "• 3. Error Handling: มีการดักจับข้อผิดพลาดและแสดงข้อความที่เป็นมิตร ไม่ปล่อยให้ระบบ Crash",
         "• 4. Project Structure: จัดระเบียบโฟลเดอร์ให้ชัดเจน เช่น `src/models`, `src/services`, `src/tests`"
@@ -47,10 +47,10 @@ export const CH10_SLIDES: ChapterSlides = {
       id: 4,
       title: "เกณฑ์การตรวจทาน 5 ประการ (Code Review Checklist)",
       bullets: [
-        "1. OOP Design: มีการใช้ Encapsulation ป้องกันตัวแปรสำคัญหรือไม่? มีการใช้ Interface เพื่อลดการผูกมัดหรือเปล่า?",
+        "1. OOP Design: มีการใช้ Encapsulation (`#private` ใน JS หรือ `private` ใน TS) ป้องกันตัวแปรสำคัญหรือไม่? มีการกำหนดสัญญา/Interface เพื่อลดการผูกมัดหรือเปล่า?",
         "2. Readability & Clean Code: ตั้งชื่อตัวแปรและฟังก์ชันสื่อความหมายหรือไม่? ฟังก์ชันยาวเกินไปหรือไม่?",
         "3. Test Quality: กรณีทดสอบใน Vitest ครอบคลุมทั้งกรณีปกติ (Happy Path) และกรณีขอบเขต (Edge Cases) หรือไม่?",
-        "4. Error Handling: มีการใช้ Custom Error Classes หรือไม่?",
+        "4. Error Handling: มีการใช้ Custom Error Classes (`extends Error`) หรือไม่?",
         "5. AI Ethics: มีการบันทึกการใช้ AI ลงใน AI Disclosure Log อย่างละเอียดและตรงความจริงหรือไม่?"
       ]
     },
@@ -62,7 +62,7 @@ export const CH10_SLIDES: ChapterSlides = {
         "1. ชื่องานและคำอธิบายระบบ (Project Overview)",
         "2. รายชื่อสมาชิกกลุ่มและรหัสนักศึกษา",
         "3. แผนภาพสถาปัตยกรรม UML Class Diagram",
-        "4. วิธีการติดตั้งและคำสั่งสำหรับรันโปรแกรม (`npm install`, `npx tsx ...`, `npx vitest`)",
+        "4. วิธีการติดตั้งและคำสั่งสำหรับรันโปรแกรม (`npm install`, `node ...`, `npx vitest run` และ `npx tsx ...` กรณีใช้ TS)",
         "5. ตารางบันทึกการใช้ AI (AI Disclosure Log)"
       ]
     },
@@ -115,7 +115,7 @@ export const CH10_SLIDES: ChapterSlides = {
       bullets: [
         "1. อ่านโจทย์ความต้องการทางธุรกิจให้แตกฉาน ก่อนเริ่มพิมพ์โค้ด",
         "2. ร่าง Class Diagram สั้นๆ ในเศษกระดาษ กำหนดว่าใครเป็น Interface และใครเป็น Subclass",
-        "3. ใส่ Access Modifiers (`private`, `readonly`) ให้รัดกุมตั้งแต่แรก",
+        "3. ใส่การห่อหุ้มข้อมูล (`#private` ใน JS หรือ `private`, `readonly` ใน TS) ให้รัดกุมตั้งแต่แรก",
         "4. เขียน Unit Test ตรวจสอบ Logic ทางธุรกิจตามโจทย์ที่กำหนด",
         "5. รัน `npx vitest` ตรวจสอบผลลัพธ์ให้ผ่านทุกข้อก่อนส่งงาน"
       ]
@@ -128,7 +128,7 @@ export const CH10_SLIDES: ChapterSlides = {
         "• นำ Class, Interface, และ Service Model ที่ฝึกเขียนไปสร้าง Fullstack Web Apps และ API จริง",
         "ชั้นปีที่ 4 -> วิชา 'โมบายแอปพลิเคชัน (React Native)' และ 'โครงงานจบ':",
         "• นำสถาปัตยกรรมเดิมไปสร้างแอปพลิเคชันมือถือข้ามแพลตฟอร์ม และเชื่อมต่อ AI",
-        "การมีพื้นฐาน TypeScript OOP ที่แข็งแกร่ง จะทำให้นักศึกษาโดดเด่นในตลาดงานและสถานประกอบการชั้นนำ"
+        "การมีพื้นฐาน JavaScript (ES6+) และ TypeScript OOP ที่แข็งแกร่ง จะทำให้นักศึกษาโดดเด่นในตลาดงานและสถานประกอบการชั้นนำ"
       ]
     },
     {

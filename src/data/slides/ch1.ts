@@ -4,9 +4,9 @@ export const CH1_SLIDES: ChapterSlides = {
   chapterId: "ch1",
   chapterNumber: 1,
   titleTh: "บทที่ 1: แนวคิด OOP ยุคใหม่ และการตั้งค่าสภาพแวดล้อม",
-  titleEn: "Modern OOP Concepts, Architecture & Node/TS Environment",
+  titleEn: "Modern OOP Concepts, Architecture & Node.js (ES6+) Environment",
   weekRange: "สัปดาห์ที่ 1",
-  description: "การเปลี่ยนผ่านกระบวนทัศน์จาก Procedural (Python) สู่ Object-Oriented, ทำไมต้องใช้ TypeScript แทน Java ในปัจจุบัน, เครื่องมือ และจริยธรรมการใช้ AI",
+  description: "การเปลี่ยนผ่านกระบวนทัศน์จาก Procedural (Python) สู่ Object-Oriented ด้วย JavaScript (ES6+) เป็นหลัก และต่อยอดสู่ TypeScript พร้อมเครื่องมือและจริยธรรมการใช้ AI",
   totalSlides: 12,
   slides: [
     {
@@ -66,12 +66,12 @@ export const CH1_SLIDES: ChapterSlides = {
     },
     {
       id: 5,
-      title: "ทำไมหลักสูตรปรับปรุงปี 2569 จึงเลือกใช้ TypeScript แทน Java?",
+      title: "ทำไมหลักสูตรปรับปรุงปี 2569 จึงเลือกใช้ JavaScript (ES6+) และต่อยอด TypeScript?",
       bullets: [
-        "1. ลดความสับสนเรื่องภาษา (Cognitive Load): นักศึกษาไม่ต้องจำ Syntax ใหม่ทุกเทอม (ปี 1 Python -> ปี 2 TS -> ปี 3-4 TS)",
-        "2. ตอบสนองแนวคิด OOP ได้สมบูรณ์เทียบเท่า Java: มี Class, Interface, `private/public/protected`, Abstract Class, Generics ครบถ้วน",
-        "3. รันเร็วและน้ำหนักเบา: ไม่ต้องติดตั้ง JDK ขนาดใหญ่หรือคอนฟิก Maven/Gradle ที่ซับซ้อน ใช้เพียง Node.js และ tsx",
-        "4. เป็นภาษายอดนิยมอันดับ 1 ของโลกในการพัฒนา Web และ Mobile ยุคใหม่"
+        "1. เริ่มต้นง่ายและใช้งานจริงทันที (JS Primary): นักศึกษาเขียนคลาส, `#private`, `extends`, `super()` และรันบน Node.js ได้เลยโดยไม่ต้องติดตั้ง JDK หรือรัน Build ขั้นสูง",
+        "2. ลดความสับสนเรื่องภาษา (Cognitive Load): ปี 1 Python -> ปี 2 OOP ด้วย JS (ES6+) -> ต่อยอด TypeScript -> ปี 3-4 React/Hono/React Native อยู่ในระบบนิเวศเดียวกัน 100%",
+        "3. ต่อยอดสู่ Type Safety (TS Secondary): เมื่อเข้าใจ OOP ด้วย JS แล้ว สามารถเติม Interface, Access Modifiers (`private/protected`) และ Generics ด้วย TypeScript เพื่อความปลอดภัยระดับองค์กร",
+        "4. เป็นทักษะอันดับ 1 ของอุตสาหกรรม Web และ Mobile Application ยุคใหม่"
       ]
     },
     {
@@ -79,18 +79,18 @@ export const CH1_SLIDES: ChapterSlides = {
       title: "สะพานเชื่อมทักษะ 4 ปี (4-Year Learning Pathway)",
       bullets: [
         "ปี 1: หลักการเขียนโปรแกรม (Python) -> วางรากฐาน Logic & Algorithm",
-        "ปี 2: การเขียนโปรแกรมเชิงวัตถุ (วิชานี้ด้วย JS ES6 + TypeScript) -> ออกแบบ Class, Data Models & Architecture",
-        "ปี 3: การพัฒนาเว็บแอปพลิเคชัน (React/Vue + Hono) -> ใช้ TS นำ Model เดิมไปต่อยอดเป็น Fullstack Web",
-        "ปี 4: โมบายแอปพลิเคชัน (React Native) & โครงงานจบ (AI Antigravity) -> พัฒนาแอปพลิเคชันมือถือข้ามแพลตฟอร์มด้วย TS 100%"
+        "ปี 2: การเขียนโปรแกรมเชิงวัตถุ (วิชานี้: JavaScript ES6+ เป็นหลัก • ต่อยอด TypeScript) -> ออกแบบ Class & Architecture",
+        "ปี 3: การพัฒนาเว็บแอปพลิเคชัน (React/Vue + Hono) -> นำ Class & Model ไปต่อยอดเป็น Fullstack Web",
+        "ปี 4: โมบายแอปพลิเคชัน (React Native) & โครงงานจบ -> พัฒนาแอปพลิเคชันข้ามแพลตฟอร์มสู่ตลาดจริง"
       ]
     },
     {
       id: 7,
-      title: "การเปรียบเทียบโค้ดแรก: Object ใน JS ES6 vs TypeScript",
+      title: "การเปรียบเทียบโค้ดแรก: Object ใน JavaScript (ES6+) vs TypeScript (ต่อยอด)",
       bullets: [
-        "ใน JavaScript เราสร้าง Object Literal ได้ทันที แต่อาจพิมพ์ชื่อ Property ผิดโดยไม่มีการแจ้งเตือน",
-        "ใน TypeScript เราสามารถสร้าง 'Interface' เพื่อเป็นแบบสัญญากำหนดชนิดข้อมูลล่วงหน้า",
-        "เมื่อมี Interface ตัว Editor (VS Code) จะมีระบบ Auto-complete ช่วยพิมพ์และขีดเส้นใต้สีแดงเตือนทันทีหากสะกดผิด"
+        "ใน JavaScript (ES6+) เราสร้าง Object Literal และ Method ได้กระชับ รันได้ทันทีบน Node.js หรือเบราว์เซอร์",
+        "ข้อควรระวังใน JS: หากเผลอพิมพ์ชื่อ Property ผิด (เช่น `product.prce`) จะไม่ถูกเตือนล่วงหน้า",
+        "ต่อยอดใน TypeScript: เพิ่ม 'Interface' เพื่อล็อกโครงสร้างข้อมูล ให้ VS Code แจ้งเตือนจุดพิมพ์ผิดตั้งแต่ก่อนรัน"
       ],
       hasCode: true,
       jsCode: `// === JavaScript (ES6) ===
@@ -132,11 +132,11 @@ console.log(product.getDetails());
       id: 8,
       title: "เครื่องมือพัฒนาในห้องปฏิบัติการ FMS504",
       bullets: [
-        "1. Node.js (v20+ LTS): สภาพแวดล้อมสำหรับรัน JavaScript/TypeScript",
+        "1. Node.js (v20+ LTS): สภาพแวดล้อมหลักสำหรับรัน JavaScript (ES6+) โดยตรงด้วยคำสั่ง `node`",
         "2. VS Code: โปรแกรมแก้ไขโค้ด พร้อม Extensions สำคัญ:",
         "   • Prettier (จัดรูปแบบโค้ดอัตโนมัติ)",
         "   • Error Lens (แสดงข้อผิดพลาดบนบรรทัดโค้ดทันที)",
-        "3. tsx (TypeScript Execute): คำสั่งสำหรับรันไฟล์ .ts ได้ทันทีเหมือนรัน Python โดยไม่ต้องเสียเวลาคอมไพล์เป็น .js",
+        "3. Vitest & tsx (เครื่องมือเสริม): Vitest ใช้รัน Unit Test (`npx vitest run`) ส่วน tsx ใช้รันไฟล์ต่อยอด `.ts` (`npx tsx`)",
         "4. Git & GitHub: สำหรับสำรองข้อมูล ส่งงาน และทำ Code Review ร่วมกับผู้สอน"
       ]
     },
@@ -145,16 +145,19 @@ console.log(product.getDetails());
       title: "คำสั่งพื้นฐานและการทดสอบรันโปรแกรม",
       bullets: [
         "เปิด Terminal ใน VS Code (Ctrl + ` หรือ Cmd + `)",
-        "ตรวจสอบเวอร์ชันของ Node.js: `node -v`",
-        "รันไฟล์ TypeScript ด้วย tsx: `npx tsx main.ts`",
-        "ทดสอบเขียนโปรแกรมแสดงผลชื่อ-สกุล และรหัสนักศึกษา เพื่อยืนยันความพร้อมของสภาพแวดล้อม"
+        "ตรวจสอบเวอร์ชันของ Node.js: `node -v` และตั้งค่า ES Module: `npm pkg set type=module`",
+        "รันไฟล์ JavaScript (หลัก): `node main.js` (หรือรันไฟล์ต่อยอด TS: `npx tsx main.ts`)",
+        "ทดสอบเขียนโปรแกรมแสดงข้อมูลโปรไฟล์นักศึกษาเพื่อยืนยันความพร้อมของสภาพแวดล้อม"
       ],
       hasCode: true,
-      jsCode: `// main.js
-console.log("ยินดีต้อนรับสู่วิชา OOP (JavaScript)");
+      jsCode: `// main.js (JavaScript ES6+ หลัก)
+const courseCode = "07-034-206";
+const courseName = "การเขียนโปรแกรมเชิงวัตถุ (JS ES6+)";
 const studentName = "สมชาย ใจดี";
-console.log(\`สวัสดีคุณ \${studentName}\`);`,
-      tsCode: `// main.ts
+
+console.log(\`กำลังเรียนวิชา: \${courseCode} - \${courseName}\`);
+console.log(\`สวัสดีคุณ \${studentName} — รันสำเร็จด้วย node main.js!\`);`,
+      tsCode: `// main.ts (TypeScript ต่อยอด)
 const courseCode: string = "07-034-206";
 const courseName: string = "การเขียนโปรแกรมเชิงวัตถุ";
 
@@ -189,12 +192,12 @@ console.log("รันสำเร็จด้วย npx tsx!");`
       id: 12,
       title: "สรุปบทที่ 1 และกิจกรรมปฏิบัติการใบงานที่ 1",
       bullets: [
-        "สรุป: OOP มุ่งเน้นการรวมข้อมูลและการทำงานไว้ใน Object เดียวกัน โดยมี TS เป็นเครื่องมือที่ทันสมัยและปลอดภัย",
+        "สรุป: OOP มุ่งเน้นการรวมข้อมูลและการทำงานไว้ใน Object เดียวกัน โดยใช้ JavaScript (ES6+) เป็นหลัก และต่อยอด TypeScript เพื่อความปลอดภัย",
         "งานในชั่วโมงปฏิบัติการ (ใบงานที่ 1):",
-        "1. ติดตั้ง Node.js, VS Code และทดสอบรันไฟล์ TS ผ่าน `npx tsx`",
+        "1. ติดตั้ง Node.js (v20+), VS Code ตั้งค่า ES Module และทดสอบรัน `node profile.js` พร้อม `npx vitest run`",
         "2. สร้าง GitHub Repository สำหรับเก็บใบงานวิชา OOP ตลอดทั้งเทอม",
-        "3. ทดลองตั้งคำถามกับ AI เรื่อง OOP แล้วบันทึกลงใน AI Disclosure Log ฉบับแรก",
-        "สัปดาห์หน้า: บทที่ 2 ระบบชนิดข้อมูล (Type Safety), ฟังก์ชัน และ Data Validation"
+        "3. ทดลองตั้งคำถามกับ AI เรื่อง Node.js ES Module / TypeScript แล้วบันทึกลงใน AI Disclosure Log ฉบับแรก",
+        "สัปดาห์หน้า: บทที่ 2 ชนิดข้อมูล ฟังก์ชัน และ Data Validation"
       ]
     }
   ]

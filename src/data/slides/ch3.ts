@@ -6,28 +6,27 @@ export const CH3_SLIDES: ChapterSlides = {
   titleTh: "บทที่ 3: อาร์เรย์ ข้อความ และการประมวลผลข้อมูลทางธุรกิจ",
   titleEn: "Arrays, Strings & Modern Functional Processing",
   weekRange: "สัปดาห์ที่ 4",
-  description: "Typed Arrays, Tuple, Higher-Order Functions (.map, .filter, .reduce), Immutability, String Manipulation, และการประมวลผลชุดข้อมูลทางธุรกิจ",
+  description: "การจัดการอาร์เรย์และออบเจกต์ใน JavaScript (ES6+), Higher-Order Functions (.map, .filter, .reduce), Immutability, String Manipulation, Reference vs Value และต่อยอด Typed Arrays / Tuple ใน TypeScript",
   totalSlides: 12,
   slides: [
     {
       id: 1,
       title: "บทที่ 3: อาร์เรย์ ข้อความ และการประมวลผลข้อมูลทางธุรกิจ",
-      subtitle: "การประมวลผลข้อมูลจำนวนมากอย่างมีประสิทธิภาพ ปลอดภัย และไม่เกิดข้อผิดพลาด",
+      subtitle: "ประมวลผลชุดข้อมูลทางธุรกิจใน JavaScript (ES6+) ด้วย .filter(), .map(), .reduce() และ Immutability",
       bullets: [
-        "ในระบบธุรกิจ เราไม่ได้ทำงานกับข้อมูลเดี่ยวๆ แต่ทำงานกับ 'กลุ่มข้อมูล' (Collections of Data)",
+        "ในระบบธุรกิจ เราไม่ได้ทำงานกับข้อมูลเดี่ยว ๆ แต่ทำงานกับ 'กลุ่มข้อมูล' (Collections of Data)",
         "ตัวอย่าง: รายการสินค้าในตะกร้า, ประวัติการสั่งซื้อย้อนหลัง, รายชื่อลูกค้าในระบบ CRM",
-        "TypeScript ช่วยให้เราสามารถกำหนด Typed Arrays ที่ป้องกันไม่ให้ข้อมูลแปลกปลอมหลุดเข้าไปในชุดข้อมูลได้",
-        "การใช้ฟังก์ชันระดับสูง (Higher-Order Functions) ช่วยให้โค้ดสั้น กระชับ และไม่มี Side Effect"
+        "การใช้ Higher-Order Functions ใน JavaScript ช่วยให้จัดการชุดข้อมูลได้สั้น กระชับ และไม่แก้ข้อมูลเดิม (Immutable)",
+        "ต่อยอดใน TypeScript: เพิ่ม Typed Arrays (`Product[]`) และ Tuple เพื่อป้องกันข้อมูลผิดชนิดหลุดเข้าอาร์เรย์"
       ]
     },
     {
       id: 2,
-      title: "การประกาศ Typed Arrays ใน TypeScript",
+      title: "อาร์เรย์ใน JavaScript และ การต่อยอด Typed Arrays ใน TypeScript",
       bullets: [
-        "รูปแบบที่ 1 (นิยมใช้มากที่สุด): `ชนิดข้อมูล[]` เช่น `number[]`, `string[]`, `Product[]`",
-        "รูปแบบที่ 2 (แบบ Generic Syntax): `Array<ชนิดข้อมูล>` เช่น `Array<number>`",
-        "ทั้งสองรูปแบบทำงานเหมือนกัน 100% แต่ `Type[]` สั้นและอ่านง่ายกว่า",
-        "ประโยชน์: ห้ามไม่ให้มีการเผลอนำข้อมูลผิดประเภทใส่เข้าไปในอาร์เรย์"
+        "ใน JavaScript (ES6+): อาร์เรย์เก็บข้อมูลหลายชนิดปนกันได้ แต่ในงานธุรกิจควรเก็บชนิดเดียวกันและตรวจด้วย `typeof` / `every()`",
+        "ต่อยอดใน TypeScript: กำหนด `ชนิดข้อมูล[]` เช่น `number[]`, `string[]`, `Product[]` หรือ `Array<ชนิดข้อมูล>`",
+        "ประโยชน์ของ Typed Array: ห้ามไม่ให้เผลอ `.push()` ข้อมูลผิดประเภทเข้าไปในอาร์เรย์"
       ],
       hasCode: true,
       jsCode: `// JavaScript: เก็บอะไรปนกันก็ได้ เสี่ยงบั๊ก
@@ -50,8 +49,16 @@ const prices: number[] = [100, 250];
         "• ผลลัพธ์สถานะและการทำงาน: `[boolean, string]` (สำเร็จหรือไม่, ข้อความอธิบาย)"
       ],
       hasCode: true,
-      jsCode: `// JavaScript: Array ทั่วไป ไม่มีการล็อกโครงสร้าง
-const coordinate = [6.4255, 101.8253];`,
+      jsCode: `// JavaScript (ES6+): Array ที่มีโครงสร้างตำแหน่งคงที่ + Destructuring
+const coordinate = [6.4255, 101.8253];
+const [lat, lng] = coordinate;
+console.log(\`พิกัด: \${lat}, \${lng}\`);
+
+function processPayment() {
+  return [true, "การชำระเงินสำเร็จ"];
+}
+const [isSuccess, message] = processPayment();
+console.log(isSuccess, message);`,
       tsCode: `// TypeScript: Tuple กำหนดลำดับประเภท
 type GeoPoint = [number, number];
 const location: GeoPoint = [6.4255, 101.8253];
@@ -113,8 +120,17 @@ const products: Product[] = [
         "โจทย์: คัดกรองเฉพาะสินค้าที่มีสต็อกมากกว่า 0 และราคาต่ำกว่า 1,000 บาท"
       ],
       hasCode: true,
-      jsCode: `// JavaScript
-const availableItems = products.filter(p => p.stock > 0 && p.price < 1000);`,
+      jsCode: `// JavaScript (ES6+): คัดกรองด้วย .filter() โดยไม่แก้ไขอาร์เรย์เดิม
+const products = [
+  { id: "P1", name: "เมาส์ไร้สาย", price: 650, stock: 12 },
+  { id: "P2", name: "คีย์บอร์ดเกมมิ่ง", price: 1500, stock: 5 },
+  { id: "P3", name: "สายชาร์จ", price: 250, stock: 0 }
+];
+
+const availableItems = products.filter(
+  (p) => p.stock > 0 && p.price < 1000
+);
+console.log(availableItems); // ได้เฉพาะเมาส์ไร้สาย`,
       tsCode: `// TypeScript: มี Type ช่วยแนะนำชื่อ Property
 interface InventoryItem {
   id: string;
@@ -134,8 +150,17 @@ const availableItems: InventoryItem[] = products.filter(
         "โจทย์: ต้องการสกัดเฉพาะ 'ชื่อสินค้าและราคาพร้อมภาษี' เพื่อนำไปแสดงผลบนหน้าเว็บ"
       ],
       hasCode: true,
-      jsCode: `// JavaScript
-const priceTags = products.map(p => \`\${p.name}: \${p.price * 1.07} บาท\`);`,
+      jsCode: `// JavaScript (ES6+): แปลงโครงสร้างข้อมูลด้วย .map()
+const products = [
+  { id: "P1", name: "เมาส์ไร้สาย", price: 650 },
+  { id: "P2", name: "คีย์บอร์ด", price: 1200 }
+];
+
+const tags = products.map((p) => ({
+  title: p.name,
+  priceWithVat: Number((p.price * 1.07).toFixed(2))
+}));
+console.log(tags);`,
       tsCode: `// TypeScript
 interface DisplayTag {
   title: string;
@@ -155,8 +180,14 @@ const tags: DisplayTag[] = products.map((p: InventoryItem): DisplayTag => ({
         "รูปแบบ: `array.reduce((accumulator, currentItem) => ..., initialValue)`"
       ],
       hasCode: true,
-      jsCode: `// JavaScript
-const totalSales = orders.reduce((sum, order) => sum + order.amount, 0);`,
+      jsCode: `// JavaScript (ES6+): สรุปยอดรวมด้วย .reduce() เริ่มต้นที่ 0
+const orders = [
+  { orderId: "O1", amount: 1500 },
+  { orderId: "O2", amount: 2500 }
+];
+
+const totalSales = orders.reduce((sum, order) => sum + order.amount, 0);
+console.log("ยอดขายรวม:", totalSales, "บาท"); // 4000 บาท`,
       tsCode: `// TypeScript: ระบุ Type ของ accumulator ป้องกันผิดพลาด
 interface OrderRecord {
   orderId: string;
@@ -194,13 +225,13 @@ const totalSales: number = orders.reduce(
       id: 12,
       title: "สรุปบทที่ 3 และกิจกรรมปฏิบัติการใบงานที่ 3",
       bullets: [
-        "สรุป: การประมวลผลชุดข้อมูลด้วย Typed Arrays และ Higher-Order Functions เป็นทักษะสำคัญในการพัฒนาแอปพลิเคชันยุคใหม่",
-        "ใบงานที่ 3 ในห้องปฏิบัติการ:",
-        "1. สร้างชุดข้อมูลจำลองสินค้า 10 รายการ พร้อมชนิดข้อมูลที่รัดกุม",
-        "2. ใช้ `.filter()` คัดกรองสินค้าตามเงื่อนไขทางธุรกิจ",
-        "3. ใช้ `.map()` แปลงสกุลเงินและคำนวณภาษี",
-        "4. ใช้ `.reduce()` สรุปยอดขายแยกตามหมวดหมู่สินค้า",
-        "สัปดาห์หน้า: บทที่ 4 การเขียนเมธอดและการทดสอบอัตโนมัติด้วย Vitest (JUnit Alternative)"
+        "สรุป: การประมวลผลชุดข้อมูลใน JavaScript ด้วย `.filter()`, `.map()`, `.reduce()` และ Immutability คือรากฐานสำคัญของเว็บแอปพลิเคชันยุคใหม่",
+        "ใบงานที่ 3 ในห้องปฏิบัติการ (`salesAnalytics.js`):",
+        "1. สร้างชุดข้อมูลจำลองสินค้า 8 รายการ (IT, FOOD, OFFICE)",
+        "2. ใช้ `.filter()` กรองเฉพาะสินค้าหมวด IT ที่ยอดขายเกิน 1,000 บาท",
+        "3. ใช้ `.map()` จัดรูปแบบรายงานสรุปเป็นข้อความรายบรรทัด",
+        "4. ใช้ `.reduce()` คำนวณยอดรวม + VAT 7% พร้อมรัน Vitest 5 เคส (รวมเคส Immutability)",
+        "สัปดาห์หน้า: บทที่ 4 การออกแบบเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) และ Vitest"
       ]
     }
   ]
