@@ -4,175 +4,321 @@ export const CH4_SLIDES: ChapterSlides = {
   chapterId: "ch4",
   chapterNumber: 4,
   titleTh: "บทที่ 4: เมธอดและการทดสอบอัตโนมัติ (Automated Unit Testing)",
-  titleEn: "Methods, Modular Design & Vitest (JUnit Equivalent)",
+  titleEn: "Calculator Methods (+, -, *, /, % MOD) & Automated Testing with Vitest",
   weekRange: "สัปดาห์ที่ 5",
-  description: "Pure Functions, การแบ่งแยกหน้าที่, สถาปัตยกรรมการทดสอบอัตโนมัติด้วย Vitest (เทียบเคียง JUnit ใน Java), การออกแบบกรณีทดสอบเพื่อตรวจสอบโค้ดที่ AI สร้างขึ้น",
+  description: "การออกแบบเมธอดอย่างง่ายผ่านตัวอย่างเครื่องคิดเลข (+, -, *, /, % MOD), Pure Functions, สถาปัตยกรรมการทดสอบอัตโนมัติด้วย Vitest (เทียบเคียง JUnit ใน Java), และการใช้ Unit Test ตรวจสอบโค้ดจาก AI",
   totalSlides: 12,
   slides: [
     {
       id: 1,
       title: "บทที่ 4: เมธอดและการทดสอบอัตโนมัติ (Automated Unit Testing)",
-      subtitle: "การสร้างความมั่นใจในคุณภาพของระบบด้วยการทดสอบซอฟต์แวร์อัตโนมัติ",
+      subtitle: "ออกแบบเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) และทดสอบอัตโนมัติด้วย Vitest",
       bullets: [
-        "นักศึกษาส่วนใหญ่มักทดสอบโค้ดด้วยการพิมพ์ `console.log()` แล้วดูผลด้วยตาตนเอง",
+        "1. เมธอด (Method) คือการแยกการทำงานย่อย ๆ ออกมาเป็นหน่วยชัดเจน เช่น บวก (+), ลบ (-), คูณ (*), หาร (/), และหารเอาเศษ (% MOD)",
+        "2. นักศึกษาส่วนใหญ่มักทดสอบโค้ดด้วยการพิมพ์ `console.log()` แล้วนั่งตรวจผลลัพธ์ด้วยตาตนเอง",
         "ข้อจำกัดของการทดสอบด้วยตา:",
-        "• เสียเวลามากเมื่อระบบมีฟังก์ชันนับสิบหรือนับร้อยตัว",
-        "• ไม่รู้เลยว่าการแก้โค้ดจุดใหม่จะไปทำลายฟังก์ชันเดิมที่เคยทำงานได้หรือไม่ (Regression Bugs)",
-        "• ตรวจสอบความถูกต้องของโค้ดที่ AI แนะนำมาได้ยาก",
-        "ทางออกระดับมืออาชีพ: เขียน 'โค้ดทดสอบอัตโนมัติ (Automated Unit Testing)'",
+        "• เสียเวลามากเมื่อเมธอดมีจำนวนมากขึ้นหรือต้องแก้โค้ดบ่อย ๆ",
+        "• ไม่รู้เลยว่าการแก้โค้ดใหม่จะทำให้เมธอดเดิมพังหรือไม่ (Regression Bugs)",
+        "ทางออกระดับมืออาชีพ: ออกแบบเมธอดที่สะอาด + เขียนชุดทดสอบอัตโนมัติ (`calculator.test.ts`)",
         "ตรงตามผลลัพธ์การเรียนรู้ CLO4 (น้ำหนัก 18% ของคะแนนรายวิชา)"
       ]
     },
     {
       id: 2,
-      title: "ทำไมโลก JavaScript/TypeScript ถึงเลือกใช้ 'Vitest' แทน JUnit?",
+      title: "การออกแบบเมธอดเครื่องคิดเลขอย่างง่าย (+, -, *, /, % MOD)",
+      subtitle: "ตัวอย่างใกล้ตัวที่เข้าใจโครงสร้าง Input -> Process -> Output ได้ชัดเจนที่สุด",
       bullets: [
-        "ในรายวิชา Java เดิมใช้ JUnit แต่ในโลกของ TypeScript ยุคใหม่ เครื่องมือที่เป็นมาตรฐานสากลคือ 'Vitest'",
-        "1. รวดเร็วระดับเสี้ยววินาที: พัฒนาบนสถาปัตยกรรม Vite รันการทดสอบได้ทันทีไม่ต้องรอบิลด์",
-        "2. Zero Config สำหรับ TypeScript: รองรับ TypeScript ในตัวทันที ไม่ต้องตั้งค่า Compiler เสริม",
-        "3. Watch Mode อัจฉริยะ: ทุกครั้งที่กด Save โค้ด Vitest จะรันเฉพาะไฟล์ที่เกี่ยวข้องให้โดยอัตโนมัติ",
-        "4. ใช้ไวยากรณ์สากลเหมือน Jest แต่เบากว่าและเร็วกว่าหลายเท่า"
-      ]
+        "องค์ประกอบของ 1 เมธอดประกอบด้วย: ชื่อเมธอด + พารามิเตอร์ `(a, b)` + ชนิดค่าส่งกลับ + เงื่อนไขป้องกัน Error",
+        "5 เมธอดพื้นฐานในคลาส `Calculator`:",
+        "• `add(a, b)` (+): คืนค่าผลบวก `a + b`",
+        "• `subtract(a, b)` (-): คืนค่าผลลบ `a - b`",
+        "• `multiply(a, b)` (*): คืนค่าผลคูณ `a * b`",
+        "• `divide(a, b)` (/): คืนค่าผลหาร `a / b` (ต้องดัก Error ถ้า `b === 0`)",
+        "• `modulo(a, b)` (% MOD): คืนค่าเศษจากการหาร `a % b` (ต้องดัก Error ถ้า `b === 0`)"
+      ],
+      hasCode: true,
+      jsCode: `// Calculator.js (JavaScript ES6)
+class Calculator {
+  add(a, b) {
+    return a + b;
+  }
+
+  subtract(a, b) {
+    return a - b;
+  }
+
+  multiply(a, b) {
+    return a * b;
+  }
+
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
+  }
+
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
+}
+
+const calc = new Calculator();
+console.log("10 + 5 =", calc.add(10, 5));       // 15
+console.log("10 % 3 (MOD) =", calc.modulo(10, 3)); // 1`,
+      tsCode: `// Calculator.ts (TypeScript)
+export class Calculator {
+  public add(a: number, b: number): number {
+    return a + b;
+  }
+
+  public subtract(a: number, b: number): number {
+    return a - b;
+  }
+
+  public multiply(a: number, b: number): number {
+    return a * b;
+  }
+
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
+  }
+
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
+}`,
+      codeExplanation: "ตัวดำเนินการ % (MOD) คืนค่าเป็น 'เศษเหลือจากการหารจำนวนเต็ม' เช่น 10 % 3 = 1 (นำไปใช้เช็กเลขคู่/คี่ `n % 2 === 0` หรือคำนวณรอบวนได้บ่อยมาก)"
     },
     {
       id: 3,
-      title: "ฟังก์ชันบริสุทธิ์ (Pure Functions): หัวใจของโค้ดที่ทดสอบง่าย",
+      title: "เมธอดบริสุทธิ์ (Pure Methods): หัวใจของโค้ดที่ทดสอบง่าย",
       bullets: [
-        "Pure Function คือฟังก์ชันที่:",
-        "1. ให้ผลลัพธ์เหมือนเดิมเสมอ หากส่ง Input เดิมเข้ามา (Deterministic)",
-        "2. ไม่มี Side Effect: ไม่ไปแอบแก้ไขตัวแปรภายนอก, ไม่ไปยุ่งกับฐานข้อมูลหรือไฟล์โดยไม่จำเป็น",
-        "เคล็ดลับ: แยก Logic การคำนวณออกมาเป็น Pure Function แล้วจะทำให้เขียน Unit Test ได้ง่ายมาก"
+        "Pure Method / Pure Function คือเมธอดที่:",
+        "1. Deterministic: ส่ง Input เดิมเข้ามา (เช่น `add(2, 3)`) ต้องได้ผลลัพธ์เดิม (`5`) เสมอ",
+        "2. No Side Effects: ไม่แอบเปลี่ยนค่าตัวแปรส่วนกลาง (`lastResult`) จากภายนอก",
+        "เคล็ดลับ: เมธอดรับ `(a, b)` แล้วคืนคำตอบตรง ๆ จะเขียน Unit Test ตรวจสอบได้ง่ายและแม่นยำ 100%"
       ],
       hasCode: true,
-      jsCode: `// Impure Function (ทดสอบยากเพราะขึ้นกับตัวแปรภายนอก)
-let globalTax = 0.07;
-function calcTax(price) { return price * globalTax; }`,
-      tsCode: `// Pure Function (ทดสอบง่ายมาก ให้ input เดิม ได้ output เดิมเสมอ)
-export function calcTax(price: number, taxRate: number = 0.07): number {
-  if (price < 0) throw new Error("ราคาต้องไม่ติดลบ");
-  return price * taxRate;
-}`
+      jsCode: `// Impure (ทดสอบยาก เพราะขึ้นกับค่าเก่าที่ค้างอยู่ในตัวแปรภายนอก)
+let memory = 0;
+function addToMemory(x) {
+  memory += x;
+  return memory;
+}
+console.log(addToMemory(5)); // 5
+console.log(addToMemory(5)); // 10 (ส่ง 5 เหมือนกัน แต่ผลเปลี่ยน!)`,
+      tsCode: `// Pure Methods (ทดสอบง่ายมาก ส่ง (10, 3) ได้ 13 และ 1 เสมอ)
+export class PureCalculator {
+  public add(a: number, b: number): number {
+    return a + b;
+  }
+
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
+}`,
+      codeExplanation: "เมธอดแบบ Pure ไม่พึ่งพาตัวแปร Global ทำให้รัน Test ซ้ำกี่ครั้งผลลัพธ์ก็เหมือนเดิมทุกประการ"
     },
     {
       id: 4,
-      title: "กายวิภาคของไฟล์ทดสอบ (Anatomy of a Test Suite)",
+      title: "ทำไมโลก JavaScript/TypeScript ถึงเลือกใช้ 'Vitest' แทน JUnit?",
       bullets: [
-        "ไฟล์ทดสอบมักตั้งชื่อลงท้ายด้วย `.test.ts` หรือ `.spec.ts` (เช่น `calculator.test.ts`)",
-        "3 ฟังก์ชันหลักที่ต้องรู้จัก:",
-        "• `describe('ชื่อกลุ่ม')`: จัดกลุ่มชุดการทดสอบให้เป็นหมวดหมู่",
-        "• `it('สิ่งที่ควรเกิดขึ้น')` หรือ `test()`: ระบุกรณีทดสอบย่อย 1 กรณี",
-        "• `expect(ค่าจริง).toBe(ค่าที่คาดหวัง)`: ตั้งสมมติฐานเพื่อตรวจสอบผลลัพธ์ (Assertion)"
-      ],
-      diagramMermaid: `flowchart TD
-        D["describe('ระบบคำนวณราคาสินค้า')"]
-        D --> T1["it('กรณีซื้อปกติ ไม่มีส่วนลด') -> expect(total).toBe(100)"]
-        D --> T2["it('กรณีสมาชิกลด 10%') -> expect(total).toBe(90)"]
-        D --> T3["it('กรณีส่งราคาติดลบ ต้องโยน Error') -> expect(...).toThrow()"]`
+        "ในรายวิชา Java เดิมใช้ JUnit แต่ในโลกของ JavaScript/TypeScript ยุคใหม่ เครื่องมือมาตรฐานสากลคือ 'Vitest'",
+        "1. รวดเร็วระดับเสี้ยววินาที: พัฒนาบน Vite รันชุดทดสอบเครื่องคิดเลขได้ทันทีไม่ต้องรอบิลด์",
+        "2. Zero Config สำหรับ TypeScript: ทดสอบไฟล์ `Calculator.ts` ได้ทันทีโดยไม่ต้องตั้งค่า Compiler เสริม",
+        "3. Watch Mode อัจฉริยะ: ทุกครั้งที่กด Save โค้ด Vitest จะรันเฉพาะไฟล์ที่เกี่ยวข้องให้อัตโนมัติ",
+        "4. ใช้ไวยากรณ์สากล (`describe`, `it`, `expect`) อ่านเข้าใจง่ายเหมือนประโยคภาษาอังกฤษ"
+      ]
     },
     {
       id: 5,
-      title: "ตัวดำเนินการเปรียบเทียบผลลัพธ์ (Common Matchers)",
+      title: "กายวิภาคของไฟล์ทดสอบ (Anatomy of a Test Suite)",
       bullets: [
-        "• `.toBe(value)`: ตรวจสอบความเท่ากันของค่าพื้นฐาน (Primitives: number, string, boolean)",
-        "• `.toEqual(object)`: ตรวจสอบความเท่ากันของเนื้อหาใน Object หรือ Array แบบลึก (Deep Equality)",
-        "• `.toBeCloseTo(number, decimals)`: ตรวจสอบตัวเลขทศนิยม (ป้องกันปัญหา Floating-point ในคอมพิวเตอร์ เช่น 0.1 + 0.2)",
-        "• `.toThrowError(message)`: ยืนยันว่าฟังก์ชันต้องโยน Error ออกมาเมื่อมีข้อมูลผิดพลาด"
-      ]
+        "ไฟล์ทดสอบตั้งชื่อลงท้ายด้วย `.test.ts` หรือ `.test.js` (เช่น `calculator.test.ts`)",
+        "3 ฟังก์ชันหลักที่ต้องรู้จัก:",
+        "• `describe('ชื่อชุดทดสอบ')`: จัดกลุ่มการทดสอบของคลาส `Calculator`",
+        "• `it('สิ่งที่ควรเกิดขึ้น')`: ระบุกรณีทดสอบย่อย 1 เคส (เช่น ทดสอบ `+`, `-`, `*`, `/`, `%`)",
+        "• `expect(ค่าจริง).toBe(ค่าที่คาดหวัง)`: ตรวจยืนยันคำตอบอัตโนมัติ (Assertion)"
+      ],
+      diagramMermaid: `flowchart TD
+        D["describe('Calculator (+, -, *, /, % MOD)')"]
+        D --> T1["it('บวก/ลบ/คูณ') -> expect(calc.add(10, 5)).toBe(15)"]
+        D --> T2["it('หาร / และ MOD %') -> expect(calc.modulo(10, 3)).toBe(1)"]
+        D --> T3["it('หารหรือ MOD ด้วย 0') -> expect(() => calc.modulo(10, 0)).toThrowError()"]`
     },
     {
       id: 6,
-      title: "ตัวอย่างโค้ด: การเขียน Vitest ใน TypeScript",
+      title: "ตัวดำเนินการเปรียบเทียบผลลัพธ์ (Common Matchers) กับเครื่องคิดเลข",
       bullets: [
-        "ตัวอย่างการทดสอบฟังก์ชันคำนวณส่วนลดสมาชิกร้านค้า"
-      ],
-      hasCode: true,
-      jsCode: `// discount.test.js
-import { describe, it, expect } from "vitest";
-
-describe("ฟังก์ชันคำนวณส่วนลด", () => {
-  it("ควรลด 10% เมื่อซื้อครบ 1000 บาท", () => {
-    const result = calculateDiscount(1000);
-    expect(result).toBe(900);
-  });
-});`,
-      tsCode: `// discount.test.ts
-import { describe, it, expect } from "vitest";
-import { calculateDiscount } from "./discount";
-
-describe("ฟังก์ชันคำนวณส่วนลด (TypeScript)", () => {
-  it("ควรลด 10% เมื่อซื้อครบ 1000 บาท", () => {
-    const result: number = calculateDiscount(1000);
-    expect(result).toBe(900);
-  });
-
-  it("ควรโยน Error ถ้าราคาติดลบ", () => {
-    expect(() => calculateDiscount(-100)).toThrowError("ราคาต้องไม่ติดลบ");
-  });
-});`
-    },
-    {
-      id: 7,
-      title: "การออกแบบกรณีทดสอบ: Happy Path vs Edge Cases",
-      bullets: [
-        "1. Happy Path (ทางเดินราบรื่น): ทดสอบกรณีข้อมูลถูกต้องตามปกติ เช่น ใส่ราคา 500 บาท",
-        "2. Boundary / Edge Cases (กรณีขอบเขต):",
-        "• ซื้อ 0 ชิ้น, ซื้อ 0 บาท",
-        "• ยอดเงินถึงเกณฑ์ส่วนลดพอดีเป๊ะ (เช่น สิทธิ์เริ่มที่ 1,000 บาท ให้ทดสอบที่ 999, 1,000, และ 1,001 บาท)",
-        "3. Negative Cases (กรณีผิดพลาด):",
-        "• ส่งค่าติดลบ, สตริงว่างเปล่า, หรือข้อมูลผิดประเภท"
+        "• `.toBe(value)`: ตรวจค่าตัวเลขที่แน่นอน เช่น `expect(calc.add(10, 5)).toBe(15)` และ `expect(calc.modulo(10, 3)).toBe(1)`",
+        "• `.toBeCloseTo(number, digits)`: ตรวจเลขทศนิยม (แก้ปัญหาคอมพิวเตอร์คำนวณ `0.1 + 0.2 === 0.30000000000000004` และ `divide(10, 3)`) เช่น `expect(calc.add(0.1, 0.2)).toBeCloseTo(0.3, 5)`",
+        "• `.toEqual(obj)`: ตรวจความเท่ากันของ Object หรือ Array ผลลัพธ์",
+        "• `.toThrowError(message)`: ยืนยันว่าเมธอดโยน Error เมื่อส่ง `b = 0` ให้ `divide` หรือ `modulo`"
       ]
     },
     {
-      id: 8,
-      title: "แนวคิด Test-Driven Development (TDD) เบื้องต้น",
+      id: 7,
+      title: "ตัวอย่างโค้ด: เขียน Vitest ทดสอบเมธอด +, -, *, /, % (MOD)",
       bullets: [
-        "TDD คือแนวคิด 'เขียนชุดทดสอบก่อน แล้วค่อยเขียนโค้ดจริงตาม'",
-        "วงจร Red-Green-Refactor:",
-        "1. 🔴 Red: เขียน Test สำหรับฟังก์ชันที่ยังไม่ได้สร้าง -> รันแล้วต้องไม่ผ่าน (Failed)",
-        "2. 🟢 Green: เขียนโค้ดจริงแบบเรียบง่ายที่สุดเพื่อให้ Test รันผ่าน (Passed)",
-        "3. 🔵 Refactor: ปรับปรุงโค้ดให้อ่านง่าย สวยงาม โดยมี Test คอยการันตีว่าไม่พัง"
+        "ทดลองเขียน Test Suite เดียวครอบคลุมครบทั้ง 5 ตัวดำเนินการ และกรณีหารด้วยศูนย์"
+      ],
+      hasCode: true,
+      jsCode: `// calculator.test.js (JavaScript + Vitest)
+import { describe, it, expect } from "vitest";
+import { Calculator } from "./Calculator.js";
+
+describe("Calculator (JavaScript)", () => {
+  const calc = new Calculator();
+
+  it("ควรคำนวณ +, -, *, / ได้ถูกต้อง", () => {
+    expect(calc.add(10, 5)).toBe(15);
+    expect(calc.subtract(10, 4)).toBe(6);
+    expect(calc.multiply(6, 7)).toBe(42);
+    expect(calc.divide(20, 4)).toBe(5);
+  });
+
+  it("ควรคำนวณหารเอาเศษ (% MOD) ได้ถูกต้อง", () => {
+    expect(calc.modulo(10, 3)).toBe(1);  // 10 หาร 3 เศษ 1
+    expect(calc.modulo(10, 5)).toBe(0);  // หารลงตัว เศษ 0
+  });
+});`,
+      tsCode: `// calculator.test.ts (TypeScript + Vitest)
+import { describe, it, expect } from "vitest";
+import { Calculator } from "./Calculator";
+
+describe("Calculator (TypeScript)", () => {
+  const calc = new Calculator();
+
+  it("ควรคำนวณ +, -, *, / ได้ถูกต้อง", () => {
+    expect(calc.add(10, 5)).toBe(15);
+    expect(calc.subtract(10, 4)).toBe(6);
+    expect(calc.multiply(6, 7)).toBe(42);
+    expect(calc.divide(20, 4)).toBe(5);
+  });
+
+  it("ควรคำนวณหารเอาเศษ (% MOD) ได้ถูกต้อง", () => {
+    expect(calc.modulo(10, 3)).toBe(1);
+    expect(calc.modulo(10, 5)).toBe(0);
+  });
+
+  it("ควรโยน Error เมื่อหารหรือ MOD ด้วย 0", () => {
+    expect(() => calc.divide(10, 0)).toThrowError("ห้ามหารด้วย 0");
+    expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+  });
+});`,
+      codeExplanation: "สังเกตว่าเมื่อทดสอบการโยน Error ต้องห่อคำสั่งด้วย Arrow Function `() => calc.divide(10, 0)` เพื่อให้ Vitest ดักจับ Error ที่เกิดขึ้นได้"
+    },
+    {
+      id: 8,
+      title: "การออกแบบกรณีทดสอบ: Happy Path, Edge Cases และ Error Cases",
+      bullets: [
+        "1. Happy Path (กรณีปกติ): `add(10, 5) = 15`, `subtract(10, 4) = 6`, `multiply(6, 7) = 42`, `divide(20, 4) = 5`, `modulo(10, 3) = 1`",
+        "2. Edge Cases (กรณีขอบเขต):",
+        "• เลขติดลบและศูนย์: `add(-5, 5) = 0`, `multiply(99, 0) = 0`, `divide(0, 5) = 0`",
+        "• หารลงตัวใน MOD: `modulo(10, 2) = 0` และเศษตัวตั้งน้อยกว่าตัวหาร: `modulo(3, 10) = 3`",
+        "• ทศนิยมใน JS: `add(0.1, 0.2)` ใช้ `.toBeCloseTo(0.3, 5)`",
+        "3. Error Cases (กรณีผิดพลาด): `divide(10, 0)` และ `modulo(10, 0)` ต้องโยน Error (ห้ามคืนค่า `Infinity` หรือ `NaN`)"
       ]
     },
     {
       id: 9,
-      title: "การใช้ Vitest ตรวจจับความผิดพลาดจากโค้ดที่ AI สร้างขึ้น",
+      title: "แนวคิด Test-Driven Development (TDD) กับเมธอด % (MOD)",
       bullets: [
-        "เมื่อเราขอให้ AI ช่วยเขียนฟังก์ชัน AI มักจะส่งโค้ดที่ 'ทำงานได้ในเคสปกติ แต่พังใน Edge Cases'",
-        "เทคนิคระดับมืออาชีพตามเกณฑ์ CLO4:",
-        "1. นักศึกษาออกแบบ Unit Test เพื่อระบุเงื่อนไขทางธุรกิจด้วยตนเอง",
-        "2. นำฟังก์ชันที่ AI เสนอมาเสียบเข้ากับ Test Suite",
-        "3. หากเคสใด Failed (สีแดง) ให้นักศึกษาวิเคราะห์หาสาเหตุและปรับปรุงโค้ดด้วยตนเอง",
-        "4. บันทึกผลการทดสอบก่อนและหลังแก้ไขลงในรายงาน"
-      ]
+        "TDD คือ 'เขียนชุดทดสอบก่อน แล้วค่อยเขียนเมธอดจริงตาม'",
+        "วงจร Red-Green-Refactor:",
+        "1. 🔴 Red: เขียนเทสต์ `expect(calc.modulo(10, 3)).toBe(1)` และ `expect(() => calc.modulo(10, 0)).toThrow()` ก่อน (รันแล้วแดงเพราะยังไม่ได้เขียน `modulo`)",
+        "2. 🟢 Green: เขียนเมธอด `modulo(a, b)` ให้สั้นและตรงจุดจน Test ผ่านเป็นสีเขียว",
+        "3. 🔵 Refactor: ปรับโค้ดและเพิ่มข้อความ Error ให้สื่อความหมายชัดเจน โดยมี Test คอยคุม"
+      ],
+      hasCode: true,
+      jsCode: `// ขั้น Red -> Green ใน JS
+// 1) เขียน Test ก่อน
+// expect(calc.modulo(10, 3)).toBe(1);
+// expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+
+// 2) เขียนเมธอดจริงให้ผ่าน Test
+modulo(a, b) {
+  if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+  return a % b;
+}`,
+      tsCode: `// ขั้น Red -> Green ใน TS
+// 1) เขียน Test ก่อนใน calculator.test.ts
+// expect(calc.modulo(10, 3)).toBe(1);
+// expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+
+// 2) เขียนเมธอดจริงใน Calculator.ts
+public modulo(a: number, b: number): number {
+  if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+  return a % b;
+}`
     },
     {
       id: 10,
-      title: "คำสั่งสำหรับการรัน Vitest ในห้องปฏิบัติการ",
+      title: "Setup and Teardown: beforeEach และ afterEach กับ Calculator",
       bullets: [
-        "คำสั่งรันในโหมดเฝ้าดู (Watch Mode): `npx vitest`",
-        "คำสั่งรันครั้งเดียวจบ (CI/CD Mode): `npx vitest run`",
-        "คำสั่งตรวจสอบความครอบคลุมของโค้ด (Code Coverage): `npx vitest run --coverage`",
-        "การรันเฉพาะไฟล์ที่ต้องการ: `npx vitest tax.test.ts`"
-      ]
+        "แทนที่จะสร้าง `new Calculator()` ซ้ำ ๆ ในทุก `it()` เราใช้ `beforeEach()` เตรียมออบเจกต์ใหม่ทุกครั้งก่อนเริ่มแต่ละเทสต์",
+        "`beforeEach(() => { calc = new Calculator(); })`: ทำให้ทุกเคสเป็นอิสระต่อกัน ไม่กวนสถานะของกันและกัน",
+        "`afterEach(() => { ... })`: ใช้ล้างค่าหรือรีเซ็ตข้อมูลจำลองหลังจบแต่ละเคส"
+      ],
+      hasCode: true,
+      jsCode: `// ใช้ beforeEach ใน JavaScript
+import { describe, it, expect, beforeEach } from "vitest";
+import { Calculator } from "./Calculator.js";
+
+describe("Calculator with beforeEach", () => {
+  let calc;
+
+  beforeEach(() => {
+    calc = new Calculator();
+  });
+
+  it("บวกและคูณถูกต้อง", () => {
+    expect(calc.add(2, 3)).toBe(5);
+    expect(calc.multiply(3, 4)).toBe(12);
+  });
+});`,
+      tsCode: `// ใช้ beforeEach ใน TypeScript
+import { describe, it, expect, beforeEach } from "vitest";
+import { Calculator } from "./Calculator";
+
+describe("Calculator with beforeEach", () => {
+  let calc: Calculator;
+
+  beforeEach(() => {
+    calc = new Calculator();
+  });
+
+  it("บวกและคูณถูกต้อง", () => {
+    expect(calc.add(2, 3)).toBe(5);
+    expect(calc.multiply(3, 4)).toBe(12);
+  });
+});`
     },
     {
       id: 11,
-      title: "Setup and Teardown: beforeEach และ afterEach",
+      title: "คำสั่งรัน Vitest และการใช้ Test ตรวจจับบั๊กจาก AI (CLO4)",
       bullets: [
-        "ในบางกรณี เราต้องการสร้างข้อมูลตั้งต้นใหม่ก่อนเริ่มการทดสอบแต่ละข้อ",
-        "`beforeEach(() => { ... })`: ทำงานก่อนเริ่มแต่ละ `it()` เสมอ เพื่อให้การทดสอบแต่ละข้อเป็นอิสระต่อกัน (No State Pollution)",
-        "`afterEach(() => { ... })`: ทำงานหลังจบแต่ละ `it()` เหมาะสำหรับการล้างข้อมูลจำลอง"
+        "คำสั่งรันในห้องปฏิบัติการ FMS504:",
+        "• รันแบบเฝ้าดูการแก้โค้ด (Watch Mode): `npx vitest`",
+        "• รันครั้งเดียวครบทุกเคส: `npx vitest run`",
+        "• รันเฉพาะไฟล์เครื่องคิดเลข: `npx vitest run calculator.test.ts`",
+        "เทคนิคจับบั๊กโค้ดที่ AI สร้าง (CLO4):",
+        "• ใน JavaScript/TypeScript การหาร `10 / 0` จะได้ `Infinity` และ `10 % 0` จะได้ `NaN` โดยไม่ Error อัตโนมัติ",
+        "• หาก AI ลืมเขียน `if (b === 0) throw ...` ชุดทดสอบ `.toThrowError()` ของเราจะฟ้องสีแดงทันที!"
       ]
     },
     {
       id: 12,
       title: "สรุปบทที่ 4 และกิจกรรมปฏิบัติการใบงานที่ 4",
       bullets: [
-        "สรุป: Automated Unit Testing ด้วย Vitest ช่วยการันตีความถูกต้องของระบบ และเป็นเกราะป้องกันความผิดพลาดจากการใช้ AI",
+        "สรุป: การแบ่งงานคำนวณออกเป็นเมธอด (`+`, `-`, `*`, `/`, `% MOD`) คู่กับ Vitest ช่วยให้โค้ดอ่านง่าย ตรวจสอบไว และกันบั๊กจาก AI ได้จริง",
         "ใบงานที่ 4 ในห้องแล็บ:",
-        "• สร้างฟังก์ชันคำนวณดอกเบี้ยเงินฝากประจำตามระยะเวลา",
-        "• เขียนชุดทดสอบด้วย Vitest อย่างน้อย 6 กรณีทดสอบ (รวม Happy Path และ Edge Cases)",
-        "• รัน Vitest ให้ผ่านทั้งหมด (แถบสีเขียว) และจับภาพหน้าจอผลลัพธ์ส่งบน GitHub",
+        "• สร้างคลาส `Calculator` ที่มีครบทั้ง 5 เมธอด (`add`, `subtract`, `multiply`, `divide`, `modulo`)",
+        "• ดัก Error กรณีหารด้วย 0 และหารเอาเศษ (% MOD) ด้วย 0 ให้ถูกต้อง",
+        "• เขียนชุดทดสอบด้วย Vitest อย่างน้อย 7 เคส ให้รันผ่านทั้งหมด (`npx vitest run`) แล้วส่งขึ้น GitHub",
         "สัปดาห์หน้า: บทที่ 5 คลาส วัตถุ และการห่อหุ้มข้อมูล (Encapsulation)"
       ]
     }

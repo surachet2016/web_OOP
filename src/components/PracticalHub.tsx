@@ -153,6 +153,95 @@ VAT 7%: 840 บาท
     hint: "ลองเปลี่ยน minTotal จาก 1000 เป็น 500 ใน getHighValueITSales(salesData, 500) เพื่อดูรายการ 'สายชาร์จ USB-C (750 บาท)' เพิ่มเข้ามาในรายงาน"
   },
   {
+    id: "ex-lab4",
+    labNumber: 4,
+    title: "แล็บ 4: เมธอดเครื่องคิดเลข (+, -, *, /, % MOD)",
+    description: "ทดลองสร้างคลาส Calculator ที่มี 5 เมธอดพื้นฐาน (add, subtract, multiply, divide, modulo) พร้อมดัก Error กรณีหารด้วย 0",
+    defaultJsCode: `// ทดสอบภาคปฏิบัติ แล็บ 4: เมธอดเครื่องคิดเลขอย่างง่าย (+, -, *, /, % MOD)
+class Calculator {
+  add(a, b) {
+    return a + b;
+  }
+
+  subtract(a, b) {
+    return a - b;
+  }
+
+  multiply(a, b) {
+    return a * b;
+  }
+
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
+  }
+
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
+}
+
+const calc = new Calculator();
+console.log("10 + 5 =", calc.add(10, 5));
+console.log("10 - 4 =", calc.subtract(10, 4));
+console.log("6 * 7 =", calc.multiply(6, 7));
+console.log("20 / 4 =", calc.divide(20, 4));
+console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
+
+try {
+  console.log("ทดลองหารด้วย 0:");
+  calc.divide(10, 0);
+} catch (err) {
+  console.error("จับ Error ได้:", err.message);
+}
+
+try {
+  console.log("ทดลอง MOD ด้วย 0:");
+  calc.modulo(10, 0);
+} catch (err) {
+  console.error("จับ Error ได้:", err.message);
+}`,
+    defaultTsCode: `// TypeScript Equivalent (Calculator.ts)
+class Calculator {
+  public add(a: number, b: number): number {
+    return a + b;
+  }
+
+  public subtract(a: number, b: number): number {
+    return a - b;
+  }
+
+  public multiply(a: number, b: number): number {
+    return a * b;
+  }
+
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
+  }
+
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
+}
+
+const calc = new Calculator();
+console.log("10 + 5 =", calc.add(10, 5));
+console.log("10 % 3 (MOD) =", calc.modulo(10, 3));`,
+    expectedOutput: `10 + 5 = 15
+10 - 4 = 6
+6 * 7 = 42
+20 / 4 = 5
+10 % 3 (MOD) = 1
+ทดลองหารด้วย 0:
+จับ Error ได้: ห้ามหารด้วย 0
+ทดลอง MOD ด้วย 0:
+จับ Error ได้: ห้ามหารเอาเศษ (MOD) ด้วย 0`,
+    hint: "ลองเปลี่ยนตัวเลขใน calc.modulo(10, 3) เป็น (10, 2) เพื่อดูเศษเป็น 0 หรือลองคอมเมนต์บรรทัด if (b === 0) ออกแล้วดูผลลัพธ์ Infinity / NaN"
+  },
+  {
     id: "ex2",
     labNumber: 5,
     title: "แล็บ 5: การสร้างคลาส BankAccount และ Encapsulation",

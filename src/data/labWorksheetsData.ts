@@ -437,85 +437,164 @@ describe("Lab 3: Sales Analytics Tests", () => {
   {
     labNumber: 4,
     chapterNumber: 4,
-    titleTh: "ใบงานที่ 4: การออกแบบและเขียนชุดทดสอบอัตโนมัติด้วย Vitest",
-    titleEn: "Lab 4: Automated Unit Testing & TDD with Vitest (JUnit Equivalent)",
+    titleTh: "ใบงานที่ 4: การออกแบบเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) และชุดทดสอบด้วย Vitest",
+    titleEn: "Lab 4: Simple Calculator Methods (+, -, *, /, % MOD) & Automated Testing with Vitest",
     week: "สัปดาห์ที่ 5",
     durationHours: 2,
     clos: ["CLO1", "CLO3", "CLO4"],
     objective: [
-      "เข้าใจสถาปัตยกรรม Unit Test ด้วย Vitest และการตั้งค่า Test Suite",
-      "สามารถออกแบบกรณีทดสอบทั้งแบบ Happy Path, Edge Cases และ Error Cases ได้",
-      "สามารถใช้ Unit Test ในการตรวจจับและยืนยันความถูกต้องของโค้ดที่ AI สร้างขึ้นได้ (CLO4)"
+      "สามารถออกแบบเมธอดพื้นฐานของเครื่องคิดเลข (`add`, `subtract`, `multiply`, `divide`, `modulo`) ได้อย่างชัดเจน",
+      "เข้าใจสถาปัตยกรรม Unit Test ด้วย Vitest (`describe`, `it`, `expect`, `beforeEach`)",
+      "สามารถเขียนกรณีทดสอบครบทั้ง Happy Path, Edge Cases (ทศนิยม, MOD ลงตัว) และ Error Cases (หารด้วย 0 / MOD ด้วย 0)"
     ],
-    scenario: "ธนาคารต้องการระบบคำนวณดอกเบี้ยเงินฝากออมทรัพย์และฝากประจำ โดยอัตราดอกเบี้ยขึ้นกับประเภทบัญชีและระยะเวลาฝาก โดยนักศึกษาต้องเขียนชุดทดสอบล่วงหน้าตามแนวคิด TDD เพื่อตรวจสอบโค้ด",
+    scenario: "นักศึกษาต้องพัฒนาคลาส `Calculator` สำหรับเครื่องคิดเลขอย่างง่ายที่รองรับ 5 การดำเนินการพื้นฐาน ได้แก่ บวก (+), ลบ (-), คูณ (*), หาร (/), และหารเอาเศษ (% MOD) พร้อมเขียนชุดทดสอบอัตโนมัติด้วย Vitest เพื่อยืนยันว่าทุกเมธอดทำงานถูกต้องและดัก Error กรณีตัวหารเป็น 0 ได้สมบูรณ์",
     instructions: [
-      "1. ติดตั้ง Vitest ในโปรเจกต์ด้วยคำสั่ง `npm i -D vitest`",
-      "2. ออกแบบไฟล์ทดสอบ `interest.test.ts` ก่อนเขียนโค้ดจริง (ตามแนวคิด TDD)",
-      "3. กำหนดเงื่อนไข: ฝากต่ำกว่า 10,000 ได้ดอกเบี้ย 0.5%, ฝาก 10,000–100,000 ได้ 1.25%, ฝากเกิน 100,000 ได้ 1.75%",
-      "4. พัฒนาฟังก์ชัน `calculateInterest(...)` ในไฟล์ `interest.ts` จนกว่า Vitest จะรันผ่านทุกข้อ (แถบสีเขียว)",
-      "5. ทดสอบรันคำสั่ง `npx vitest run --coverage` เพื่อดูความครอบคลุมของโค้ด"
+      "1. เตรียมโฟลเดอร์และติดตั้งเครื่องมือ: เปิด Terminal รัน `mkdir oop-lab-04 && cd oop-lab-04` แล้วรัน `npm init -y` และ `npm install -D typescript tsx vitest`",
+      "2. สร้างไฟล์ `calculator.ts` (หรือ `calculator.js`) และศึกษาตัวอย่างเมธอด `add(a, b)`, `subtract(a, b)` และ `multiply(a, b)`",
+      "3. เติมโค้ดส่วน `// TODO 1` ในเมธอด `divide(a, b)` (/) โดยถ้า `b === 0` ให้โยน `new Error(\"ห้ามหารด้วย 0\")` ก่อนคืนค่า `a / b`",
+      "4. เติมโค้ดส่วน `// TODO 2` ในเมธอด `modulo(a, b)` (% MOD) โดยถ้า `b === 0` ให้โยน `new Error(\"ห้ามหารเอาเศษ (MOD) ด้วย 0\")` ก่อนคืนค่า `a % b`",
+      "5. ทดลองรันผลลัพธ์บน Terminal ด้วยคำสั่ง `npx tsx calculator.ts` (หรือ `node calculator.js`) แล้วตรวจว่าผลลัพธ์ทั้ง 5 เมธอดตรงตาม Expected Output",
+      "6. สร้างไฟล์ `calculator.test.ts` จากชุดทดสอบด้านล่าง (7 กรณีทดสอบ) แล้วรัน `npx vitest run` ให้ผ่านทั้งหมด (สีเขียว)"
     ],
-    starterCodeJs: `// interest.js
-function calculateInterest(balance, years) {
-  if (balance <= 0 || years <= 0) throw new Error("ยอดเงินและจำนวนปีต้องมากกว่า 0");
-  let rate = 0.005;
-  if (balance >= 100000) rate = 0.0175;
-  else if (balance >= 10000) rate = 0.0125;
-  return Number((balance * rate * years).toFixed(2));
-}`,
-    starterCodeTs: `// interest.ts
-export type AccountType = "SAVINGS" | "FIXED";
-
-export interface InterestParam {
-  balance: number;
-  years: number;
-  accountType: AccountType;
-}
-
-export function calculateInterest(param: InterestParam): number {
-  if (param.balance <= 0) throw new Error("ยอดเงินในบัญชีต้องมากกว่า 0 บาท");
-  if (param.years <= 0) throw new Error("ระยะเวลาฝากต้องอย่างน้อย 1 ปี");
-
-  let annualRate = 0.005; // 0.5%
-  if (param.accountType === "FIXED") {
-    annualRate = param.balance >= 100000 ? 0.025 : 0.0175;
-  } else {
-    annualRate = param.balance >= 100000 ? 0.015 : 0.010;
+    starterCodeJs: `// calculator.js
+export class Calculator {
+  // [ตัวอย่าง] บวก (+)
+  add(a, b) {
+    return a + b;
   }
 
-  return Number((param.balance * annualRate * param.years).toFixed(2));
+  // [ตัวอย่าง] ลบ (-)
+  subtract(a, b) {
+    return a - b;
+  }
+
+  // [ตัวอย่าง] คูณ (*)
+  multiply(a, b) {
+    return a * b;
+  }
+
+  // TODO 1: หาร (/) พร้อมป้องกันตัวหารเป็น 0
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
+  }
+
+  // TODO 2: หารเอาเศษ (% MOD) พร้อมป้องกันตัวหารเป็น 0
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
+}
+
+// ทดสอบรันผลลัพธ์บน Terminal (node calculator.js)
+const calc = new Calculator();
+console.log("10 + 5 =", calc.add(10, 5));
+console.log("10 - 4 =", calc.subtract(10, 4));
+console.log("6 * 7 =", calc.multiply(6, 7));
+console.log("20 / 4 =", calc.divide(20, 4));
+console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
+// ผลลัพธ์ที่คาดหวัง: 15, 6, 42, 5, 1`,
+    starterCodeTs: `// calculator.ts
+export class Calculator {
+  // [ตัวอย่าง] บวก (+)
+  public add(a: number, b: number): number {
+    return a + b;
+  }
+
+  // [ตัวอย่าง] ลบ (-)
+  public subtract(a: number, b: number): number {
+    return a - b;
+  }
+
+  // [ตัวอย่าง] คูณ (*)
+  public multiply(a: number, b: number): number {
+    return a * b;
+  }
+
+  // TODO 1: หาร (/) พร้อมป้องกันตัวหารเป็น 0
+  public divide(a: number, b: number): number {
+    if (b === 0) {
+      throw new Error("ห้ามหารด้วย 0");
+    }
+    return a / b;
+  }
+
+  // TODO 2: หารเอาเศษ (% MOD) พร้อมป้องกันตัวหารเป็น 0
+  public modulo(a: number, b: number): number {
+    if (b === 0) {
+      throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    }
+    return a % b;
+  }
+}
+
+// ทดสอบรันผลลัพธ์บน Terminal: npx tsx calculator.ts
+if (!process.env.VITEST) {
+  const calc = new Calculator();
+  console.log("=== ทดสอบเมธอดเครื่องคิดเลข ===");
+  console.log("10 + 5 =", calc.add(10, 5));
+  console.log("10 - 4 =", calc.subtract(10, 4));
+  console.log("6 * 7 =", calc.multiply(6, 7));
+  console.log("20 / 4 =", calc.divide(20, 4));
+  console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
+  // ผลลัพธ์ที่คาดหวัง: 15, 6, 42, 5, 1
 }`,
-    vitestTestCode: `// interest.test.ts
-import { describe, it, expect } from "vitest";
-import { calculateInterest, InterestParam } from "./interest";
+    vitestTestCode: `// calculator.test.ts (รันด้วยคำสั่ง: npx vitest run)
+import { describe, it, expect, beforeEach } from "vitest";
+import { Calculator } from "./calculator";
 
-describe("Lab 4: Automated Testing of Interest Calculation", () => {
-  it("ควรคำนวณดอกเบี้ยบัญชีออมทรัพย์ยอด 50,000 บาท 1 ปี ได้ 500 บาท", () => {
-    const p: InterestParam = { balance: 50000, years: 1, accountType: "SAVINGS" };
-    expect(calculateInterest(p)).toBe(500.00);
+describe("Lab 4: Simple Calculator (+, -, *, /, % MOD)", () => {
+  let calc: Calculator;
+
+  beforeEach(() => {
+    calc = new Calculator();
   });
 
-  it("ควรคำนวณดอกเบี้ยบัญชีฝากประจำยอด 200,000 บาท 2 ปี ได้ 10,000 บาท (2.5%)", () => {
-    const p: InterestParam = { balance: 200000, years: 2, accountType: "FIXED" };
-    expect(calculateInterest(p)).toBe(10000.00);
+  it("1. เมธอด add (+) ควรบวกเลขได้ถูกต้อง", () => {
+    expect(calc.add(10, 5)).toBe(15);
+    expect(calc.add(-5, 5)).toBe(0);
   });
 
-  it("กรณีใส่ยอดเงินติดลบ ต้องโยน Error พร้อมข้อความที่ถูกต้อง", () => {
-    const badP: InterestParam = { balance: -1000, years: 1, accountType: "SAVINGS" };
-    expect(() => calculateInterest(badP)).toThrowError("ยอดเงินในบัญชีต้องมากกว่า 0 บาท");
+  it("2. เมธอด subtract (-) ควรลบเลขได้ถูกต้อง", () => {
+    expect(calc.subtract(10, 4)).toBe(6);
+    expect(calc.subtract(4, 10)).toBe(-6);
+  });
+
+  it("3. เมธอด multiply (*) ควรคูณเลขได้ถูกต้อง", () => {
+    expect(calc.multiply(6, 7)).toBe(42);
+    expect(calc.multiply(99, 0)).toBe(0);
+  });
+
+  it("4. เมธอด divide (/) ควรหารเลขได้ถูกต้อง และรองรับทศนิยม", () => {
+    expect(calc.divide(20, 4)).toBe(5);
+    expect(calc.divide(10, 3)).toBeCloseTo(3.33, 2);
+  });
+
+  it("5. เมธอด modulo (% MOD) ควรคืนค่าเศษจากการหารได้ถูกต้อง", () => {
+    expect(calc.modulo(10, 3)).toBe(1);  // เศษ 1
+    expect(calc.modulo(10, 5)).toBe(0);  // หารลงตัว เศษ 0
+    expect(calc.modulo(3, 10)).toBe(3);  // ตัวตั้งน้อยกว่าตัวหาร
+  });
+
+  it("6. กรณีหารด้วย 0 ต้องโยน Error 'ห้ามหารด้วย 0'", () => {
+    expect(() => calc.divide(10, 0)).toThrowError("ห้ามหารด้วย 0");
+  });
+
+  it("7. กรณี MOD ด้วย 0 ต้องโยน Error 'ห้ามหารเอาเศษ (MOD) ด้วย 0'", () => {
+    expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
   });
 });`,
-    aiPromptChallenge: "ให้ AI ช่วยสร้างฟังก์ชันคำนวณดอกเบี้ย จากนั้นใช้ Vitest ทดสอบเคส 'balance = 99999' เพื่อดูว่า AI เขียนเงื่อนไข < หรือ <= แล้วตรวจสอบผลลัพธ์",
+    aiPromptChallenge: "ให้นักศึกษาสั่ง AI สร้างฟังก์ชัน `divide` และ `modulo` โดยไม่บอกให้เช็กค่า 0 จากนั้นนำมาเสียบกับ Test ข้อ 6–7 เพื่อสังเกตว่าใน JS/TS จะได้ค่า `Infinity` และ `NaN` จนทำให้ Unit Test ฟ้องสีแดง (Failed)",
     submissionRequirements: [
-      "ไฟล์ `interest.ts` และ `interest.test.ts`",
-      "รายงาน Code Coverage จากคำสั่ง `npx vitest run --coverage`",
-      "ตาราง AI Disclosure Log"
+      "ไฟล์ `calculator.ts` ที่มีครบทั้ง 5 เมธอด (`+`, `-`, `*`, `/`, `% MOD`)",
+      "ไฟล์ `calculator.test.ts` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 7 เคส (สีเขียว)",
+      "ตาราง AI Disclosure Log ในไฟล์ `README.md`"
     ],
     rubrics: [
-      { criterion: "การออกแบบกรณีทดสอบครอบคลุม (Edge Cases)", points: 4, description: "มีเคสทดสอบรอยต่อตัวเลขและค่าลบ" },
-      { criterion: "โค้ดจริงรันผ่านการทดสอบ 100% (Green Bar)", points: 3, description: "ทุก Assertions ผ่านสมบูรณ์" },
-      { criterion: "การประยุกต์ใช้แนวคิด TDD", points: 2, description: "มีหลักฐานการสร้าง Test ล่วงหน้า" },
-      { criterion: "ความสมบูรณ์ของ AI Disclosure Log", points: 1, description: "บันทึกโปร่งใส" }
+      { criterion: "ความถูกต้องของทั้ง 5 เมธอด (+, -, *, /, % MOD)", points: 4, description: "คำนวณครบทุกตัวดำเนินการและดัก Error ตัวหารเป็น 0" },
+      { criterion: "ชุดทดสอบ Vitest ครบทั้ง Happy Path และ Error Cases", points: 3, description: "ใช้ beforeEach, toBe, toBeCloseTo และ toThrowError ครบ 7 เคส" },
+      { criterion: "รันทดสอบผ่าน 100% (Green Bar)", points: 2, description: "รัน `npx vitest run` ผ่านทุกกรณีทดสอบ" },
+      { criterion: "ความสมบูรณ์ของ AI Disclosure Log", points: 1, description: "บันทึก Prompt และการตรวจสอบด้วยตนเองอย่างโปร่งใส" }
     ]
   },
   {

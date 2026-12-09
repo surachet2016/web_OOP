@@ -220,52 +220,72 @@ console.log("ยอดรวมหมวด IT:", totalIT);`
     clos: ["CLO1", "CLO3", "CLO4"],
     theoryHours: 2,
     labHours: 2,
-    summary: "เรียนรู้แนวคิด Unit Testing (เทียบเคียง JUnit ใน Java), การติดตั้ง Vitest, การเขียน Assertions (expect), Test Suites, และการใช้ Test Driven Development (TDD) เบื้องต้น",
+    summary: "เรียนรู้การออกแบบเมธอดอย่างง่ายผ่านตัวอย่างเครื่องคิดเลข (+, -, *, /, % MOD), แนวคิด Pure Methods, การติดตั้ง Vitest (เทียบเคียง JUnit ใน Java), การเขียน Assertions และ TDD เบื้องต้น",
     topics: [
-      "ทำไมโปรแกรมเมอร์มืออาชีพต้องเขียน Unit Test",
-      "การติดตั้งและรัน Vitest ในโปรเจกต์ TypeScript",
-      "โครงสร้างของ Test: describe, it/test, expect, toBe, toEqual, toThrow",
-      "การใช้ Unit Test เป็นเกราะป้องกันบั๊กจากโค้ดที่ AI แนะนำ"
+      "การสร้างเมธอดเครื่องคิดเลข 5 ตัวดำเนินการ: add (+), subtract (-), multiply (*), divide (/), modulo (% MOD)",
+      "การติดตั้งและรัน Vitest ในโปรเจกต์ JavaScript และ TypeScript",
+      "โครงสร้างของ Test: describe, it, expect, toBe, toBeCloseTo, toThrowError",
+      "การใช้ Unit Test ดักจับความผิดพลาด เช่น หารด้วย 0 (`Infinity`) และ MOD ด้วย 0 (`NaN`)"
     ],
-    labWorksheet: "ใบงานที่ 4: เขียนโมดูลคำนวณดอกเบี้ยเงินกู้ทางธุรกิจ และเขียนชุดทดสอบอย่างน้อย 5 กรณีทดสอบ ให้ Vitest รันผ่านทุกเคส (Green)",
-    aiPromptTask: "ส่งโค้ดฟังก์ชันคำนวณให้ AI ช่วยสร้างกรณีทดสอบ Edge Cases ที่เป็นไปได้ แล้วนำมาเขียนเป็น Test ด้วย Vitest เพื่อทดสอบโปรแกรม",
-    jsCode: `// === JavaScript + Vitest (discount.test.js) ===
+    labWorksheet: "ใบงานที่ 4: สร้างคลาส Calculator ที่มีเมธอด +, -, *, /, % (MOD) พร้อมป้องกันการหารด้วย 0 และเขียนชุดทดสอบ Vitest อย่างน้อย 7 เคส ให้รันผ่านทุกเคส (Green)",
+    aiPromptTask: "ให้ AI สร้างเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) แล้วรัน Vitest ทดสอบกรณี divide(10, 0) และ modulo(10, 0) เพื่อตรวจดูว่า AI ดัก Error ครบหรือไม่",
+    jsCode: `// === JavaScript + Vitest (calculator.test.js) ===
 import { describe, it, expect } from "vitest";
 
-function calculateMemberDiscount(price, memberType) {
-  if (price < 0) throw new Error("ราคาต้องไม่ติดลบ");
-  if (memberType === "VIP") return price * 0.8; // ลด 20%
-  if (memberType === "Gold") return price * 0.9; // ลด 10%
-  return price;
+class Calculator {
+  add(a, b) { return a + b; }
+  subtract(a, b) { return a - b; }
+  multiply(a, b) { return a * b; }
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
+  }
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
 }
 
-describe("ระบบคำนวณส่วนลดสมาชิก", () => {
-  it("สมาชิก VIP ควรได้รับส่วนลด 20%", () => {
-    expect(calculateMemberDiscount(1000, "VIP")).toBe(800);
+describe("เครื่องคิดเลขอย่างง่าย (+, -, *, /, % MOD)", () => {
+  const calc = new Calculator();
+  it("ควรคำนวณ +, -, *, /, % (MOD) ได้ถูกต้อง", () => {
+    expect(calc.add(10, 5)).toBe(15);
+    expect(calc.subtract(10, 4)).toBe(6);
+    expect(calc.multiply(6, 7)).toBe(42);
+    expect(calc.divide(20, 4)).toBe(5);
+    expect(calc.modulo(10, 3)).toBe(1);
   });
-  it("กรณีราคาติดลบต้องโยน Error", () => {
-    expect(() => calculateMemberDiscount(-50, "VIP")).toThrow();
+  it("กรณีหารหรือ MOD ด้วย 0 ต้องโยน Error", () => {
+    expect(() => calc.divide(10, 0)).toThrowError("ห้ามหารด้วย 0");
+    expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
   });
 });`,
-    tsCode: `// === TypeScript + Vitest (discount.test.ts) ===
+    tsCode: `// === TypeScript + Vitest (calculator.test.ts) ===
 import { describe, it, expect } from "vitest";
 
-type MemberTier = "Standard" | "Gold" | "VIP";
-
-export function calculateMemberDiscount(price: number, memberType: MemberTier): number {
-  if (price < 0) throw new Error("ราคาต้องไม่ติดลบ");
-  if (memberType === "VIP") return price * 0.8;
-  if (memberType === "Gold") return price * 0.9;
-  return price;
+export class Calculator {
+  public add(a: number, b: number): number { return a + b; }
+  public subtract(a: number, b: number): number { return a - b; }
+  public multiply(a: number, b: number): number { return a * b; }
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
+  }
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return a % b;
+  }
 }
 
-describe("ระบบคำนวณส่วนลดสมาชิก (TypeScript)", () => {
-  it("สมาชิก VIP ควรได้รับส่วนลด 20%", () => {
-    const result: number = calculateMemberDiscount(1000, "VIP");
-    expect(result).toBe(800);
+describe("เครื่องคิดเลขอย่างง่าย (TypeScript)", () => {
+  const calc = new Calculator();
+  it("ควรคำนวณ +, -, *, /, % (MOD) ได้ถูกต้อง", () => {
+    expect(calc.add(10, 5)).toBe(15);
+    expect(calc.modulo(10, 3)).toBe(1);
   });
-  it("กรณีราคาติดลบต้องโยน Error พร้อมข้อความที่ถูกต้อง", () => {
-    expect(() => calculateMemberDiscount(-50, "VIP")).toThrowError("ราคาต้องไม่ติดลบ");
+  it("กรณีหารหรือ MOD ด้วย 0 ต้องโยน Error", () => {
+    expect(() => calc.divide(10, 0)).toThrowError("ห้ามหารด้วย 0");
+    expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
   });
 });`
   },
