@@ -501,12 +501,12 @@ export const PracticalHub: React.FC = () => {
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
               <span className="font-mono text-blue-400 font-bold block mb-1">02. OOP Design</span>
               <strong className="text-white block mb-1">ออกแบบคลาส</strong>
-              <span className="text-slate-400">ร่าง Class Diagram และกำหนด Interface / Type ให้รัดกุม</span>
+              <span className="text-slate-400">ร่าง Class Diagram และเมธอดให้ชัดเจน (ต่อยอด Type/Interface ใน TS)</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
               <span className="font-mono text-purple-400 font-bold block mb-1">03. Live Coding</span>
               <strong className="text-white block mb-1">ลงมือเขียนโค้ด</strong>
-              <span className="text-slate-400">เขียนโค้ด TS รันด้วยคำสั่ง `npx tsx file.ts` ตรวจผลลัพธ์</span>
+              <span className="text-slate-400">เขียนโค้ด JS รันด้วย `node file.js` (หรือต่อยอด TS ด้วย `npx tsx`)</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
               <span className="font-mono text-amber-400 font-bold block mb-1">04. Automated Test</span>
@@ -555,7 +555,7 @@ export const PracticalHub: React.FC = () => {
                     activeCodeLang === 'js' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  JavaScript (รันสด)
+                  JavaScript (ES6) ⭐ (รันสด)
                 </button>
                 <button
                   onClick={() => handleLangSwitch('ts')}
@@ -563,7 +563,7 @@ export const PracticalHub: React.FC = () => {
                     activeCodeLang === 'ts' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  TypeScript (Syntax)
+                  TypeScript (ต่อยอด)
                 </button>
               </div>
 

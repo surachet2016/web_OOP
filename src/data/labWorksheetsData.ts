@@ -449,12 +449,12 @@ describe("Lab 3: Sales Analytics Tests", () => {
     ],
     scenario: "นักศึกษาต้องพัฒนาคลาส `Calculator` สำหรับเครื่องคิดเลขอย่างง่ายที่รองรับ 5 การดำเนินการพื้นฐาน ได้แก่ บวก (+), ลบ (-), คูณ (*), หาร (/), และหารเอาเศษ (% MOD) พร้อมเขียนชุดทดสอบอัตโนมัติด้วย Vitest เพื่อยืนยันว่าทุกเมธอดทำงานถูกต้องและดัก Error กรณีตัวหารเป็น 0 ได้สมบูรณ์",
     instructions: [
-      "1. เตรียมโฟลเดอร์และติดตั้งเครื่องมือ: เปิด Terminal รัน `mkdir oop-lab-04 && cd oop-lab-04` แล้วรัน `npm init -y` และ `npm install -D typescript tsx vitest`",
-      "2. สร้างไฟล์ `calculator.ts` (หรือ `calculator.js`) และศึกษาตัวอย่างเมธอด `add(a, b)`, `subtract(a, b)` และ `multiply(a, b)`",
+      "1. เตรียมโฟลเดอร์และติดตั้งเครื่องมือ: เปิด Terminal รัน `mkdir oop-lab-04 && cd oop-lab-04` จากนั้นรัน `npm init -y`, `npm pkg set type=module` (ให้ Node.js รองรับ ES6 import/export) และ `npm install -D vitest` (หากต่อยอด TypeScript ให้เพิ่ม `typescript tsx`)",
+      "2. สร้างไฟล์ `calculator.js` (เป็นหลัก — หรือต่อยอด `calculator.ts`) และศึกษาตัวอย่างเมธอด `add(a, b)`, `subtract(a, b)` และ `multiply(a, b)`",
       "3. เติมโค้ดส่วน `// TODO 1` ในเมธอด `divide(a, b)` (/) โดยถ้า `b === 0` ให้โยน `new Error(\"ห้ามหารด้วย 0\")` ก่อนคืนค่า `a / b`",
       "4. เติมโค้ดส่วน `// TODO 2` ในเมธอด `modulo(a, b)` (% MOD) โดยถ้า `b === 0` ให้โยน `new Error(\"ห้ามหารเอาเศษ (MOD) ด้วย 0\")` ก่อนคืนค่า `a % b`",
-      "5. ทดลองรันผลลัพธ์บน Terminal ด้วยคำสั่ง `npx tsx calculator.ts` (หรือ `node calculator.js`) แล้วตรวจว่าผลลัพธ์ทั้ง 5 เมธอดตรงตาม Expected Output",
-      "6. สร้างไฟล์ `calculator.test.ts` จากชุดทดสอบด้านล่าง (7 กรณีทดสอบ) แล้วรัน `npx vitest run` ให้ผ่านทั้งหมด (สีเขียว)"
+      "5. ทดลองรันผลลัพธ์บน Terminal ด้วยคำสั่ง `node calculator.js` (หรือ `npx tsx calculator.ts`) แล้วตรวจว่าผลลัพธ์ทั้ง 5 เมธอดตรงตาม Expected Output",
+      "6. สร้างไฟล์ `calculator.test.js` (หรือ `calculator.test.ts`) จากชุดทดสอบด้านล่าง (7 กรณีทดสอบ) แล้วรัน `npx vitest run` ให้ผ่านทั้งหมด (สีเขียว)"
     ],
     starterCodeJs: `// calculator.js
 export class Calculator {
@@ -486,14 +486,17 @@ export class Calculator {
   }
 }
 
-// ทดสอบรันผลลัพธ์บน Terminal (node calculator.js)
-const calc = new Calculator();
-console.log("10 + 5 =", calc.add(10, 5));
-console.log("10 - 4 =", calc.subtract(10, 4));
-console.log("6 * 7 =", calc.multiply(6, 7));
-console.log("20 / 4 =", calc.divide(20, 4));
-console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
-// ผลลัพธ์ที่คาดหวัง: 15, 6, 42, 5, 1`,
+// ทดสอบรันผลลัพธ์บน Terminal: node calculator.js
+if (!process.env.VITEST) {
+  const calc = new Calculator();
+  console.log("=== ทดสอบเมธอดเครื่องคิดเลข (JS) ===");
+  console.log("10 + 5 =", calc.add(10, 5));
+  console.log("10 - 4 =", calc.subtract(10, 4));
+  console.log("6 * 7 =", calc.multiply(6, 7));
+  console.log("20 / 4 =", calc.divide(20, 4));
+  console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
+  // ผลลัพธ์ที่คาดหวัง: 15, 6, 42, 5, 1
+}`,
     starterCodeTs: `// calculator.ts
 export class Calculator {
   // [ตัวอย่าง] บวก (+)
@@ -539,12 +542,12 @@ if (!process.env.VITEST) {
   console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
   // ผลลัพธ์ที่คาดหวัง: 15, 6, 42, 5, 1
 }`,
-    vitestTestCode: `// calculator.test.ts (รันด้วยคำสั่ง: npx vitest run)
+    vitestTestCode: `// calculator.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect, beforeEach } from "vitest";
-import { Calculator } from "./calculator";
+import { Calculator } from "./calculator.js";
 
 describe("Lab 4: Simple Calculator (+, -, *, /, % MOD)", () => {
-  let calc: Calculator;
+  let calc;
 
   beforeEach(() => {
     calc = new Calculator();
@@ -586,8 +589,8 @@ describe("Lab 4: Simple Calculator (+, -, *, /, % MOD)", () => {
 });`,
     aiPromptChallenge: "ให้นักศึกษาสั่ง AI สร้างฟังก์ชัน `divide` และ `modulo` โดยไม่บอกให้เช็กค่า 0 จากนั้นนำมาเสียบกับ Test ข้อ 6–7 เพื่อสังเกตว่าใน JS/TS จะได้ค่า `Infinity` และ `NaN` จนทำให้ Unit Test ฟ้องสีแดง (Failed)",
     submissionRequirements: [
-      "ไฟล์ `calculator.ts` ที่มีครบทั้ง 5 เมธอด (`+`, `-`, `*`, `/`, `% MOD`)",
-      "ไฟล์ `calculator.test.ts` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 7 เคส (สีเขียว)",
+      "ไฟล์ `calculator.js` (และต่อยอด `calculator.ts` ได้) ที่มีครบทั้ง 5 เมธอด (`+`, `-`, `*`, `/`, `% MOD`)",
+      "ไฟล์ `calculator.test.js` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 7 เคส (สีเขียว)",
       "ตาราง AI Disclosure Log ในไฟล์ `README.md`"
     ],
     rubrics: [

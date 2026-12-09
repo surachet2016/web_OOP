@@ -44,7 +44,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
   const isDark = theme === 'dark';
 
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
-  const [codeTab, setCodeTab] = useState<'ts' | 'js'>('ts');
+  const [codeTab, setCodeTab] = useState<'ts' | 'js'>('js');
   const [copied, setCopied] = useState<boolean>(false);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState<boolean>(false);
   const [showNotes, setShowNotes] = useState<boolean>(false);
@@ -66,7 +66,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
   // Reset slide index when chapter changes
   useEffect(() => {
     setCurrentSlideIndex(0);
-    setCodeTab('ts');
+    setCodeTab('js');
   }, [chapter]);
 
   const toggleNativeFullscreen = () => {
@@ -426,7 +426,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
                             : 'text-slate-400 hover:text-amber-400'
                         }`}
                       >
-                        JavaScript (ES6)
+                        JavaScript (ES6) ⭐
                       </button>
                       <button
                         onClick={() => setCodeTab('ts')}
@@ -436,7 +436,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
                             : 'text-slate-400 hover:text-blue-400'
                         }`}
                       >
-                        TypeScript (TS) ⭐
+                        TypeScript (TS)
                       </button>
                     </div>
                   </div>

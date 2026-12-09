@@ -22,7 +22,7 @@ export const PathwayBridge: React.FC = () => {
       year: "ชั้นปีที่ 2 (วิชานี้)",
       title: "การเขียนโปรแกรมเชิงวัตถุ (OOP)",
       badge: "สะพานเชื่อมสำคัญ ⭐",
-      tech: "JavaScript (ES6) & TypeScript",
+      tech: "JavaScript (ES6+) เป็นหลัก • ต่อยอด TypeScript",
       role: "หัวใจการออกแบบระบบ",
       icon: Layers,
       color: "from-brand-600 to-indigo-600",
@@ -64,7 +64,7 @@ export const PathwayBridge: React.FC = () => {
             <span>Learning Pathway & Career Bridge</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            ทำไมวิชา OOP จึงเลือกใช้ TypeScript / JavaScript?
+            ทำไมวิชา OOP จึงใช้ JavaScript (ES6+) เป็นหลัก และต่อยอดด้วย TypeScript?
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
             เส้นทางการเรียนรู้ 4 ปีที่ออกแบบอย่างต่อเนื่อง เพื่อลดความสับสนเรื่องภาษา และเพิ่มความเชี่ยวชาญที่ตรงกับความต้องการของสถานประกอบการจริง

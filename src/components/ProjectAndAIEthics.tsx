@@ -6,7 +6,7 @@ import { Rocket, ShieldCheck, FileCheck, Copy, Check, AlertTriangle, CheckCircle
 export const ProjectAndAIEthics: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'topics' | 'prototype' | 'milestones' | 'ethics'>('topics');
   const [selectedTopic, setSelectedTopic] = useState<ProjectTopic | null>(null);
-  const [prototypeCodeLang, setPrototypeCodeLang] = useState<'ts' | 'js'>('ts');
+  const [prototypeCodeLang, setPrototypeCodeLang] = useState<'ts' | 'js'>('js');
   const [activeModuleIdx, setActiveModuleIdx] = useState<number>(0);
   const [copiedLog, setCopiedLog] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -206,7 +206,7 @@ export const ProjectAndAIEthics: React.FC = () => {
                     prototypeCodeLang === 'js' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  JavaScript (ES6)
+                  JavaScript (ES6) ⭐
                 </button>
                 <button
                   onClick={() => setPrototypeCodeLang('ts')}
@@ -214,7 +214,7 @@ export const ProjectAndAIEthics: React.FC = () => {
                     prototypeCodeLang === 'ts' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  TypeScript (Strict OOP) ⭐
+                  TypeScript (TS)
                 </button>
               </div>
             </div>

@@ -16,7 +16,7 @@ export const HeroSection: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2 mb-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 border border-brand-200">
             <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-            หลักสูตรปรับปรุงบูรณาการ JS ES6 สู่ TypeScript
+            เน้น JavaScript (ES6+) เป็นหลัก • ต่อยอดด้วย TypeScript
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
@@ -44,7 +44,7 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-              เปลี่ยนผ่านวิธีคิดจากการเขียนโปรแกรมเชิงโครงสร้าง สู่ <strong className="text-slate-900 font-semibold">การเขียนโปรแกรมเชิงวัตถุ (OOP) ยุคใหม่</strong> ผ่านการเปรียบเทียบระหว่าง <span className="text-amber-600 font-medium">JavaScript (ES6)</span> และ <span className="text-blue-600 font-medium">TypeScript</span> เพื่อส่งต่อทักษะสู่การสร้าง Web Application (React/Vue + Hono) และ Mobile Application (React Native) อย่างไร้รอยต่อ
+              เปลี่ยนผ่านวิธีคิดจากการเขียนโปรแกรมเชิงโครงสร้าง สู่ <strong className="text-slate-900 font-semibold">การเขียนโปรแกรมเชิงวัตถุ (OOP) ยุคใหม่</strong> โดยใช้ <span className="text-amber-600 font-semibold">JavaScript (ES6+) เป็นหลัก</span> ควบคู่การต่อยอดด้วย <span className="text-blue-600 font-medium">TypeScript</span> เพื่อส่งต่อทักษะสู่การสร้าง Web Application (React/Vue + Hono) และ Mobile Application (React Native) อย่างไร้รอยต่อ
             </p>
 
             {/* Quick Actions */}

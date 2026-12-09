@@ -16,7 +16,7 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const getActiveTab = (weekNum: number): 'ts' | 'js' => {
-    return weekTab[weekNum] || 'ts'; // default to TypeScript
+    return weekTab[weekNum] || 'js'; // default to JavaScript ES6
   };
 
   const setTabForWeek = (weekNum: number, tab: 'ts' | 'js') => {
@@ -331,7 +331,7 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
                                   : 'text-slate-400 hover:text-amber-400'
                               }`}
                             >
-                              JavaScript (ES6)
+                              JavaScript (ES6) ⭐
                             </button>
                             <button
                               onClick={() => setTabForWeek(week.week, 'ts')}
@@ -341,7 +341,7 @@ export const SyllabusRoadmap: React.FC<SyllabusRoadmapProps> = ({ onSelectChapte
                                   : 'text-slate-400 hover:text-blue-400'
                               }`}
                             >
-                              TypeScript (TS) ⭐
+                              TypeScript (TS)
                             </button>
                           </div>
                         </div>

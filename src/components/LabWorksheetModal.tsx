@@ -9,7 +9,7 @@ interface LabWorksheetModalProps {
 }
 
 export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClose }) => {
-  const [codeTab, setCodeTab] = useState<'ts' | 'js'>('ts');
+  const [codeTab, setCodeTab] = useState<'ts' | 'js'>('js');
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [isNativeFullscreen, setIsNativeFullscreen] = useState<boolean>(false);
@@ -200,7 +200,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                           : 'text-slate-400 hover:text-amber-400'
                       }`}
                     >
-                      JavaScript (ES6)
+                      JavaScript (ES6) ⭐
                     </button>
                     <button
                       onClick={() => setCodeTab('ts')}
@@ -210,7 +210,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                           : 'text-slate-400 hover:text-blue-400'
                       }`}
                     >
-                      TypeScript (TS) ⭐
+                      TypeScript (TS)
                     </button>
                   </div>
 

@@ -11,7 +11,7 @@ interface ResourceLink {
 
 export const ResourcesSection: React.FC = () => {
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
-  const [activeLang, setActiveLang] = useState<'js' | 'ts'>('ts');
+  const [activeLang, setActiveLang] = useState<'js' | 'ts'>('js');
   const [resourceFilter, setResourceFilter] = useState<'all' | 'js' | 'ts'>('all');
 
   const handleCopy = (text: string, id: string) => {
@@ -128,7 +128,7 @@ export const ResourcesSection: React.FC = () => {
                       : 'text-slate-400 hover:text-amber-400'
                   }`}
                 >
-                  JavaScript (ES6+)
+                  JavaScript (ES6+) ⭐
                 </button>
                 <button
                   type="button"
@@ -139,7 +139,7 @@ export const ResourcesSection: React.FC = () => {
                       : 'text-slate-400 hover:text-blue-400'
                   }`}
                 >
-                  TypeScript (TS) ⭐
+                  TypeScript (TS)
                 </button>
               </div>
             </div>

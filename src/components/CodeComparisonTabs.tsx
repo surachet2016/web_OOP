@@ -4,7 +4,7 @@ import { Code2, Check, Copy, Sparkles, AlertCircle, ArrowRight, Eye, Columns } f
 
 export const CodeComparisonTabs: React.FC = () => {
   const [activeTopicId, setActiveTopicId] = useState<string>(OOP_COMPARISONS[0].id);
-  const [activeTab, setActiveTab] = useState<'js' | 'ts' | 'split'>('ts');
+  const [activeTab, setActiveTab] = useState<'js' | 'ts' | 'split'>('js');
   const [copied, setCopied] = useState<boolean>(false);
 
   const currentTopic = OOP_COMPARISONS.find(t => t.id === activeTopicId) || OOP_COMPARISONS[0];
@@ -80,7 +80,7 @@ export const CodeComparisonTabs: React.FC = () => {
                 }`}
               >
                 <span className="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
-                <span>JavaScript (ES6)</span>
+                <span>JavaScript (ES6) ⭐</span>
               </button>
 
               <button
@@ -92,7 +92,7 @@ export const CodeComparisonTabs: React.FC = () => {
                 }`}
               >
                 <span className="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>
-                <span>TypeScript (TS) ⭐</span>
+                <span>TypeScript (TS)</span>
               </button>
 
               <button
@@ -197,7 +197,7 @@ export const CodeComparisonTabs: React.FC = () => {
               <div className="md:col-span-7 p-4 rounded-xl bg-blue-950/40 border border-blue-900/40">
                 <div className="flex items-center space-x-2 text-xs font-bold text-blue-400 mb-1.5">
                   <Sparkles className="w-4 h-4" />
-                  <span>ทำไมสอนด้วย TypeScript ถึงได้เปรียบกว่าในหัวข้อนี้?</span>
+                  <span>แนวทางต่อยอดเพิ่มเติมด้วย TypeScript (TS) ในหัวข้อนี้</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {currentTopic.whyTsBetter}

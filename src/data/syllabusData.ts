@@ -223,11 +223,11 @@ console.log("ยอดรวมหมวด IT:", totalIT);`
     summary: "เรียนรู้การออกแบบเมธอดอย่างง่ายผ่านตัวอย่างเครื่องคิดเลข (+, -, *, /, % MOD), แนวคิด Pure Methods, การติดตั้ง Vitest (เทียบเคียง JUnit ใน Java), การเขียน Assertions และ TDD เบื้องต้น",
     topics: [
       "การสร้างเมธอดเครื่องคิดเลข 5 ตัวดำเนินการ: add (+), subtract (-), multiply (*), divide (/), modulo (% MOD)",
-      "การติดตั้งและรัน Vitest ในโปรเจกต์ JavaScript และ TypeScript",
+      "การติดตั้งและรัน Vitest ในโปรเจกต์ JavaScript (ES6+) เป็นหลัก และต่อยอดใน TypeScript",
       "โครงสร้างของ Test: describe, it, expect, toBe, toBeCloseTo, toThrowError",
       "การใช้ Unit Test ดักจับความผิดพลาด เช่น หารด้วย 0 (`Infinity`) และ MOD ด้วย 0 (`NaN`)"
     ],
-    labWorksheet: "ใบงานที่ 4: สร้างคลาส Calculator ที่มีเมธอด +, -, *, /, % (MOD) พร้อมป้องกันการหารด้วย 0 และเขียนชุดทดสอบ Vitest อย่างน้อย 7 เคส ให้รันผ่านทุกเคส (Green)",
+    labWorksheet: "ใบงานที่ 4: สร้างคลาส Calculator ใน `calculator.js` (และต่อยอด TS) ที่มีเมธอด +, -, *, /, % (MOD) พร้อมป้องกันการหารด้วย 0 และเขียนชุดทดสอบ Vitest อย่างน้อย 7 เคส ให้รันผ่านทุกเคส",
     aiPromptTask: "ให้ AI สร้างเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) แล้วรัน Vitest ทดสอบกรณี divide(10, 0) และ modulo(10, 0) เพื่อตรวจดูว่า AI ดัก Error ครบหรือไม่",
     jsCode: `// === JavaScript + Vitest (calculator.test.js) ===
 import { describe, it, expect } from "vitest";
