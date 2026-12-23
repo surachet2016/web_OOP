@@ -17,10 +17,10 @@ export const ProjectAndAIEthics: React.FC = () => {
 **รหัสนักศึกษา:** [ระบุรหัส]  
 **ชื่องาน / โครงงาน:** [ระบุชื่อมินิโปรเจกต์]  
 
-| ว/ด/ป | เครื่องมือ AI ที่ใช้ (เช่น Gemini, ChatGPT, Claude) | Prompt / คำสั่งที่ป้อนให้ AI | โค้ดหรือคำแนะนำที่ AI เสนอ | การตรวจสอบและแก้ไขด้วยตนเอง (Human Verification) |
+| ว/ด/ป | เครื่องมือ AI แชทฟรีที่ใช้ | Prompt / คำสั่งที่ป้อนให้ AI | โค้ดหรือคำแนะนำที่ AI เสนอ | การตรวจสอบและแก้ไขด้วยตนเอง (Human Verification) |
 | :---: | :--- | :--- | :--- | :--- |
-| 15/01/69 | Google Gemini | "ขอวิธีคำนวณส่วนลดตามประเภทลูกค้าด้วย TypeScript Interface" | เสนอโค้ด Interface และคลาสที่มีเมธอด calculate | ตรวจสอบพบว่าลืมดักจับกรณีราคาสินค้าเป็นลบ จึงเพิ่ม if-throw error และเขียน Vitest ทดสอบ |
-| 22/01/69 | Claude | "ช่วยแนะนำ Edge cases สำหรับทดสอบคลาส ShoppingCart" | เสนอเคสตระกร้าว่าง, สินค้าซ้ำ, และคูปองหมดอายุ | นำเคสที่ AI เสนอมาเขียนเป็น Unit Test 3 ข้อใน cart.test.ts รันผ่านทั้งหมด |
+| 15/01/69 | Google Gemini (Free) | "ช่วยอธิบายวิธีดักค่า price ติดลบและ paymentType ผิดใน calculateOrder ด้วย JavaScript ES6+" | เสนอใช้ Guard Clauses และ Array.includes() เช็กช่องทางชำระเงิน | นำมาเขียนใน \`orderCalculator.js\` เพิ่มเช็ก \`!Number.isFinite(price)\` และรัน \`npx vitest run\` ผ่านครบ 4 เคส |
+| 22/01/69 | ChatGPT (Free) | "ช่วยเสนอ Edge Cases สำหรับทดสอบคลาส BankAccount ที่ใช้ #balance ใน JavaScript ES6+" | เสนอเคสฝากเงิน 0 บาท, ถอนเกินยอดคงเหลือ และชื่อเจ้าของบัญชีว่างเปล่า | นำเคสที่ AI เสนอมาเขียนใน \`BankAccount.test.js\` และทดสอบรันผ่านครบ 5 เคส |
 
 **คำรับรองของนักศึกษา:**  
 ข้าพเจ้าขอรับรองว่าได้ตรวจสอบ ทำความเข้าใจ และทดสอบความถูกต้องของโค้ดทุกส่วนด้วยตนเอง และเปิดเผยการใช้ AI ตามความเป็นจริง`;
@@ -343,7 +343,7 @@ export const ProjectAndAIEthics: React.FC = () => {
                     2. โค้ดคลาสหลัก & ชุดทดสอบ Vitest
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                    พัฒนาคลาสด้วย TypeScript บังคับใช้ Encapsulation, Inheritance, Interface พร้อมเขียน Unit Test ตรวจสอบ Logic ทางธุรกิจผ่านครบถ้วน
+                    พัฒนาคลาสด้วย JavaScript (ES6+) เป็นหลัก (หรือต่อยอดด้วย TypeScript) บังคับใช้ Encapsulation, Inheritance, Polymorphism พร้อมเขียน Unit Test ตรวจสอบ Logic ทางธุรกิจผ่านครบถ้วน
                   </p>
                 </div>
                 <div className="text-[11px] text-slate-500 border-t border-slate-200 pt-2 font-medium">
@@ -377,86 +377,142 @@ export const ProjectAndAIEthics: React.FC = () => {
 
         {/* TAB 4: AI ETHICS & LOG */}
         {activeTab === 'ethics' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Rules / Policy */}
-            <div className="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div className="space-y-6">
+            {/* 5-Step Free Chat AI Workflow */}
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
               <h3 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                <span>แนวทางการใช้ AI อย่างถูกต้อง (Traffic Light Policy)</span>
+                <Sparkles className="w-5 h-5 text-purple-600 shrink-0" />
+                <span>กระบวนการทำงานร่วมกับ AI แชทฟรี 5 ขั้นตอน (0 บาท — เน้น JavaScript ES6+)</span>
               </h3>
               <p className="text-xs text-slate-500 mb-4">
-                ส่งเสริมการใช้งานอย่างชาญฉลาด ตรวจสอบได้ และไม่ละเมิดจริยธรรม
+                ไม่ต้องสมัครแพ็กเกจเสียเงิน ใช้เว็บ AI แชทฟรี (Gemini, ChatGPT, Claude, DeepSeek, Copilot) ควบคู่กับ VS Code และ Vitest ตามขั้นตอนนี้
               </p>
-
-              <div className="space-y-3 text-xs">
-                {/* Green Zone */}
-                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                  <div className="flex items-center space-x-2 text-emerald-900 font-bold mb-1">
-                    <CheckCircle className="w-4 h-4 text-emerald-600" />
-                    <span>โซนสีเขียว (อนุญาตและแนะนำ):</span>
-                  </div>
-                  <ul className="text-emerald-950 space-y-1 list-disc list-inside">
-                    <li>ให้ AI ช่วยอธิบาย Error Message หรือแนวคิดเชิงนามธรรม</li>
-                    <li>ขอให้ AI ช่วยแนะนำ Edge Cases เพื่อนำมาเขียน Unit Test</li>
-                    <li>ขอแนวทาง Refactoring ปรับปรุงโค้ดให้อ่านง่ายขึ้น</li>
-                  </ul>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-mono font-bold text-amber-700 block mb-1">ขั้นที่ 1</span>
+                  <strong className="text-slate-900 block mb-0.5">ลองเขียนเองก่อน</strong>
+                  <span className="text-slate-600">อ่านโจทย์และเขียนโค้ด JavaScript (ES6+) ใน VS Code ด้วยตัวเองก่อนเสมอ</span>
                 </div>
-
-                {/* Yellow Zone */}
-                <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
-                  <div className="flex items-center space-x-2 text-amber-900 font-bold mb-1">
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    <span>โซนสีเหลือง (ต้องตรวจสอบและเปิดเผย):</span>
-                  </div>
-                  <ul className="text-amber-950 space-y-1 list-disc list-inside">
-                    <li>ให้ AI ช่วย Generate โค้ดส่วนประกอบย่อย <strong>ต้องตรวจสอบและทดสอบด้วยตนเองทุกครั้ง</strong></li>
-                    <li>ต้องบันทึก Prompt และผลลัพธ์ลงใน AI Disclosure Log เสมอ</li>
-                  </ul>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-mono font-bold text-blue-700 block mb-1">ขั้นที่ 2</span>
+                  <strong className="text-slate-900 block mb-0.5">รันดูผลและ Error</strong>
+                  <span className="text-slate-600">รัน <code className="font-mono">node file.js</code> หรือ <code className="font-mono">npx vitest run</code> เพื่อหาจุดที่ยังไม่ผ่าน</span>
                 </div>
-
-                {/* Red Zone */}
-                <div className="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
-                  <div className="flex items-center space-x-2 text-rose-900 font-bold mb-1">
-                    <XCircle className="w-4 h-4 text-rose-600" />
-                    <span>โซนสีแดง (ห้ามเด็ดขาด - ผิดวินัยร้ายแรง):</span>
-                  </div>
-                  <ul className="text-rose-950 space-y-1 list-disc list-inside">
-                    <li><strong>ห้ามใช้ AI ในการสอบกลางภาค สอบปลายภาค และ Quiz 1-3</strong></li>
-                    <li>ห้ามคัดลอกโค้ดจาก AI มาส่งโดยไม่อ่านและไม่เข้าใจการทำงาน</li>
-                    <li>ห้ามนำข้อมูลลับหรือข้อมูลส่วนบุคคลใส่ลงในระบบ AI สาธารณะ</li>
-                  </ul>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-mono font-bold text-purple-700 block mb-1">ขั้นที่ 3</span>
+                  <strong className="text-slate-900 block mb-0.5">ถามในเว็บแชทฟรี</strong>
+                  <span className="text-slate-600">คัดลอกเฉพาะฟังก์ชันที่ติด + ข้อความ Error พร้อม Prompt จากใบงานไปถาม</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-mono font-bold text-indigo-700 block mb-1">ขั้นที่ 4</span>
+                  <strong className="text-slate-900 block mb-0.5">อ่านและแก้ไขเอง</strong>
+                  <span className="text-slate-600">ทำความเข้าใจคำอธิบายแล้วพิมพ์แก้เองใน VS Code ไม่คัดลอกส่งแบบไม่อ่าน</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-mono font-bold text-emerald-700 block mb-1">ขั้นที่ 5</span>
+                  <strong className="text-slate-900 block mb-0.5">รัน Test + ลง Log</strong>
+                  <span className="text-slate-600">รัน Vitest จนสีเขียว 100% และบันทึกการถาม AI ลง <code className="font-mono">README.md</code></span>
                 </div>
               </div>
             </div>
 
-            {/* AI Disclosure Log Template Box */}
-            <div className="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-xl">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
-                <div className="flex items-center space-x-2 min-w-0">
-                  <FileCheck className="w-5 h-5 text-brand-400 shrink-0" />
-                  <div className="min-w-0">
-                    <h4 className="font-bold text-sm text-white">แบบฟอร์ม AI Disclosure Log</h4>
-                    <span className="text-[11px] text-slate-400">เทมเพลตสำหรับแนบในใบงานและโครงงาน</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Rules / Policy */}
+              <div className="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                  <span>แนวทางการใช้ AI อย่างถูกต้อง (Traffic Light Policy)</span>
+                </h3>
+                <p className="text-xs text-slate-500 mb-4">
+                  ส่งเสริมการใช้งานอย่างชาญฉลาด ตรวจสอบได้ และไม่ละเมิดจริยธรรม
+                </p>
+
+                <div className="space-y-3 text-xs">
+                  {/* Green Zone */}
+                  <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <div className="flex items-center space-x-2 text-emerald-900 font-bold mb-1">
+                      <CheckCircle className="w-4 h-4 text-emerald-600" />
+                      <span>โซนสีเขียว (อนุญาตและแนะนำ):</span>
+                    </div>
+                    <ul className="text-emerald-950 space-y-1 list-disc list-inside">
+                      <li>ให้ AI ช่วยอธิบาย Error Message หรือแนวคิดเชิงนามธรรม</li>
+                      <li>ขอให้ AI ช่วยแนะนำ Edge Cases เพื่อนำมาเขียน Unit Test</li>
+                      <li>ขอแนวทาง Refactoring ปรับปรุงโค้ดให้อ่านง่ายขึ้น</li>
+                    </ul>
+                  </div>
+
+                  {/* Yellow Zone */}
+                  <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                    <div className="flex items-center space-x-2 text-amber-900 font-bold mb-1">
+                      <AlertTriangle className="w-4 h-4 text-amber-600" />
+                      <span>โซนสีเหลือง (ต้องตรวจสอบและเปิดเผย):</span>
+                    </div>
+                    <ul className="text-amber-950 space-y-1 list-disc list-inside">
+                      <li>ให้ AI ช่วย Generate โค้ดส่วนประกอบย่อย <strong>ต้องตรวจสอบและทดสอบด้วยตนเองทุกครั้ง</strong></li>
+                      <li>ต้องบันทึก Prompt และผลลัพธ์ลงใน AI Disclosure Log เสมอ</li>
+                    </ul>
+                  </div>
+
+                  {/* Red Zone */}
+                  <div className="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+                    <div className="flex items-center space-x-2 text-rose-900 font-bold mb-1">
+                      <XCircle className="w-4 h-4 text-rose-600" />
+                      <span>โซนสีแดง (ห้ามเด็ดขาด - ผิดวินัยร้ายแรง):</span>
+                    </div>
+                    <ul className="text-rose-950 space-y-1 list-disc list-inside">
+                      <li><strong>ห้ามใช้ AI ในการสอบกลางภาค สอบปลายภาค และ Quiz 1-3</strong></li>
+                      <li>ห้ามคัดลอกโค้ดจาก AI มาส่งโดยไม่อ่านและไม่เข้าใจการทำงาน</li>
+                      <li>ห้ามนำข้อมูลลับหรือข้อมูลส่วนบุคคลใส่ลงในระบบ AI สาธารณะ</li>
+                    </ul>
                   </div>
                 </div>
-                <button
-                  onClick={handleCopyLog}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition shadow shrink-0"
-                >
-                  {copiedLog ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedLog ? 'คัดลอกสำเร็จ!' : 'คัดลอก Template'}</span>
-                </button>
+
+                {/* Good vs Bad Human Verification */}
+                <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <div className="font-bold text-emerald-900 mb-1">✅ ตัวอย่างการบันทึกที่ดี</div>
+                    <p className="text-emerald-950 leading-relaxed">
+                      "พบว่าโค้ดที่ AI เสนอลืมเช็ก b === 0 ทำให้ได้ Infinity จึงเพิ่ม if-throw Error และรัน Vitest ข้อ 6–7 ผ่านแล้ว"
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+                    <div className="font-bold text-rose-900 mb-1">❌ ตัวอย่างการบันทึกที่ไม่ควรเขียน</div>
+                    <p className="text-rose-950 leading-relaxed">
+                      "ก๊อปมาวางแล้วรันได้" (ไม่ระบุว่าเช็กอะไรบ้าง ไม่แสดงความเข้าใจโค้ดของตนเอง)
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-4">
-                <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 whitespace-pre-wrap break-words max-h-72 overflow-y-auto leading-relaxed">
-                  <code>{aiLogTemplate}</code>
-                </pre>
-              </div>
+              {/* AI Disclosure Log Template Box */}
+              <div className="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                  <div className="flex items-center space-x-2 min-w-0">
+                    <FileCheck className="w-5 h-5 text-brand-400 shrink-0" />
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-sm text-white">แบบฟอร์ม AI Disclosure Log</h4>
+                      <span className="text-[11px] text-slate-400">เทมเพลตสำหรับแนบในใบงานและโครงงาน (JS ES6+)</span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={handleCopyLog}
+                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition shadow shrink-0"
+                  >
+                    {copiedLog ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedLog ? 'คัดลอกสำเร็จ!' : 'คัดลอก Template'}</span>
+                  </button>
+                </div>
 
-              <p className="mt-3 text-[11px] text-slate-400">
-                💡 <strong>คำแนะนำ:</strong> ให้นักศึกษาคัดลอกเทมเพลตด้านบนไปวางไว้ที่ท้ายไฟล์ `README.md` ของโปรเจกต์ หรือแนบส่งพร้อมรายงานใบงานแล็บ
-              </p>
+                <div className="mt-4">
+                  <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 whitespace-pre-wrap break-words max-h-72 overflow-y-auto leading-relaxed">
+                    <code>{aiLogTemplate}</code>
+                  </pre>
+                </div>
+
+                <p className="mt-3 text-[11px] text-slate-400">
+                  💡 <strong>คำแนะนำ:</strong> ให้นักศึกษาคัดลอกเทมเพลตด้านบนไปวางไว้ที่ท้ายไฟล์ `README.md` ของโปรเจกต์ หรือนำแถวตัวอย่างจากแต่ละใบงานไปปรับใช้ตามจริง
+                </p>
+              </div>
             </div>
           </div>
         )}

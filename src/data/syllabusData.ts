@@ -33,7 +33,7 @@ export const SYLLABUS_WEEKS: WeekData[] = [
       "จริยธรรมและข้อตกลงการใช้ AI (AI Disclosure Log) ในการเรียน"
     ],
     labWorksheet: "ใบงานที่ 1 (profile.js): ติดตั้ง Node.js รันคลาส StudentProfile ด้วย node profile.js ทดสอบด้วย Vitest (profile.test.js) สร้าง Repository บน GitHub และแนบ AI Disclosure Log ฉบับแรก",
-    aiPromptTask: "ให้ AI อธิบายความแตกต่างระหว่าง Procedural Programming กับ OOP โดยยกตัวอย่างระบบร้านค้า จากนั้นบันทึกคำตอบและตรวจสอบความถูกต้อง",
+    aiPromptTask: "คัดลอกคำถามไปถาม AI แชทฟรีบนเว็บ (เช่น Gemini/ChatGPT) ให้อธิบายความแตกต่างระหว่าง Procedural Programming กับ OOP ในบริบท JavaScript (ES6+) แล้วบันทึกและตรวจความถูกต้อง",
     jsCode: `// === JavaScript (ES6) ===
 // บทที่ 1: ออบเจกต์พื้นฐานใน JS
 const product = {
@@ -83,7 +83,7 @@ console.log("ข้อมูลสินค้า:", product.getInfo());`
       "Function Parameters, Default Parameters และ Return Values"
     ],
     labWorksheet: "ใบงานที่ 2 ส่วนที่ 1 (orderCalculator.js): พัฒนาฟังก์ชัน calculateOrderSummary คำนวณราคาสินค้า ส่วนลด และ VAT 7% พร้อมตรวจสอบชนิดข้อมูลใน JS และทดสอบด้วย orderCalculator.test.js",
-    aiPromptTask: "ส่งฟังก์ชันคำนวณที่เขียนใน JS ให้ AI วิเคราะห์ว่าหากผู้ใช้ส่ง string เข้ามาแทน number จะเกิดผลอย่างไร และขอให้ AI แปลงเป็น TypeScript ที่ปลอดภัย",
+    aiPromptTask: "คัดลอกฟังก์ชันคำนวณ JavaScript (ES6+) ไปถาม AI แชทฟรีว่าหากส่ง string เข้ามาแทน number จะเกิดอะไรขึ้นและควรดักด้วย typeof/Number.isFinite อย่างไร (ต่อยอดเปรียบเทียบ TypeScript)",
     jsCode: `// === JavaScript (ES6) ===
 function calculateTotal(price, quantity, discountRate = 0) {
   const subtotal = price * quantity;
@@ -126,7 +126,7 @@ console.log("ยอดรวม:", calculateTotal(500, 2, 10)); // 963
       "ทดสอบย่อยครั้งที่ 1: วัดความรู้พื้นฐาน Type & Logic (ปิดการใช้ AI)"
     ],
     labWorksheet: "ใบงานที่ 2 ส่วนที่ 2 (orderCalculator.js): เขียนฟังก์ชัน validateAndProcessOrder() คัดกรองข้อมูลคำสั่งซื้อที่ผิดพลาด ป้องกันยอดติดลบ และทำแบบทดสอบย่อย 1 (15 นาที)",
-    aiPromptTask: "ให้ AI ช่วยสร้างชุดข้อมูลทดสอบ (Edge Cases) เช่น ราคาสินค้าเป็นลบ, จำนวนศูนย์, ข้อความว่างเปล่า เพื่อนำมาใช้ทดสอบโค้ด",
+    aiPromptTask: "วางโค้ด calculateOrder (JS ES6+) ใน AI แชทฟรี ขอให้ช่วยแนะนำ Edge Cases (ราคาติดลบ, จำนวน 0, ข้อความว่าง) แล้วนำมาเขียน Test ด้วยตนเองใน Vitest",
     jsCode: `// === JavaScript (ES6) ===
 function validateAndProcessOrder(order) {
   if (!order || typeof order.price !== "number" || order.price <= 0) {
@@ -178,7 +178,7 @@ function validateAndProcessOrder(order: OrderInput): OrderResult {
       "ความแตกต่างระหว่าง Value Equality กับ Reference Equality"
     ],
     labWorksheet: "ใบงานที่ 3 (salesAnalytics.js): สร้างชุดข้อมูล ProductSale 8 รายการ ใช้ .filter() กรองหมวด IT ที่ยอดขายเกิน 1,000 บาท ใช้ .map() สร้างรายงาน และใช้ .reduce() คำนวณยอดรวมพร้อม VAT 7% โดยทดสอบ Immutability ใน salesAnalytics.test.js",
-    aiPromptTask: "ส่งโค้ดการคำนวณยอดขายด้วย for loop ธรรมดา ให้ AI แนะนำวิธีเขียนใหม่ด้วย modern functional methods (.filter, .reduce) แล้วเปรียบเทียบผล",
+    aiPromptTask: "คัดลอกโค้ด for loop (JS ES6+) ไปวางใน AI แชทฟรีให้แนะนำวิธีแปลงเป็น .filter(), .map(), .reduce() แล้วนำกลับมาเปรียบเทียบ Immutability และผลรันจริง",
     jsCode: `// === JavaScript (ES6) ===
 const products = [
   { id: "A1", category: "IT", price: 1500 },
@@ -228,7 +228,7 @@ console.log("ยอดรวมหมวด IT:", totalIT);`
       "การใช้ Unit Test ดักจับความผิดพลาด เช่น หารด้วย 0 (`Infinity`) และ MOD ด้วย 0 (`NaN`)"
     ],
     labWorksheet: "ใบงานที่ 4: สร้างคลาส Calculator ใน `calculator.js` (และต่อยอด TS) ที่มีเมธอด +, -, *, /, % (MOD) พร้อมป้องกันการหารด้วย 0 และเขียนชุดทดสอบ Vitest อย่างน้อย 7 เคส ให้รันผ่านทุกเคส",
-    aiPromptTask: "ให้ AI สร้างเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) แล้วรัน Vitest ทดสอบกรณี divide(10, 0) และ modulo(10, 0) เพื่อตรวจดูว่า AI ดัก Error ครบหรือไม่",
+    aiPromptTask: "ถาม AI แชทฟรีให้สร้างเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) ด้วย JS ES6+ แล้วรัน Vitest ทดสอบกรณี divide(10, 0) และ modulo(10, 0) เพื่อตรวจว่า AI ดัก Error ครบหรือไม่",
     jsCode: `// === JavaScript + Vitest (calculator.test.js) ===
 import { describe, it, expect } from "vitest";
 
@@ -306,7 +306,7 @@ describe("เครื่องคิดเลขอย่างง่าย (Ty
       "การอ่านและเขียนสัญลักษณ์ UML Class Diagram เบื้องต้น"
     ],
     labWorksheet: "ใบงานที่ 5 ส่วนที่ 1 (BankAccount.js): วาด Class Diagram ระบบบัญชีธนาคาร และแปลงเป็นคลาส BankAccount ด้วย JavaScript (ES6+) พร้อมเมธอด deposit, withdraw และประวัติธุรกรรม",
-    aiPromptTask: "ให้ AI อ่านคำอธิบายโจทย์ร้านกาแฟ แล้วเสนอ Class Diagram ในรูปแบบ Mermaid.js จากนั้นนักศึกษาตรวจทานและปรับปรุงให้ตรงกับเงื่อนไข",
+    aiPromptTask: "พิมพ์คำอธิบายโจทย์ร้านกาแฟใน AI แชทฟรี ให้เสนอ Class Diagram แบบ Mermaid.js สำหรับนำไปเขียนเป็นคลาส JavaScript (ES6+) แล้วตรวจทานความถูกต้องด้วยตนเอง",
     jsCode: `// === JavaScript (ES6) ===
 class CoffeeCup {
   static totalCupsSold = 0; // สมาชิกแบบ Static
@@ -372,7 +372,7 @@ console.log("ยอดแก้วสะสม:", CoffeeCup.totalCupsSold);`
       "ทดสอบย่อยครั้งที่ 2: การออกแบบคลาสและการห่อหุ้มข้อมูล (ห้ามใช้ AI)"
     ],
     labWorksheet: "ใบงานที่ 5 ส่วนที่ 2 (BankAccount.js): ใช้ #balance แบบ Private ป้องกันการแก้ไขยอดเงินโดยตรง เขียน Getter/Setter ตรวจสอบยอดติดลบ ทดสอบด้วย BankAccount.test.js (5 เคส) และส่งโครงงานร่าง 1",
-    aiPromptTask: "ให้ AI ช่วยวิเคราะห์ว่า Class ของเรามีช่องโหว่ด้าน Data Integrity ตรงไหนบ้าง (เช่น ตัวแปรใดยังถูกแก้ไขจากภายนอกได้โดยตรง)",
+    aiPromptTask: "คัดลอกคลาส JS (ES6+) ไปถาม AI แชทฟรีว่ามีช่องโหว่ด้าน Data Integrity ตรงไหน (เช่น ตัวแปรใดยังถูกแก้จากภายนอกได้แทนการใช้ #private field)",
     jsCode: `// === JavaScript (ES6 / ES2022) ===
 class UserProfile {
   #passwordHash; // private field ใน JS
@@ -468,7 +468,7 @@ console.log(new OrderItem("เมาส์ไร้สาย", 450, 2).getSubtot
       "ข้อควรระวัง: Composition over Inheritance ในการออกแบบซอฟต์แวร์ยุคใหม่"
     ],
     labWorksheet: "ใบงานที่ 6 (Employee.js): สร้างคลาสแม่ Employee และคลาสลูก FullTimeEmployee, HourlyEmployee (Inheritance & super()) พร้อมคลาส DepartmentManager (Composition) และทดสอบใน Employee.test.js",
-    aiPromptTask: "ให้ AI อธิบายความแตกต่างระหว่าง is-a (Inheritance) กับ has-a (Composition) พร้อมยกตัวอย่างระบบร้านค้า E-Commerce",
+    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายความแตกต่างระหว่าง is-a (Inheritance) กับ has-a (Composition) ใน JavaScript (ES6+) โดยยกตัวอย่างระบบร้านค้า E-Commerce",
     jsCode: `// === JavaScript (ES6) ===
 class Account {
   constructor(accountNo, balance) {
@@ -536,7 +536,7 @@ class SavingsAccount extends Account {
       "Dynamic Dispatch: การเรียกเมธอดผ่านออบเจกต์หลายชนิดในคอลเลกชันเดียว"
     ],
     labWorksheet: "ใบงานที่ 7 ส่วนที่ 1 (PaymentGateway.js): สร้างคลาสฐาน PaymentGateway และคลาสลูก PromptPayPayment, CreditCardPayment, TrueMoneyPayment ที่คำนวณค่าธรรมเนียมและชำระเงินต่างกัน",
-    aiPromptTask: "ให้ AI ช่วยตรวจสอบโค้ดการทำ Polymorphism ว่าเขียนได้ถูกต้องตามหลัก OOP หรือไม่ และมีข้อใดควรระวังเรื่อง Type",
+    aiPromptTask: "คัดลอกโค้ด Polymorphism (JS ES6+) ไปถาม AI แชทฟรีให้ช่วยตรวจหลัก OOP และการ Override เมธอด (ต่อยอดถามข้อควรระวังเมื่อใช้ TypeScript)",
     jsCode: `// === JavaScript (ES6) ===
 class NotificationSender {
   send(message) {
@@ -603,7 +603,7 @@ senders.forEach(s => {
       "การนำ Contract/Interface ไปใช้กำหนด Data Models และ API Response สู่ Web/Mobile"
     ],
     labWorksheet: "ใบงานที่ 7 ส่วนที่ 2 (PaymentGateway.js): พัฒนา CheckoutManager รับช่องทางชำระเงินแบบ Loose Coupling และทดสอบด้วย PaymentGateway.test.js (4 เคส)",
-    aiPromptTask: "ส่งข้อกำหนดระบบคลังสินค้าให้ AI ช่วยสกัด Interface ที่จำเป็น พร้อมอธิบายว่าแต่ละเมธอดควรรับ parameter อะไรและคืนค่าประเภทใด",
+    aiPromptTask: "พิมพ์ข้อกำหนดระบบคลังสินค้าใน AI แชทฟรีให้ช่วยออกแบบ Contract เมธอดสำหรับ Duck Typing ใน JavaScript (ES6+) และต่อยอดเทียบกับ Interface ใน TypeScript",
     jsCode: `// === JavaScript (ES6) ===
 // JS ไม่มี interface จึงต้องอาศัย Duck Typing
 class DatabaseService {
@@ -651,7 +651,7 @@ class DatabaseService {
       "ทดสอบย่อยครั้งที่ 3: Inheritance, Polymorphism และ Contract/Interface (ห้ามใช้ AI)"
     ],
     labWorksheet: "ใบงานที่ 8 ส่วนที่ 1 (GenericRepository.js): สร้างคลาส InMemoryRepository ด้วย Map (#items) รองรับ add, getById, getAll, delete(id) และทำ Quiz 3",
-    aiPromptTask: "ให้ AI อธิบายแนวคิด Generics <T> โดยเปรียบเทียบกับกล่องพัสดุที่ใส่ของได้ทุกอย่างแต่ระบุประเภทของข้างในได้อย่างปลอดภัย",
+    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายการใช้ Map/Set ใน JavaScript (ES6+) และแนวคิด Generics <T> (ส่วนต่อยอด TS) โดยเปรียบเทียบกับกล่องพัสดุที่ระบุประเภทของข้างในได้",
     jsCode: `// === JavaScript (ES6) ===
 class DataStore {
   constructor() {
@@ -703,7 +703,7 @@ class DataStore<T extends Identifiable> {
       "ส่งความก้าวหน้าโครงงานครั้งที่ 2 (Core Classes + Unit Tests เสร็จสมบูรณ์)"
     ],
     labWorksheet: "ใบงานที่ 8 ส่วนที่ 2 (GenericRepository.js): สร้าง Custom Error Classes (ItemNotFoundError, DuplicateItemError) และเขียน Unit Test ดักจับใน GenericRepository.test.js (5 เคส) พร้อมส่งความก้าวหน้า 2",
-    aiPromptTask: "ส่งโค้ดฟังก์ชันที่มี if-else ซ้อนกันหลายชั้นให้ AI ช่วย Refactor ให้อ่านง่ายขึ้นตามแนวทาง Clean Code แล้วทดสอบว่าผลลัพธ์ยังเหมือนเดิม",
+    aiPromptTask: "คัดลอกฟังก์ชัน JavaScript (ES6+) ที่มี if-else ซ้อนกันหลายชั้นไปถาม AI แชทฟรีให้ช่วยแนะนำการ Refactor ตามหลัก Clean Code แล้วรัน Vitest ตรวจว่าผลลัพธ์เหมือนเดิม",
     jsCode: `// === JavaScript (ES6) ===
 class InsufficientFundsError extends Error {
   constructor(message, currentBalance, requestedAmount) {
@@ -744,7 +744,7 @@ export class InsufficientFundsError extends Error {
       "เตรียมพร้อมข้อมูลและสถาปัตยกรรมเพื่อเชื่อมต่อกับ Database (Supabase)"
     ],
     labWorksheet: "ใบงานที่ 9 (posService.js): สร้าง Service Class PosService (#cart, addItem, removeItem, getCartItems, calculateTotal, clearCart) เชื่อมต่อหน้าเว็บ index.html/app.js และทดสอบ posService.test.js (4 เคส)",
-    aiPromptTask: "ให้ AI ช่วยแนะนำวิธีเขียน Service Class เพื่อทำหน้าที่สื่อสารระหว่าง UI กับ DataStore โดยไม่มีการผูกมัดโค้ดเข้าหากันแน่นเกินไป",
+    aiPromptTask: "ถาม AI แชทฟรีในเบราว์เซอร์ให้แนะนำวิธีเขียน Service Class (JS ES6+) เชื่อมต่อระหว่าง DOM/UI กับ DataStore โดยไม่ผูกมัดสูตรคำนวณไว้ในไฟล์ HTML",
     jsCode: `// === JavaScript (ES6) ===
 // Service Layer ที่เรียกใช้ Model
 class CartService {
@@ -790,7 +790,7 @@ export class CartService implements ICartService {
       "การนำเสนอโครงงาน การส่งมอบ Repository และแบบบันทึก AI Disclosure Log"
     ],
     labWorksheet: "ใบงานที่ 10 (integrationCheck.js): จัดทำคู่มือ README.md สร้างฟังก์ชัน runPreDeliveryAudit ตรวจสอบความพร้อมโครงงาน ทำ Peer Review และส่ง AI Disclosure Log ฉบับสมบูรณ์",
-    aiPromptTask: "ให้นักศึกษาใช้ AI ช่วยสรุป Release Note และคู่มือการติดตั้งโปรแกรม จากนั้นตรวจทานความถูกต้องด้วยตนเองก่อนเผยแพร่",
+    aiPromptTask: "คัดลอกโครงสร้างไฟล์ .js และคำสั่งรันไปให้ AI แชทฟรีช่วยร่าง Release Note และคู่มือติดตั้ง จากนั้นทดลองรันตามจริงทุกบรรทัดก่อนเผยแพร่บน GitHub",
     jsCode: `// === JavaScript (ES6+) ===
 // integrationCheck.js: ตรวจสอบความพร้อมก่อนส่งมอบ
 export function runPreDeliveryAudit(project) {

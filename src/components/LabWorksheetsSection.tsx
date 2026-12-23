@@ -20,8 +20,52 @@ export const LabWorksheetsSection: React.FC<LabWorksheetsSectionProps> = ({ onSe
             คลังใบงานปฏิบัติการในห้องทดลอง (Lab Worksheets)
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            คู่มือใบงานปฏิบัติการประจำสัปดาห์ พร้อมโค้ดเริ่มต้นทั้ง <span className="font-semibold text-amber-700">JavaScript</span> และ <span className="font-semibold text-blue-700">TypeScript</span>, ชุดทดสอบ Vitest และเกณฑ์การให้คะแนนรูบริก
+            คู่มือใบงานปฏิบัติการประจำสัปดาห์ เน้น <span className="font-semibold text-amber-700">JavaScript (ES6+) เป็นหลัก</span> (<span className="font-semibold text-blue-700">TypeScript ต่อยอด</span>), ชุดทดสอบ Vitest, เช็กลิสต์ทีละขั้น และ Prompt สำหรับ AI แชทฟรี 0 บาท
           </p>
+        </div>
+
+        {/* Free Zero-Cost Onboarding Banner */}
+        <div className="mb-10 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+              <span>เริ่มต้นทำใบงานง่ายๆ (ฟรี 100% — ใช้ JavaScript ES6+ เป็นหลัก + AI แชทฟรี)</span>
+            </h3>
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              ค่าใช้จ่าย 0 บาท
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+            <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="font-mono text-xs font-bold text-amber-700 mb-1">01. JS ES6+ หลัก</div>
+              <div className="font-bold text-slate-900 mb-1">ใช้ VS Code + Node.js ฟรี</div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                เน้นเขียน <code className="font-mono text-amber-700">.js</code> และ <code className="font-mono text-amber-700">.test.js</code> เป็นหลัก ส่วน TypeScript เก็บไว้ศึกษาต่อยอดภายหลังได้
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="font-mono text-xs font-bold text-purple-700 mb-1">02. AI แชทฟรี 0 บาท</div>
+              <div className="font-bold text-slate-900 mb-1">ไม่ต้องซื้อแพ็กเกจรายเดือน</div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                คัดลอก Prompt ในใบงานไปถาม Gemini, ChatGPT, Claude หรือ DeepSeek เวอร์ชันฟรีบนเว็บได้ทันที
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="font-mono text-xs font-bold text-emerald-700 mb-1">03. เช็กลิสต์ทีละขั้น</div>
+              <div className="font-bold text-slate-900 mb-1">รัน Vitest จนสีเขียว</div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                แต่ละใบงานมีโครงสร้างไฟล์ คำสั่งเตรียมโปรเจกต์ ติ๊กเช็กลิสต์ ตัวอย่างผลลัพธ์ และวิธีแก้ Error พบบ่อยครบ
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-white border border-slate-200">
+              <div className="font-mono text-xs font-bold text-blue-700 mb-1">04. โปร่งใสและเข้าใจจริง</div>
+              <div className="font-bold text-slate-900 mb-1">บันทึก AI Log ใน README.md</div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                จดคำถามและวิธีตรวจสอบเองลงตาราง (มีแถวตัวอย่างให้คัดลอกทุกใบงาน) เพื่อเตรียมพร้อมสอบจริงโดยไม่ใช้ AI
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Lab Grid */}

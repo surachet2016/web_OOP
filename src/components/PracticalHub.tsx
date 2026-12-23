@@ -494,29 +494,29 @@ export const PracticalHub: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <span className="font-mono text-emerald-400 font-bold block mb-1">01. Setup & Read</span>
-              <strong className="text-white block mb-1">อ่านโจทย์ใบงาน</strong>
-              <span className="text-slate-400">ดาวน์โหลดใบงาน ทำความเข้าใจโจทย์ และ Clone Repository</span>
+              <span className="font-mono text-emerald-400 font-bold block mb-1">01. Checklist & Setup</span>
+              <strong className="text-white block mb-1">อ่านใบงานและตั้งโปรเจกต์</strong>
+              <span className="text-slate-400">คัดลอกคำสั่งเตรียมโฟลเดอร์ (`type=module`) และไล่ติ๊กเช็กลิสต์ทีละขั้น</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <span className="font-mono text-blue-400 font-bold block mb-1">02. OOP Design</span>
-              <strong className="text-white block mb-1">ออกแบบคลาส</strong>
-              <span className="text-slate-400">ร่าง Class Diagram และเมธอดให้ชัดเจน (ต่อยอด Type/Interface ใน TS)</span>
+              <span className="font-mono text-blue-400 font-bold block mb-1">02. JS (ES6+) Design</span>
+              <strong className="text-white block mb-1">ออกแบบคลาส JS หลัก</strong>
+              <span className="text-slate-400">ออกแบบคลาสและเมธอดด้วย JavaScript (ES6+) เป็นหลัก (TS ต่อยอดทีหลังได้)</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <span className="font-mono text-purple-400 font-bold block mb-1">03. Live Coding</span>
-              <strong className="text-white block mb-1">ลงมือเขียนโค้ด</strong>
-              <span className="text-slate-400">เขียนโค้ด JS รันด้วย `node file.js` (หรือต่อยอด TS ด้วย `npx tsx`)</span>
+              <span className="font-mono text-purple-400 font-bold block mb-1">03. Free Chat AI Tutor</span>
+              <strong className="text-white block mb-1">ติด Error ถามแชทฟรี</strong>
+              <span className="text-slate-400">ก๊อปปี้ Prompt + Error ไปถาม Gemini/ChatGPT/Claude ฟรีบนเว็บ แล้วแก้เอง</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
               <span className="font-mono text-amber-400 font-bold block mb-1">04. Automated Test</span>
-              <strong className="text-white block mb-1">รัน Vitest</strong>
-              <span className="text-slate-400">รัน `npx vitest` ให้ชุดทดสอบผ่าน 100% (แถบสีเขียว)</span>
+              <strong className="text-white block mb-1">รัน Vitest ให้ผ่าน</strong>
+              <span className="text-slate-400">รัน `node file.js` และ `npx vitest run` ให้ขึ้นสีเขียวครบ 100%</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <span className="font-mono text-rose-400 font-bold block mb-1">05. Push & Ethics</span>
-              <strong className="text-white block mb-1">ส่งงาน & AI Log</strong>
-              <span className="text-slate-400">Push ขึ้น GitHub และแนบตาราง AI Disclosure Log สมบูรณ์</span>
+              <span className="font-mono text-rose-400 font-bold block mb-1">05. Push & AI Log</span>
+              <strong className="text-white block mb-1">ส่งงาน & บันทึก Log</strong>
+              <span className="text-slate-400">Push ขึ้น GitHub พร้อมแถว AI Disclosure Log ใน `README.md`</span>
             </div>
           </div>
         </div>

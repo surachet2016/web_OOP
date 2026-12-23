@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, ExternalLink, Terminal, Copy, Check, Wrench } from 'lucide-react';
+import { BookOpen, ExternalLink, Terminal, Copy, Check, Wrench, Bot, Sparkles } from 'lucide-react';
 
 interface ResourceLink {
   name: string;
@@ -86,6 +86,39 @@ export const ResourcesSection: React.FC = () => {
     (link) => resourceFilter === 'all' || link.lang === resourceFilter || link.lang === 'both'
   );
 
+  const freeAiChats = [
+    {
+      name: 'Google Gemini (Free)',
+      url: 'https://gemini.google.com',
+      badge: 'แนะนำอันดับ 1',
+      desc: 'อธิบาย JavaScript (ES6+) ภาษาไทยเข้าใจง่าย โควตาใช้งานฟรีสูง เชื่อมต่อบัญชี Google ได้ทันทีโดยไม่ต้องผูกบัตร',
+    },
+    {
+      name: 'ChatGPT (Free)',
+      url: 'https://chatgpt.com',
+      badge: 'ฟรีบนเว็บ',
+      desc: 'เก่งด้านช่วยอธิบาย Error Message และคิด Edge Cases สำหรับนำไปเขียนชุดทดสอบ Vitest',
+    },
+    {
+      name: 'Claude (Free)',
+      url: 'https://claude.ai',
+      badge: 'ฟรีบนเว็บ',
+      desc: 'อธิบายโครงสร้าง OOP, Class Diagram และแนวทาง Refactor โค้ดให้สะอาดอ่านง่ายได้ละเอียด',
+    },
+    {
+      name: 'DeepSeek (Free)',
+      url: 'https://chat.deepseek.com',
+      badge: 'ทางเลือกสำรอง',
+      desc: 'ตัวเลือกฟรีสำหรับสลับใช้งานเมื่อโควตาแชทหลักเต็ม ช่วยไล่ตรรกะโค้ดได้ดี',
+    },
+    {
+      name: 'Microsoft Copilot (Free)',
+      url: 'https://copilot.microsoft.com',
+      badge: 'ฟรีบนเว็บ',
+      desc: 'เข้าใช้งานผ่านบัญชี Microsoft ได้สะดวก เหมาะสำหรับค้นหาคำอธิบายคำสั่ง Node.js และ ES6+',
+    },
+  ];
+
   return (
     <section id="resources" className="py-14 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -110,10 +143,10 @@ export const ResourcesSection: React.FC = () => {
               <div className="min-w-0">
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-brand-400 shrink-0" />
-                  <span>คำสั่งใช้งานด่วนในห้องปฏิบัติการ (Terminal)</span>
+                  <span>คำสั่งใช้งานด่วนในห้องปฏิบัติการ (JS ES6+ หลัก)</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
-                  ใช้คำสั่งเหล่านี้ใน Terminal ของ VS Code ในห้องแล็บ FMS504
+                  ใช้คำสั่ง JavaScript (ES6+) เป็นหลักใน Terminal ของ VS Code (TS สำหรับต่อยอด)
                 </p>
               </div>
 
@@ -268,6 +301,78 @@ export const ResourcesSection: React.FC = () => {
                 </div>
               </a>
             ))}
+          </div>
+        </div>
+
+        {/* Free Chat AI Tools Section (0 Baht) */}
+        <div className="mt-10 bg-purple-50/80 rounded-2xl border border-purple-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-purple-800 border border-purple-200 mb-1.5">
+                <Bot className="w-3.5 h-3.5 text-purple-600" />
+                <span>Zero-Cost AI Workflow</span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                AI แชทฟรีสำหรับนักศึกษา (0 บาท ไม่ต้องผูกบัตร)
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                ไม่ต้องซื้อ Cursor Pro หรือ Copilot Pro — ใช้เว็บแชทฟรีเหล่านี้เป็นติวเตอร์คู่ใจในการเรียน JavaScript (ES6+) และคัดลอก Prompt จากแต่ละใบงานไปถามได้ทันที
+              </p>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-center">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <span>ใช้งานฟรี 100%</span>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {freeAiChats.map((ai) => (
+              <a
+                key={ai.name}
+                href={ai.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group p-4 rounded-xl bg-white border border-purple-200 hover:border-purple-400 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-2"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span className="font-bold text-sm text-slate-900 group-hover:text-purple-700 flex items-center gap-1.5 transition">
+                      <span>{ai.name}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-purple-600 shrink-0" />
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200">
+                      {ai.badge}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{ai.desc}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          {/* 4 Quota-Saving Tips */}
+          <div className="mt-5 p-4 rounded-xl bg-white border border-purple-200/80">
+            <h4 className="text-xs sm:text-sm font-extrabold text-purple-900 mb-3">
+              💡 4 เทคนิคใช้ AI แชทฟรีให้คุ้มและไม่ติดโควตา
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-700 leading-relaxed">
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <strong className="text-slate-900 block mb-0.5">1. ใช้ 1 ห้องแชทต่อ 1 ใบงาน</strong>
+                ช่วยให้ AI จำบริบทของใบงานเดิมได้ ไม่ต้องอธิบายโจทย์ซ้ำหลายรอบ
+              </div>
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <strong className="text-slate-900 block mb-0.5">2. วางเฉพาะจุดที่มีปัญหา</strong>
+                คัดลอกเฉพาะฟังก์ชันที่สงสัยและข้อความ Error จาก Terminal ไม่วางทั้งโปรเจกต์
+              </div>
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <strong className="text-slate-900 block mb-0.5">3. ระบุ JavaScript ES6+ เสมอ</strong>
+                บอกใน Prompt ทุกครั้งว่า "ใช้ JavaScript (ES6+)" เพื่อไม่ให้ AI ตอบเป็น TypeScript หรือโค้ดเก่า
+              </div>
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <strong className="text-slate-900 block mb-0.5">4. สลับเว็บฟรีเมื่อโควตาเต็ม</strong>
+                หากเว็บหนึ่งครบโควตาประจำวัน ให้เปิดอีกเว็บฟรี (เช่น Gemini ↔ ChatGPT ↔ DeepSeek) ต่อได้ทันที
+              </div>
+            </div>
           </div>
         </div>
       </div>
