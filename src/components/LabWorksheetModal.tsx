@@ -233,6 +233,10 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                 </div>
               </div>
 
+              <div className="px-4 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                <strong>หมายเหตุ:</strong> เนื้อหาในใบงานใช้ Vanilla JavaScript (ES6+ / Modern JS) บน Node.js โดยตรง ยังไม่ใช้ React
+              </div>
+
               <div>
                 <h3 className="font-extrabold text-slate-900 text-base sm:text-lg mb-3 flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />

@@ -66,6 +66,10 @@ export const LabWorksheetsSection: React.FC<LabWorksheetsSectionProps> = ({ onSe
               </p>
             </div>
           </div>
+
+          <div className="mt-4 px-4 py-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+            <strong>หมายเหตุ:</strong> เนื้อหาในใบงานใช้ Vanilla JavaScript (ES6+ / Modern JS) บน Node.js โดยตรง ยังไม่ใช้ React
+          </div>
         </div>
 
         {/* Lab Grid */}
