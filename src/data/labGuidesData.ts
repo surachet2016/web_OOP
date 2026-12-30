@@ -137,8 +137,14 @@ $ npx vitest run
       'ทบทวนการเขียน if-else และการโยน Error ด้วยตัวเองโดยไม่เปิดแชท AI เพื่อเตรียมความพร้อมสอบ Quiz 1 สัปดาห์หน้า',
     ],
     expectedOutput: `$ node orderCalculator.js
-=== ผลลัพธ์การคำนวณคำสั่งซื้อ ===
-{ orderId: 'ORD-001', subtotal: 1000, discountAmount: 100, vatAmount: 63, grandTotal: 963 }
+=== ผลการคำนวณคำสั่งซื้อ (JS) ===
+{
+  orderId: 'ORD-001',
+  subtotal: 200,
+  discountAmount: 20,
+  vatAmount: 12.6,
+  grandTotal: 192.6
+}
 
 $ npx vitest run
  ✓ orderCalculator.test.js (4 tests)
@@ -218,11 +224,14 @@ $ npx vitest run
       'สร้าง `salesAnalytics.test.js` รัน `npx vitest run` ให้ผ่านครบ 5 เคส โดยเฉพาะเคสเช็กว่า `salesData.length` ยังเท่ากับ 8 เท่าเดิม (ไม่ถูกแก้ระหว่างทาง)',
     ],
     expectedOutput: `$ node salesAnalytics.js
-=== รายงานยอดขายหมวด IT (> 1,000 บาท) ===
-- จอมอนิเตอร์ 27 นิ้ว (2 ชิ้น): 9000 บาท
-- เมาส์ไร้สาย (2 ชิ้น): 1300 บาท
-- คีย์บอร์ดเกมมิ่ง (1 ชิ้น): 1700 บาท
-ยอดรวมก่อน VAT: 12000 บาท | VAT 7%: 840 บาท | สุทธิ: 12840 บาท
+=== รายงานสินค้า IT ยอดขายเกิน 1,000 บาท ===
+[
+  'จอมอนิเตอร์ 27 นิ้ว (2 ชิ้น): 9000 บาท',
+  'เมาส์ไร้สาย (2 ชิ้น): 1300 บาท',
+  'คีย์บอร์ดเกมมิ่ง (1 ชิ้น): 1700 บาท'
+]
+=== สรุปยอดขายรวม VAT 7% ===
+{ subtotal: 12000, vat: 840, grandTotal: 12840 }
 
 $ npx vitest run
  ✓ salesAnalytics.test.js (5 tests)
@@ -473,9 +482,9 @@ $ npx vitest run
       'รัน `node Employee.js` ตรวจค่าจ้างของพนักงานทั้งสองประเภท แล้วสร้าง `Employee.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส',
     ],
     expectedOutput: `$ node Employee.js
-=== ระบบคำนวณเงินเดือนพนักงาน (Inheritance) ===
-พนักงานประจำ ... ได้รับค่าตอบแทนสุทธิ ... บาท
-พนักงานรายชั่วโมง ... ได้รับค่าตอบแทนสุทธิ ... บาท
+=== สรุปรายได้พนักงาน (JS) ===
+- กานดา: 25000 บาท
+- วิทวัส: 4000 บาท
 
 $ npx vitest run
  ✓ Employee.test.js (4 tests)
@@ -554,10 +563,19 @@ $ npx vitest run
       'สัปดาห์ที่ 12 ทบทวน Inheritance, Method Overriding และ Duck Typing / Polymorphism ด้วยตนเองเพื่อเตรียมสอบ Quiz 3 (ห้ามใช้ AI)',
     ],
     expectedOutput: `$ node PaymentGateway.js
-=== ระบบชำระเงินแบบ Polymorphism (Modern JavaScript) ===
-PromptPay: ... | สำเร็จ
-CreditCard: ... | สำเร็จ
-TrueMoney: ... | สำเร็จ
+=== ทดสอบชำระเงินแบบ Polymorphism (JS) ===
+{
+  success: true,
+  receipt: 'สลิป PromptPay เบอร์ 081-897-2515 โอนสำเร็จ'
+}
+{
+  success: true,
+  receipt: 'ใบเสร็จบัตรเครดิตเลขที่ลงท้าย 4444 อนุมัติแล้ว'
+}
+{
+  success: true,
+  receipt: 'สลิป TrueMoney Wallet (TMN-9988) ชำระสำเร็จ'
+}
 
 $ npx vitest run
  ✓ PaymentGateway.test.js (4 tests)
@@ -633,8 +651,8 @@ Duck Typing ใน Modern JavaScript แตกต่างจากการบ�
       'สัปดาห์ที่ 13 นำแนวคิด Repository และ Custom Error นี้ไปใช้จริงในโครงงานกลุ่มเพื่อส่งความก้าวหน้าครั้งที่ 2 บน GitHub',
     ],
     expectedOutput: `$ node GenericRepository.js
-=== ระบบคลังข้อมูล Repository (Map + Custom Errors) ===
-เพิ่ม/ค้นหา/ลบข้อมูลสำเร็จและดักจับ ItemNotFoundError / DuplicateItemError ได้ถูกต้อง
+=== สินค้าในคลัง (JS) === [ { id: 'P01', name: 'เมาส์ไร้สาย', price: 450 } ]
+[ItemNotFoundError] ไม่พบข้อมูลรหัส: P999 ในระบบ
 
 $ npx vitest run
  ✓ GenericRepository.test.js (5 tests)
@@ -715,8 +733,8 @@ $ npx vitest run
       'ห้ามดับเบิลคลิกเปิด `index.html` แบบ `file://` เพราะเบราว์เซอร์จะบล็อก ES Module! ให้เปิดผ่านส่วนเสริม Live Server ใน VS Code หรือรัน `npx vite` แล้วคลิกลิงก์ localhost',
     ],
     expectedOutput: `$ node posService.js
-=== ทดสอบ PosService (Service Layer) ===
-สินค้าในตะกร้า: 2 รายการ | ยอดสุทธิรวม: ... บาท
+=== รายการในตะกร้า (JS) === [ { id: 'P1', name: 'กาแฟเย็น', price: 50, qty: 2 } ]
+=== สรุปยอด (JS) === { subtotal: 100, vat: 7, grandTotal: 107 }
 
 $ npx vitest run
  ✓ posService.test.js (4 tests)
@@ -800,8 +818,16 @@ $ npx vitest run
       'ตรวจซ้ำว่า Push โค้ดล่าสุดขึ้น GitHub แล้ว (`git status` ต้องขึ้น `nothing to commit, working tree clean`) และไม่มีไฟล์ `.env` หรือข้อมูลส่วนตัวหลุดขึ้น Repo',
     ],
     expectedOutput: `$ node integrationCheck.js
-=== รายงานตรวจความพร้อมก่อนส่งมอบ ===
-สถานะความพร้อม: พร้อมส่งมอบ (Ready) / พบรายการที่ต้องแก้ไข
+=== ตรวจสอบความพร้อมก่อนส่งมอบโครงงาน (JS) ===
+{
+  timestamp: '2026-12-30T03:00:00.000Z',
+  lintPassed: true,
+  unitTestsPassed: 12,
+  minRequiredTests: 10,
+  aiDisclosureCompleted: true,
+  readyForProduction: true
+}
+(timestamp จะเป็นวันเวลาที่รันจริง จึงไม่ตรงกับตัวอย่าง)
 
 $ npx vitest run
  ✓ integrationCheck.test.js (3 tests)
