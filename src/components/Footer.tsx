@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
               รายวิชาในหลักสูตรบริหารธุรกิจบัณฑิต สาขาวิชาเทคโนโลยีดิจิทัลเพื่อธุรกิจ (มคอ.2 ปรับปรุง 65) คณะวิทยาการจัดการ มหาวิทยาลัยนราธิวาสราชนครินทร์
             </p>
             <div className="text-slate-500 font-mono text-[11px]">
-              Object Oriented Programming with JavaScript ES6 & TypeScript • Vitest Testing
+              Object Oriented Programming with Modern JavaScript & TypeScript • Vitest Testing
             </div>
           </div>
 

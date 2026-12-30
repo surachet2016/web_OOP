@@ -610,9 +610,9 @@ export const PracticalHub: React.FC = () => {
               <span className="text-slate-400">คัดลอกคำสั่งเตรียมโฟลเดอร์ (`type=module`) และไล่ติ๊กเช็กลิสต์ทีละขั้น</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-              <span className="font-mono text-blue-400 font-bold block mb-1">02. JS (ES6+) Design</span>
+              <span className="font-mono text-blue-400 font-bold block mb-1">02. Modern JS Design</span>
               <strong className="text-white block mb-1">ออกแบบคลาส JS หลัก</strong>
-              <span className="text-slate-400">ออกแบบคลาสและเมธอดด้วย JavaScript (ES6+) เป็นหลัก (TS ต่อยอดทีหลังได้)</span>
+              <span className="text-slate-400">ออกแบบคลาสและเมธอดด้วย Modern JavaScript เป็นหลัก (TS ต่อยอดทีหลังได้)</span>
             </div>
             <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
               <span className="font-mono text-purple-400 font-bold block mb-1">03. Free Chat AI Tutor</span>
@@ -666,7 +666,7 @@ export const PracticalHub: React.FC = () => {
                     activeCodeLang === 'js' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  JavaScript (ES6) ⭐ (รันสด)
+                  Modern JavaScript ⭐ (รันสด)
                 </button>
                 <button
                   onClick={() => handleLangSwitch('ts')}

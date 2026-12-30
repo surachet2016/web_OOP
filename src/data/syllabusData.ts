@@ -25,16 +25,16 @@ export const SYLLABUS_WEEKS: WeekData[] = [
     clos: ["CLO1", "CLO6"],
     theoryHours: 2,
     labHours: 2,
-    summary: "ทบทวนการเปลี่ยนผ่านจาก Procedural (วิชา Python) สู่ Object-Oriented ด้วย JavaScript (ES6+) เป็นหลัก พร้อมแนะนำ TypeScript เป็นส่วนเสริม ทำความเข้าใจ Class, Object, การตั้งค่า Node.js/Vitest/Git และข้อตกลง AI",
+    summary: "ทบทวนการเปลี่ยนผ่านจาก Procedural (วิชา Python) สู่ Object-Oriented ด้วย Modern JavaScript เป็นหลัก พร้อมแนะนำ TypeScript เป็นส่วนเสริม ทำความเข้าใจ Class, Object, การตั้งค่า Node.js/Vitest/Git และข้อตกลง AI",
     topics: [
       "กระบวนทัศน์การเขียนโปรแกรม: Procedural vs Object-Oriented",
-      "วิวัฒนาการของ JavaScript (ES6+ Classes) และส่วนเสริม TypeScript สู่วิชา Web/Mobile",
+      "วิวัฒนาการของ Modern JavaScript (Classes) และส่วนเสริม TypeScript สู่วิชา Web/Mobile",
       "การติดตั้ง Node.js, VS Code, Vitest (และ tsx สำหรับรัน TS)",
       "จริยธรรมและข้อตกลงการใช้ AI (AI Disclosure Log) ในการเรียน"
     ],
     labWorksheet: "ใบงานที่ 1 (profile.js): ติดตั้ง Node.js รันคลาส StudentProfile ด้วย node profile.js ทดสอบด้วย Vitest (profile.test.js) สร้าง Repository บน GitHub และแนบ AI Disclosure Log ฉบับแรก",
-    aiPromptTask: "คัดลอกคำถามไปถาม AI แชทฟรีบนเว็บ (เช่น Gemini/ChatGPT) ให้อธิบายความแตกต่างระหว่าง Procedural Programming กับ OOP ในบริบท JavaScript (ES6+) แล้วบันทึกและตรวจความถูกต้อง",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "คัดลอกคำถามไปถาม AI แชทฟรีบนเว็บ (เช่น Gemini/ChatGPT) ให้อธิบายความแตกต่างระหว่าง Procedural Programming กับ OOP ในบริบท Modern JavaScript แล้วบันทึกและตรวจความถูกต้อง",
+    jsCode: `// === Modern JavaScript ===
 // บทที่ 1: ออบเจกต์พื้นฐานใน JS
 const product = {
   id: "P001",
@@ -75,7 +75,7 @@ console.log("ข้อมูลสินค้า:", product.getInfo());`
     clos: ["CLO1", "CLO3"],
     theoryHours: 2,
     labHours: 2,
-    summary: "การตรวจสอบชนิดข้อมูลขณะรัน (Runtime Validation) ใน JavaScript (ES6+) เป็นหลัก และเปรียบเทียบกับ Static Typing ใน TypeScript พร้อมการเขียนฟังก์ชันคำนวณราคาสินค้าทางธุรกิจ",
+    summary: "การตรวจสอบชนิดข้อมูลขณะรัน (Runtime Validation) ใน Modern JavaScript เป็นหลัก และเปรียบเทียบกับ Static Typing ใน TypeScript พร้อมการเขียนฟังก์ชันคำนวณราคาสินค้าทางธุรกิจ",
     topics: [
       "Dynamic Types & Runtime Validation (JS) เทียบกับ Static Types (TS)",
       "ชนิดข้อมูลพื้นฐาน (string, number, boolean) และการตรวจด้วย typeof / Number.isFinite",
@@ -83,8 +83,8 @@ console.log("ข้อมูลสินค้า:", product.getInfo());`
       "Function Parameters, Default Parameters และ Return Values"
     ],
     labWorksheet: "ใบงานที่ 2 ส่วนที่ 1 (orderCalculator.js): พัฒนาฟังก์ชัน calculateOrderSummary คำนวณราคาสินค้า ส่วนลด และ VAT 7% พร้อมตรวจสอบชนิดข้อมูลใน JS และทดสอบด้วย orderCalculator.test.js",
-    aiPromptTask: "คัดลอกฟังก์ชันคำนวณ JavaScript (ES6+) ไปถาม AI แชทฟรีว่าหากส่ง string เข้ามาแทน number จะเกิดอะไรขึ้นและควรดักด้วย typeof/Number.isFinite อย่างไร (ต่อยอดเปรียบเทียบ TypeScript)",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "คัดลอกฟังก์ชันคำนวณ Modern JavaScript ไปถาม AI แชทฟรีว่าหากส่ง string เข้ามาแทน number จะเกิดอะไรขึ้นและควรดักด้วย typeof/Number.isFinite อย่างไร (ต่อยอดเปรียบเทียบ TypeScript)",
+    jsCode: `// === Modern JavaScript ===
 function calculateTotal(price, quantity, discountRate = 0) {
   const subtotal = price * quantity;
   const discount = subtotal * (discountRate / 100);
@@ -126,8 +126,8 @@ console.log("ยอดรวม:", calculateTotal(500, 2, 10)); // 963
       "ทดสอบย่อยครั้งที่ 1: วัดความรู้พื้นฐาน Type & Logic (ปิดการใช้ AI)"
     ],
     labWorksheet: "ใบงานที่ 2 ส่วนที่ 2 (orderCalculator.js): เขียนฟังก์ชัน validateAndProcessOrder() คัดกรองข้อมูลคำสั่งซื้อที่ผิดพลาด ป้องกันยอดติดลบ และทำแบบทดสอบย่อย 1 (15 นาที)",
-    aiPromptTask: "วางโค้ด calculateOrder (JS ES6+) ใน AI แชทฟรี ขอให้ช่วยแนะนำ Edge Cases (ราคาติดลบ, จำนวน 0, ข้อความว่าง) แล้วนำมาเขียน Test ด้วยตนเองใน Vitest",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "วางโค้ด calculateOrder (Modern JS) ใน AI แชทฟรี ขอให้ช่วยแนะนำ Edge Cases (ราคาติดลบ, จำนวน 0, ข้อความว่าง) แล้วนำมาเขียน Test ด้วยตนเองใน Vitest",
+    jsCode: `// === Modern JavaScript ===
 function validateAndProcessOrder(order) {
   if (!order || typeof order.price !== "number" || order.price <= 0) {
     return { success: false, message: "ราคาสินค้าไม่ถูกต้อง" };
@@ -172,14 +172,14 @@ function validateAndProcessOrder(order: OrderInput): OrderResult {
     labHours: 2,
     summary: "การจัดการ Array 1D และ 2D, Higher-order Functions (map, filter, reduce), String manipulation, และการเปรียบเทียบค่าแบบ Primitive vs Reference",
     topics: [
-      "การจัดการ Array ใน JavaScript (ES6+) และ Typed Arrays ใน TS (เช่น ProductSale[])",
+      "การจัดการ Array ใน Modern JavaScript และ Typed Arrays ใน TS (เช่น ProductSale[])",
       "การใช้งาน map, filter, find, reduce เพื่อวิเคราะห์ยอดขาย",
       "String formatting, Template literals, และการค้นหาข้อความ",
       "ความแตกต่างระหว่าง Value Equality กับ Reference Equality"
     ],
     labWorksheet: "ใบงานที่ 3 (salesAnalytics.js): สร้างชุดข้อมูล ProductSale 8 รายการ ใช้ .filter() กรองหมวด IT ที่ยอดขายเกิน 1,000 บาท ใช้ .map() สร้างรายงาน และใช้ .reduce() คำนวณยอดรวมพร้อม VAT 7% โดยทดสอบ Immutability ใน salesAnalytics.test.js",
-    aiPromptTask: "คัดลอกโค้ด for loop (JS ES6+) ไปวางใน AI แชทฟรีให้แนะนำวิธีแปลงเป็น .filter(), .map(), .reduce() แล้วนำกลับมาเปรียบเทียบ Immutability และผลรันจริง",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "คัดลอกโค้ด for loop (Modern JS) ไปวางใน AI แชทฟรีให้แนะนำวิธีแปลงเป็น .filter(), .map(), .reduce() แล้วนำกลับมาเปรียบเทียบ Immutability และผลรันจริง",
+    jsCode: `// === Modern JavaScript ===
 const products = [
   { id: "A1", category: "IT", price: 1500 },
   { id: "A2", category: "Stationery", price: 50 },
@@ -223,12 +223,12 @@ console.log("ยอดรวมหมวด IT:", totalIT);`
     summary: "เรียนรู้การออกแบบเมธอดอย่างง่ายผ่านตัวอย่างเครื่องคิดเลข (+, -, *, /, % MOD), แนวคิด Pure Methods, การติดตั้ง Vitest (เทียบเคียง JUnit ใน Java), การเขียน Assertions และ TDD เบื้องต้น",
     topics: [
       "การสร้างเมธอดเครื่องคิดเลข 5 ตัวดำเนินการ: add (+), subtract (-), multiply (*), divide (/), modulo (% MOD)",
-      "การติดตั้งและรัน Vitest ในโปรเจกต์ JavaScript (ES6+) เป็นหลัก และต่อยอดใน TypeScript",
+      "การติดตั้งและรัน Vitest ในโปรเจกต์ Modern JavaScript เป็นหลัก และต่อยอดใน TypeScript",
       "โครงสร้างของ Test: describe, it, expect, toBe, toBeCloseTo, toThrowError",
       "การใช้ Unit Test ดักจับความผิดพลาด เช่น หารด้วย 0 (`Infinity`) และ MOD ด้วย 0 (`NaN`)"
     ],
     labWorksheet: "ใบงานที่ 4: สร้างคลาส Calculator ใน `calculator.js` (และต่อยอด TS) ที่มีเมธอด +, -, *, /, % (MOD) พร้อมป้องกันการหารด้วย 0 และเขียนชุดทดสอบ Vitest อย่างน้อย 7 เคส ให้รันผ่านทุกเคส",
-    aiPromptTask: "ถาม AI แชทฟรีให้สร้างเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) ด้วย JS ES6+ แล้วรัน Vitest ทดสอบกรณี divide(10, 0) และ modulo(10, 0) เพื่อตรวจว่า AI ดัก Error ครบหรือไม่",
+    aiPromptTask: "ถาม AI แชทฟรีให้สร้างเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) ด้วย Modern JS แล้วรัน Vitest ทดสอบกรณี divide(10, 0) และ modulo(10, 0) เพื่อตรวจว่า AI ดัก Error ครบหรือไม่",
     jsCode: `// === JavaScript + Vitest (calculator.test.js) ===
 import { describe, it, expect } from "vitest";
 
@@ -305,9 +305,9 @@ describe("เครื่องคิดเลขอย่างง่าย (Ty
       "ความแตกต่างระหว่าง Instance Member กับ Static Member (Utility Methods)",
       "การอ่านและเขียนสัญลักษณ์ UML Class Diagram เบื้องต้น"
     ],
-    labWorksheet: "ใบงานที่ 5 ส่วนที่ 1 (calculator.js): ต่อยอดเครื่องคิดเลขจากใบงานที่ 4 วาด Class Diagram ของคลาส Calculator แล้วแปลงเป็นโค้ด JavaScript (ES6+) พร้อม constructor, เมธอด +, -, *, /, % (MOD) และ static นับจำนวนเครื่อง",
-    aiPromptTask: "พิมพ์คำอธิบายโจทย์ร้านกาแฟใน AI แชทฟรี ให้เสนอ Class Diagram แบบ Mermaid.js สำหรับนำไปเขียนเป็นคลาส JavaScript (ES6+) แล้วตรวจทานความถูกต้องด้วยตนเอง",
-    jsCode: `// === JavaScript (ES6) ===
+    labWorksheet: "ใบงานที่ 5 ส่วนที่ 1 (calculator.js): ต่อยอดเครื่องคิดเลขจากใบงานที่ 4 วาด Class Diagram ของคลาส Calculator แล้วแปลงเป็นโค้ด Modern JavaScript พร้อม constructor, เมธอด +, -, *, /, % (MOD) และ static นับจำนวนเครื่อง",
+    aiPromptTask: "พิมพ์คำอธิบายโจทย์ร้านกาแฟใน AI แชทฟรี ให้เสนอ Class Diagram แบบ Mermaid.js สำหรับนำไปเขียนเป็นคลาส Modern JavaScript แล้วตรวจทานความถูกต้องด้วยตนเอง",
+    jsCode: `// === Modern JavaScript ===
 class CoffeeCup {
   static totalCupsSold = 0; // สมาชิกแบบ Static
 
@@ -372,8 +372,8 @@ console.log("ยอดแก้วสะสม:", CoffeeCup.totalCupsSold);`
       "ทดสอบย่อยครั้งที่ 2: การออกแบบคลาสและการห่อหุ้มข้อมูล (ห้ามใช้ AI)"
     ],
     labWorksheet: "ใบงานที่ 5 ส่วนที่ 2 (calculator.js): เก็บผลลัพธ์ล่าสุดใน #result แบบ Private ป้องกันการแก้ไขโดยตรง เขียน Getter/Setter ตรวจสอบข้อมูล ทดสอบด้วย calculator.test.js (7 เคส) และส่งโครงงานร่าง 1",
-    aiPromptTask: "คัดลอกคลาส JS (ES6+) ไปถาม AI แชทฟรีว่ามีช่องโหว่ด้าน Data Integrity ตรงไหน (เช่น ตัวแปรใดยังถูกแก้จากภายนอกได้แทนการใช้ #private field)",
-    jsCode: `// === JavaScript (ES6 / ES2022) ===
+    aiPromptTask: "คัดลอกคลาส Modern JS ไปถาม AI แชทฟรีว่ามีช่องโหว่ด้าน Data Integrity ตรงไหน (เช่น ตัวแปรใดยังถูกแก้จากภายนอกได้แทนการใช้ #private field)",
+    jsCode: `// === Modern JavaScript (ES2022) ===
 class UserProfile {
   #passwordHash; // private field ใน JS
 
@@ -428,12 +428,12 @@ class UserProfile {
     topics: [
       "สอบข้อเขียน/ปฏิบัติการในห้องแล็บ FMS504 (2 ชั่วโมง)",
       "วิเคราะห์โจทย์ธุรกิจ ออกแบบ Class Diagram",
-      "เขียนโปรแกรมด้วย JavaScript (ES6+) หรือ TypeScript บังคับใช้ Encapsulation และ Methods",
+      "เขียนโปรแกรมด้วย Modern JavaScript หรือ TypeScript บังคับใช้ Encapsulation และ Methods",
       "เขียน Unit Test ด้วย Vitest ให้ผ่านตามข้อกำหนดที่กำหนดให้"
     ],
     labWorksheet: "ข้อสอบกลางภาค: พัฒนาระบบคำนวณและประมวลผลคำสั่งซื้อสินค้าตาม Spec ที่กำหนด พร้อม Unit Test ตรวจสอบ 4 เคส",
     aiPromptTask: "ไม่อนุญาตให้ใช้เครื่องมือ AI ในช่วงการสอบกลางภาค",
-    jsCode: `// === แนวข้อสอบกลางภาค (JavaScript ES6+) ===
+    jsCode: `// === แนวข้อสอบกลางภาค (Modern JavaScript) ===
 class OrderItem {
   #price;
   #qty;
@@ -468,8 +468,8 @@ console.log(new OrderItem("เมาส์ไร้สาย", 450, 2).getSubtot
       "ข้อควรระวัง: Composition over Inheritance ในการออกแบบซอฟต์แวร์ยุคใหม่"
     ],
     labWorksheet: "ใบงานที่ 6 (Employee.js): สร้างคลาสแม่ Employee และคลาสลูก FullTimeEmployee, HourlyEmployee (Inheritance & super()) พร้อมคลาส DepartmentManager (Composition) และทดสอบใน Employee.test.js",
-    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายความแตกต่างระหว่าง is-a (Inheritance) กับ has-a (Composition) ใน JavaScript (ES6+) โดยยกตัวอย่างระบบร้านค้า E-Commerce",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายความแตกต่างระหว่าง is-a (Inheritance) กับ has-a (Composition) ใน Modern JavaScript โดยยกตัวอย่างระบบร้านค้า E-Commerce",
+    jsCode: `// === Modern JavaScript ===
 class Account {
   constructor(accountNo, balance) {
     this.accountNo = accountNo;
@@ -528,16 +528,16 @@ class SavingsAccount extends Account {
     clos: ["CLO1", "CLO2", "CLO3"],
     theoryHours: 2,
     labHours: 2,
-    summary: "เสาหลักที่ 3 ของ OOP: การพ้องรูป (Polymorphism) และ Method Overriding ใน JavaScript (ES6+) พร้อมเรียนรู้คีย์เวิร์ด override และ Abstract Class ใน TypeScript เป็นส่วนเสริม",
+    summary: "เสาหลักที่ 3 ของ OOP: การพ้องรูป (Polymorphism) และ Method Overriding ใน Modern JavaScript พร้อมเรียนรู้คีย์เวิร์ด override และ Abstract Class ใน TypeScript เป็นส่วนเสริม",
     topics: [
       "แนวคิด Polymorphism: อินเทอร์เฟซเดียว มีหลายพฤติกรรม",
-      "Method Overriding ใน JavaScript (ES6+) และคีย์เวิร์ด override ใน TypeScript",
+      "Method Overriding ใน Modern JavaScript และคีย์เวิร์ด override ใน TypeScript",
       "การจำลอง Abstract Method (JS) และ Abstract Class (TS)",
       "Dynamic Dispatch: การเรียกเมธอดผ่านออบเจกต์หลายชนิดในคอลเลกชันเดียว"
     ],
     labWorksheet: "ใบงานที่ 7 ส่วนที่ 1 (PaymentGateway.js): สร้างคลาสฐาน PaymentGateway และคลาสลูก PromptPayPayment, CreditCardPayment, TrueMoneyPayment ที่คำนวณค่าธรรมเนียมและชำระเงินต่างกัน",
-    aiPromptTask: "คัดลอกโค้ด Polymorphism (JS ES6+) ไปถาม AI แชทฟรีให้ช่วยตรวจหลัก OOP และการ Override เมธอด (ต่อยอดถามข้อควรระวังเมื่อใช้ TypeScript)",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "คัดลอกโค้ด Polymorphism (Modern JS) ไปถาม AI แชทฟรีให้ช่วยตรวจหลัก OOP และการ Override เมธอด (ต่อยอดถามข้อควรระวังเมื่อใช้ TypeScript)",
+    jsCode: `// === Modern JavaScript ===
 class NotificationSender {
   send(message) {
     throw new Error("ต้อง override เมธอด send()");
@@ -603,8 +603,8 @@ senders.forEach(s => {
       "การนำ Contract/Interface ไปใช้กำหนด Data Models และ API Response สู่ Web/Mobile"
     ],
     labWorksheet: "ใบงานที่ 7 ส่วนที่ 2 (PaymentGateway.js): พัฒนา CheckoutManager รับช่องทางชำระเงินแบบ Loose Coupling และทดสอบด้วย PaymentGateway.test.js (4 เคส)",
-    aiPromptTask: "พิมพ์ข้อกำหนดระบบคลังสินค้าใน AI แชทฟรีให้ช่วยออกแบบ Contract เมธอดสำหรับ Duck Typing ใน JavaScript (ES6+) และต่อยอดเทียบกับ Interface ใน TypeScript",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "พิมพ์ข้อกำหนดระบบคลังสินค้าใน AI แชทฟรีให้ช่วยออกแบบ Contract เมธอดสำหรับ Duck Typing ใน Modern JavaScript และต่อยอดเทียบกับ Interface ใน TypeScript",
+    jsCode: `// === Modern JavaScript ===
 // JS ไม่มี interface จึงต้องอาศัย Duck Typing
 class DatabaseService {
   constructor(logger) {
@@ -643,7 +643,7 @@ class DatabaseService {
     clos: ["CLO3", "CLO4"],
     theoryHours: 2,
     labHours: 2,
-    summary: "การจัดเก็บและค้นหาข้อมูลด้วย Collections (Map, Set) ใน JavaScript (ES6+), แนวคิด Repository สำหรับจัดการ Entity และส่วนเสริม Generics `<T>` ใน TypeScript พร้อมทดสอบย่อยครั้งที่ 3",
+    summary: "การจัดเก็บและค้นหาข้อมูลด้วย Collections (Map, Set) ใน Modern JavaScript, แนวคิด Repository สำหรับจัดการ Entity และส่วนเสริม Generics `<T>` ใน TypeScript พร้อมทดสอบย่อยครั้งที่ 3",
     topics: [
       "Collections ยุคใหม่: Map (Key-Value) และ Set (ข้อมูลไม่ซ้ำ) ใน JS/TS",
       "การสร้าง Reusable Repository ใน JS และ Generic Functions/Classes `<T>` ใน TS",
@@ -651,8 +651,8 @@ class DatabaseService {
       "ทดสอบย่อยครั้งที่ 3: Inheritance, Polymorphism และ Contract/Interface (ห้ามใช้ AI)"
     ],
     labWorksheet: "ใบงานที่ 8 ส่วนที่ 1 (GenericRepository.js): สร้างคลาส InMemoryRepository ด้วย Map (#items) รองรับ add, getById, getAll, delete(id) และทำ Quiz 3",
-    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายการใช้ Map/Set ใน JavaScript (ES6+) และแนวคิด Generics <T> (ส่วนต่อยอด TS) โดยเปรียบเทียบกับกล่องพัสดุที่ระบุประเภทของข้างในได้",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายการใช้ Map/Set ใน Modern JavaScript และแนวคิด Generics <T> (ส่วนต่อยอด TS) โดยเปรียบเทียบกับกล่องพัสดุที่ระบุประเภทของข้างในได้",
+    jsCode: `// === Modern JavaScript ===
 class DataStore {
   constructor() {
     this.items = new Map();
@@ -703,8 +703,8 @@ class DataStore<T extends Identifiable> {
       "ส่งความก้าวหน้าโครงงานครั้งที่ 2 (Core Classes + Unit Tests เสร็จสมบูรณ์)"
     ],
     labWorksheet: "ใบงานที่ 8 ส่วนที่ 2 (GenericRepository.js): สร้าง Custom Error Classes (ItemNotFoundError, DuplicateItemError) และเขียน Unit Test ดักจับใน GenericRepository.test.js (5 เคส) พร้อมส่งความก้าวหน้า 2",
-    aiPromptTask: "คัดลอกฟังก์ชัน JavaScript (ES6+) ที่มี if-else ซ้อนกันหลายชั้นไปถาม AI แชทฟรีให้ช่วยแนะนำการ Refactor ตามหลัก Clean Code แล้วรัน Vitest ตรวจว่าผลลัพธ์เหมือนเดิม",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "คัดลอกฟังก์ชัน Modern JavaScript ที่มี if-else ซ้อนกันหลายชั้นไปถาม AI แชทฟรีให้ช่วยแนะนำการ Refactor ตามหลัก Clean Code แล้วรัน Vitest ตรวจว่าผลลัพธ์เหมือนเดิม",
+    jsCode: `// === Modern JavaScript ===
 class InsufficientFundsError extends Error {
   constructor(message, currentBalance, requestedAmount) {
     super(message);
@@ -744,8 +744,8 @@ export class InsufficientFundsError extends Error {
       "เตรียมพร้อมข้อมูลและสถาปัตยกรรมเพื่อเชื่อมต่อกับ Database (Supabase)"
     ],
     labWorksheet: "ใบงานที่ 9 (posService.js): สร้าง Service Class PosService (#cart, addItem, removeItem, getCartItems, calculateTotal, clearCart) เชื่อมต่อหน้าเว็บ index.html/app.js และทดสอบ posService.test.js (4 เคส)",
-    aiPromptTask: "ถาม AI แชทฟรีในเบราว์เซอร์ให้แนะนำวิธีเขียน Service Class (JS ES6+) เชื่อมต่อระหว่าง DOM/UI กับ DataStore โดยไม่ผูกมัดสูตรคำนวณไว้ในไฟล์ HTML",
-    jsCode: `// === JavaScript (ES6) ===
+    aiPromptTask: "ถาม AI แชทฟรีในเบราว์เซอร์ให้แนะนำวิธีเขียน Service Class (Modern JS) เชื่อมต่อระหว่าง DOM/UI กับ DataStore โดยไม่ผูกมัดสูตรคำนวณไว้ในไฟล์ HTML",
+    jsCode: `// === Modern JavaScript ===
 // Service Layer ที่เรียกใช้ Model
 class CartService {
   constructor(cart) {
@@ -791,7 +791,7 @@ export class CartService implements ICartService {
     ],
     labWorksheet: "ใบงานที่ 10 (integrationCheck.js): จัดทำคู่มือ README.md สร้างฟังก์ชัน runPreDeliveryAudit ตรวจสอบความพร้อมโครงงาน ทำ Peer Review และส่ง AI Disclosure Log ฉบับสมบูรณ์",
     aiPromptTask: "คัดลอกโครงสร้างไฟล์ .js และคำสั่งรันไปให้ AI แชทฟรีช่วยร่าง Release Note และคู่มือติดตั้ง จากนั้นทดลองรันตามจริงทุกบรรทัดก่อนเผยแพร่บน GitHub",
-    jsCode: `// === JavaScript (ES6+) ===
+    jsCode: `// === Modern JavaScript ===
 // integrationCheck.js: ตรวจสอบความพร้อมก่อนส่งมอบ
 export function runPreDeliveryAudit(project) {
   const issues = [];

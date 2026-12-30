@@ -18,7 +18,7 @@ export const OOP_COMPARISONS: OOPTopicComparison[] = [
     category: "Foundation",
     conceptSummary: "คลาส (Class) คือแม่พิมพ์สำหรับสร้างออบเจกต์ มี Constructor ทำหน้าที่กำหนดค่าเริ่มต้นให้คุณลักษณะ (Properties)",
     whyTsBetter: "ใน TS เราต้องประกาศ Property และชนิดข้อมูลให้ชัดเจนล่วงหน้า ทำให้ VS Code แนะนำ Autocomplete ได้แม่นยำ และป้องกันการสะกดชื่อตัวแปรผิดตั้งแต่ตอนพิมพ์",
-    jsCode: `// === JavaScript (ES6) ===
+    jsCode: `// === Modern JavaScript ===
 class Product {
   // ไม่ต้องประกาศ properties ล่วงหน้า
   constructor(id, name, price) {
@@ -71,7 +71,7 @@ console.log(item.getDetails());
     category: "Core OOP",
     conceptSummary: "การป้องกันไม่ให้ภายนอกแก้ไขข้อมูลสำคัญได้โดยตรง และตรวจสอบความถูกต้องผ่าน Getter/Setter",
     whyTsBetter: "TS รองรับคีย์เวิร์ดมาตรฐาน OOP สากล เช่น `private`, `protected`, `public` และ `readonly` ทำให้โค้ดอ่านเข้าใจง่ายเหมือน Java/C# ทันที",
-    jsCode: `// === JavaScript (ES6 / ES2022) ===
+    jsCode: `// === Modern JavaScript (ES2022) ===
 class BankAccount {
   // ใน JS สมัยใหม่ต้องใช้เครื่องหมาย # นำหน้าเพื่อทำ private field
   #balance = 0;
@@ -133,7 +133,7 @@ const acc = new BankAccount("07-034", 1000);
     category: "Architecture",
     conceptSummary: "การกำหนดสัญญาระหว่างคลาส (Contract) ว่าคลาสใดๆ ที่นำอินเทอร์เฟซนี้ไปใช้ (implements) จะต้องมีเมธอดอะไรบ้าง",
     whyTsBetter: "ใน JavaScript ธรรมดาไม่มีแนวคิด Interface ในระดับภาษา ทำให้นักศึกษาไม่เห็นภาพการทำ Decoupling หรือ Dependency Inversion แต่ TS มี `interface` ที่สวยงามและเบากว่า Java",
-    jsCode: `// === JavaScript (ES6) ===
+    jsCode: `// === Modern JavaScript ===
 // JS ไม่มี keyword interface! ต้องใช้ Duck Typing หรืออาศัยความจำ
 // ว่าคลาสต้องมีฟังก์ชัน pay(amount)
 
@@ -200,7 +200,7 @@ function processOrder(payment: IPaymentProcessor, total: number): void {
     category: "Core OOP",
     conceptSummary: "การสร้างคลาสลูก (Subclass) ที่ดึงคุณสมบัติและเมธอดจากคลาสแม่ (Superclass) ผ่านคำสั่ง `extends` และ `super`",
     whyTsBetter: "การใช้ `extends` มีโครงสร้างคล้ายกัน แต่ TS ช่วยตรวจสอบว่า arguments ที่ส่งเข้า `super(...)` ถูกต้องตรงตาม Signature ของคลาสแม่หรือไม่",
-    jsCode: `// === JavaScript (ES6) ===
+    jsCode: `// === Modern JavaScript ===
 class Employee {
   constructor(name, baseSalary) {
     this.name = name;
@@ -264,7 +264,7 @@ class Manager extends Employee {
     category: "Advanced OOP",
     conceptSummary: "Polymorphism คือความสามารถในการมีหลายรูปแบบ โดยออบเจกต์ที่สืบทอดคลาสแม่เดียวกันสามารถตอบสนองต่อคำสั่งเดียวกันด้วยพฤติกรรมเฉพาะตัว",
     whyTsBetter: "TS มี `abstract class` แท้จริง ป้องกันไม่ให้ใครเผลอ `new AbstractClass()` ได้ และบังคับให้คลาสลูกต้อง implement เมธอด `abstract`",
-    jsCode: `// === JavaScript (ES6) ===
+    jsCode: `// === Modern JavaScript ===
 // JS ไม่มี abstract class แท้ ต้องใช้วิธี throw Error ใน constructor เอาเอง
 class Shape {
   constructor() {

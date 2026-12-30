@@ -37,7 +37,7 @@ export const COURSE_INFO = {
   officeHours: "ทุกวันพฤหัสบดี 09:00 - 11:00 น. (2 ชม./สัปดาห์)",
   room: "ห้องปฏิบัติการคอมพิวเตอร์ FMS504",
   targetGroup: "นักศึกษาชั้นปีที่ 2 ภาคการศึกษาปลาย",
-  primaryTech: "JavaScript (ES6+) & TypeScript, Node.js, Vitest",
+  primaryTech: "Modern JavaScript & TypeScript, Node.js, Vitest",
   nextCourseTech: "Web Apps (React/Vue + Hono) & Mobile (React Native)"
 };
 

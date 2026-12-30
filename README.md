@@ -9,12 +9,12 @@
 
 ## 🚀 ภาพรวมรายวิชาและการเปลี่ยนผ่าน (Modern OOP with JS & TS)
 
-รายวิชานี้ได้รับการยกระดับจากภาษาเชิงวัตถุดั้งเดิม มาสู่ **Modern JavaScript (ES6+) และ TypeScript (TS)** เพื่อสร้างสะพานเชื่อมต่อทักษะของนักศึกษาตลอด 4 ปีในหลักสูตร:
+รายวิชานี้ได้รับการยกระดับจากภาษาเชิงวัตถุดั้งเดิม มาสู่ **Modern JavaScript (ES2015–ES2026) และ TypeScript (TS)** เพื่อสร้างสะพานเชื่อมต่อทักษะของนักศึกษาตลอด 4 ปีในหลักสูตร:
 
 ```
 ปี 1: Python (Fundamental Programming & Problem Solving)
    ↓
-ปี 2: OOP ด้วย JavaScript (ES6) & TypeScript (Strict OOP, Design Patterns & TDD)
+ปี 2: OOP ด้วย Modern JavaScript & TypeScript (Strict OOP, Design Patterns & TDD)
    ↓
 ปี 3: Web Application Development (React/Vue + Hono/Node.js + Supabase)
    ↓

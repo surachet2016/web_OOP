@@ -29,7 +29,7 @@ export const CH8_SLIDES: ChapterSlides = {
         "ใน JavaScript เดิมเราใช้ Object Literal `{}` เป็น Dictionary แต่มีข้อจำกัด:",
         "• Key ของ Object เป็นได้แค่ string หรือ symbol เท่านั้น",
         "• ไม่มีฟังก์ชันตรวจสอบขนาด `.size` ในตัว",
-        "`Map` ใน JavaScript (ES6+) และ TypeScript:",
+        "`Map` ใน Modern JavaScript และ TypeScript:",
         "• รองรับ Key ทุกชนิด (รวมถึงออบเจกต์)",
         "• มีเมธอดประสิทธิภาพสูง: `.set(key, value)`, `.get(key)`, `.has(key)`, `.delete(key)`, `.clear()`",
         "• มี Property `.size` บอกจำนวนข้อมูลได้ทันที"
@@ -93,7 +93,7 @@ function checkAccess(role: string): boolean {
         "TypeScript จะจำว่าคุณส่งชนิดข้อมูลใดเข้ามา และส่งมอบผลลัพธ์ที่เป็นชนิดข้อมูลนั้นกลับคืนให้อย่างแม่นยำ"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): ฟังก์ชันอเนกประสงค์ ใช้ได้กับอาเรย์ทุกชนิดข้อมูล
+      jsCode: `// Modern JS: ฟังก์ชันอเนกประสงค์ ใช้ได้กับอาเรย์ทุกชนิดข้อมูล
 function getFirst(items) {
   if (!Array.isArray(items) || items.length === 0) return undefined;
   return items[0];
@@ -119,7 +119,7 @@ const str = getFirst<string>(["ก", "ข", "ค"]); // คืนค่า strin
         "ตัวอย่าง: คลาส `DataStore<T>` ที่ทำหน้าที่เป็นคลังจัดเก็บข้อมูลในหน่วยความจำ"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): คลาส DataStore ห่อหุ้มข้อมูลด้วย Private Field (#items)
+      jsCode: `// Modern JS: คลาส DataStore ห่อหุ้มข้อมูลด้วย Private Field (#items)
 class DataStore {
   #items = [];
 
@@ -161,7 +161,7 @@ const productStore = new DataStore<Product>();
         "ตัวอย่าง: จำกัดว่า T ต้องเป็นออบเจกต์ที่มี property `id: string` เท่านั้น เพื่อให้สามารถเขียนเมธอดค้นหาตาม id ได้"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): ตรวจสอบเงื่อนไข .id ตอน Runtime ก่อนบันทึก
+      jsCode: `// Modern JS: ตรวจสอบเงื่อนไข .id ตอน Runtime ก่อนบันทึก
 class Repository {
   #data = new Map();
 
@@ -243,7 +243,7 @@ export class InsufficientFundsError extends Error {
         "ตัวอย่างการดักจับข้อผิดพลาดในระบบบัญชีธนาคาร"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): ดักจับ Error เฉพาะทางด้วย instanceof
+      jsCode: `// Modern JS: ดักจับ Error เฉพาะทางด้วย instanceof
 try {
   account.withdraw(50000);
 } catch (err) {
@@ -314,7 +314,7 @@ describe("Exception Test (TypeScript)", () => {
       bullets: [
         "กำหนดส่ง: สัปดาห์ที่ 13 (น้ำหนัก 3% ของโครงงาน)",
         "สิ่งที่ต้องส่งมอบบน GitHub:",
-        "1. คลาสหลักทั้งหมดของโครงงานที่เขียนด้วย JavaScript (ES6+) / TypeScript เสร็จสมบูรณ์",
+        "1. คลาสหลักทั้งหมดของโครงงานที่เขียนด้วย Modern JavaScript / TypeScript เสร็จสมบูรณ์",
         "2. มีการประยุกต์ใช้ Encapsulation, Inheritance, Interface และ Generics อย่างถูกต้อง",
         "3. มีการดักจับข้อผิดพลาดด้วย Custom Exception Classes",
         "4. มีชุดทดสอบ Unit Test (Vitest) ครอบคลุมการทำงานหลักทั้งหมด และรันผ่าน 100%"

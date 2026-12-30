@@ -48,7 +48,7 @@ export const CH5_SLIDES: ChapterSlides = {
         "4. คีย์เวิร์ด `this`: ตัวแทนชี้ไปยังออบเจกต์ตัวปัจจุบันที่กำลังถูกเรียกใช้งาน"
       ],
       hasCode: true,
-      jsCode: `// === JavaScript (ES6) ===
+      jsCode: `// === Modern JavaScript ===
 class Product {
   constructor(id, name, price) {
     this.id = id;
@@ -77,14 +77,14 @@ class Product {
     },
     {
       id: 4,
-      title: "การประกาศ Properties: JavaScript (ES6+) vs Parameter Properties ใน TypeScript",
+      title: "การประกาศ Properties: Modern JavaScript vs Parameter Properties ใน TypeScript",
       bullets: [
-        "ใน JavaScript (ES6+): กำหนด Property ด้วย `this.x = x` ภายใน `constructor` อย่างตรงไปตรงมา",
+        "ใน Modern JavaScript: กำหนด Property ด้วย `this.x = x` ภายใน `constructor` อย่างตรงไปตรงมา",
         "ต่อยอดใน TypeScript (Parameter Properties): เพียงใส่ `public`, `private` หรือ `readonly` หน้าพารามิเตอร์ใน constructor",
         "TypeScript จะสร้างฟิลด์ + กำหนด Type + ผูก `this.x = x` ให้ทันทีในบรรทัดเดียว ลดโอกาสลืมกำหนดค่า"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): กำหนดฟิลด์ใน constructor ชัดเจน
+      jsCode: `// Modern JavaScript: กำหนดฟิลด์ใน constructor ชัดเจน
 class User {
   #age;
   constructor(id, email, age) {
@@ -215,7 +215,7 @@ class Employee {
         "ตัวอย่างการใช้งาน: เก็บค่านับจำนวนออบเจกต์ที่ถูกสร้างขึ้นทั้งหมด, หรือสร้าง Factory / Helper Methods"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+)
+      jsCode: `// Modern JavaScript
 class Order {
   static totalOrders = 0;
 
@@ -272,7 +272,7 @@ class Order {
       id: 11,
       title: "การแปลง UML Class Diagram สู่โค้ด JavaScript (และ TypeScript)",
       bullets: [
-        "เมื่อเห็นแผนภาพ UML สามารถแปลงเป็นโค้ด JavaScript (ES6+/ES2022) และ TypeScript ได้ตรงไปตรงมา:",
+        "เมื่อเห็นแผนภาพ UML สามารถแปลงเป็นโค้ด Modern JavaScript (ES2022) และ TypeScript ได้ตรงไปตรงมา:",
         "1. `-` (`private`) -> ใช้ `#` ใน JavaScript (หรือ `private` ใน TypeScript)",
         "2. `+` (`public`) -> เมธอด/พร็อพเพอร์ตี้ปกติใน JavaScript (หรือ `public` ใน TypeScript)",
         "3. ชนิดข้อมูลหลังเครื่องหมาย `:` นำไปใช้ตรวจสอบค่าใน JS และเขียน Type Annotation ใน TS"
@@ -391,7 +391,7 @@ describe("BankAccount Test (TypeScript)", () => {
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 7 ในห้องปฏิบัติการ FMS504 (20 นาที)",
         "หัวข้อที่ออกสอบ:",
-        "• การเขียน Class, Constructor และเมธอดใน JavaScript (ES6+)",
+        "• การเขียน Class, Constructor และเมธอดใน Modern JavaScript",
         "• การบังคับใช้ Encapsulation ด้วย `#private` และการเขียน Getter/Setter ตรวจสอบค่า",
         "• การอ่านแผนภาพ UML แล้วเขียนโค้ดตามที่กำหนดให้ถูกต้อง",
         "กติกา: สอบเดี่ยว ปิดการใช้ AI ทุกชนิด"
@@ -402,7 +402,7 @@ describe("BankAccount Test (TypeScript)", () => {
       title: "เตรียมตัวสอบกลางภาค (Midterm Exam - 20%)",
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 8 ในห้องแล็บ FMS504 (ระยะเวลา 2 ชั่วโมงเต็ม)",
-        "ขอบเขตเนื้อหา: บทที่ 1 ถึง บทที่ 5 (JS ES6+ / OOP, Validation, Arrays, Unit Testing, และ Class Design)",
+        "ขอบเขตเนื้อหา: บทที่ 1 ถึง บทที่ 5 (Modern JS / OOP, Validation, Arrays, Unit Testing, และ Class Design)",
         "รูปแบบข้อสอบ: สอบปฏิบัติการเขียนโปรแกรมบนเครื่องคอมพิวเตอร์ตามโจทย์สเปกระบบธุรกิจ",
         "เกณฑ์การให้คะแนน: โค้ดรันผ่าน, ออกแบบคลาสถูกต้อง, มีการห่อหุ้มข้อมูล, และชุดทดสอบ Vitest รันผ่านครบถ้วน"
       ]

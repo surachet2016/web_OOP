@@ -37,7 +37,7 @@ export const CH4_SLIDES: ChapterSlides = {
         "• `modulo(a, b)` (% MOD): คืนค่าเศษจากการหาร `a % b` (ต้องดัก Error ถ้า `b === 0`)"
       ],
       hasCode: true,
-      jsCode: `// Calculator.js (JavaScript ES6)
+      jsCode: `// Calculator.js (Modern JavaScript)
 class Calculator {
   add(a, b) {
     return a + b;

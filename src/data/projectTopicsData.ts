@@ -230,7 +230,7 @@ export const REFERENCE_PROTOTYPE_PROJECT: ReferenceProject = {
       fileName: "src/models/MenuItem.ts",
       role: "Domain Models (Abstraction, Inheritance & Polymorphism)",
       explanation: "คลาสแม่ MenuItem เป็น Abstract Class และมีคลาสลูก Beverage กับ Bakery ที่ override การคำนวณราคาตามขนาดแก้วและบริการเสริม",
-      jsCode: `// === JavaScript (ES6) ===
+      jsCode: `// === Modern JavaScript ===
 class MenuItem {
   constructor(id, name, basePrice) {
     if (new.target === MenuItem) throw new Error("MenuItem เป็น Abstract Class");

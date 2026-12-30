@@ -25,7 +25,7 @@ export const CodeComparisonTabs: React.FC = () => {
             <span>Interactive Code Tab View (JS vs TS)</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            เปรียบเทียบแนวคิด OOP: JavaScript (ES6) vs TypeScript
+            เปรียบเทียบแนวคิด OOP: Modern JavaScript vs TypeScript
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-400 leading-relaxed">
             เลือกหัวข้อ OOP ที่ต้องการเรียนรู้ และสลับแท็บเพื่อดูความเหมือน-ความต่าง ช่วยให้อาจารย์และนักศึกษาเข้าใจได้ทันทีโดยไม่ต้องจำภาษาใหม่ทั้งหมด
@@ -80,7 +80,7 @@ export const CodeComparisonTabs: React.FC = () => {
                 }`}
               >
                 <span className="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
-                <span>JavaScript (ES6) ⭐</span>
+                <span>Modern JavaScript ⭐</span>
               </button>
 
               <button
@@ -127,7 +127,7 @@ export const CodeComparisonTabs: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/50">
                     <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-                      JavaScript (ES6)
+                      Modern JavaScript
                     </span>
                     <button
                       onClick={() => handleCopy(currentTopic.jsCode)}
@@ -170,7 +170,7 @@ export const CodeComparisonTabs: React.FC = () => {
                     <span className={`px-2 py-0.5 rounded font-bold ${
                       activeTab === 'js' ? 'bg-amber-500/20 text-amber-400' : 'bg-blue-500/20 text-blue-400'
                     }`}>
-                      {activeTab === 'js' ? 'JavaScript (ES6)' : 'TypeScript (Strict OOP)'}
+                      {activeTab === 'js' ? 'Modern JavaScript' : 'TypeScript (Strict OOP)'}
                     </span>
                     <span className="text-slate-500">
                       {activeTab === 'js' ? 'ไฟล์: sample.js' : 'ไฟล์: sample.ts'}

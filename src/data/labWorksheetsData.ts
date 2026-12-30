@@ -27,27 +27,27 @@ export const LAB_WORKSHEETS: LabWorksheetItem[] = [
   {
     labNumber: 1,
     chapterNumber: 1,
-    titleTh: "ใบงานที่ 1: การติดตั้งสภาพแวดล้อม และโปรแกรมแรกด้วย JavaScript (ES6+)",
-    titleEn: "Lab 1: Environment Setup, Hello World with Node.js (ES6+) & Git/AI Ethics",
+    titleTh: "ใบงานที่ 1: การติดตั้งสภาพแวดล้อม และโปรแกรมแรกด้วย Modern JavaScript",
+    titleEn: "Lab 1: Environment Setup, Hello World with Node.js (Modern JavaScript) & Git/AI Ethics",
     week: "สัปดาห์ที่ 1",
     durationHours: 2,
     clos: ["CLO1", "CLO6"],
     objective: [
-      "สามารถติดตั้งและตรวจสอบการทำงานของ Node.js (v20+ LTS) และ VS Code ได้",
-      "สามารถรันไฟล์ JavaScript (ES6+) ด้วยคำสั่ง `node profile.js` และตั้งค่า ES Module ได้ถูกต้อง",
+      "สามารถติดตั้งและตรวจสอบการทำงานของ Node.js (v24+ LTS) และ VS Code ได้",
+      "สามารถรันไฟล์ Modern JavaScript ด้วยคำสั่ง `node profile.js` และตั้งค่า ES Module ได้ถูกต้อง",
       "สามารถสร้าง Git Repository บน GitHub สำหรับเก็บงานตลอดภาคการศึกษา",
       "สามารถกรอกและบันทึกตารางการใช้ AI (AI Disclosure Log) ได้ถูกต้องตามจริยธรรม"
     ],
-    scenario: "บริษัท MIT Solutions ต้องการให้นักศึกษาเตรียมสภาพแวดล้อมการพัฒนา และเขียนสคริปต์แรกด้วย JavaScript (ES6+) สำหรับแสดงข้อมูลโปรไฟล์นักศึกษา พร้อมทดสอบอัตโนมัติและบันทึกการส่งงานผ่าน Git",
+    scenario: "บริษัท MIT Solutions ต้องการให้นักศึกษาเตรียมสภาพแวดล้อมการพัฒนา และเขียนสคริปต์แรกด้วย Modern JavaScript สำหรับแสดงข้อมูลโปรไฟล์นักศึกษา พร้อมทดสอบอัตโนมัติและบันทึกการส่งงานผ่าน Git",
     instructions: [
-      "1. เปิด Terminal ใน VS Code ตรวจสอบเวอร์ชัน Node.js ด้วยคำสั่ง `node -v` (ต้องเป็น v20 ขึ้นไป)",
+      "1. เปิด Terminal ใน VS Code ตรวจสอบเวอร์ชัน Node.js ด้วยคำสั่ง `node -v` (ต้องเป็น v24 ขึ้นไป)",
       "2. สร้างโฟลเดอร์ `mkdir oop-lab-01 && cd oop-lab-01` แล้วรัน `npm init -y`, `npm pkg set type=module`, `npm install -D vitest` (หากต่อยอด TypeScript ให้เพิ่ม `typescript tsx`)",
       "3. สร้างไฟล์ `profile.js` (เป็นหลัก — หรือต่อยอด `profile.ts` ในแท็บ TS) ตามโค้ดเริ่มต้น",
       "4. ทดลองรันด้วยคำสั่ง `node profile.js` (หรือ `npx tsx profile.ts`) และสังเกตผลลัพธ์ในคอนโซล",
       "5. สร้างไฟล์ `profile.test.js` ตามชุดทดสอบด้านล่าง แล้วรัน `npx vitest run` ให้ผ่านทั้งหมด",
       "6. ใช้คำสั่ง `git init`, `git add .`, `git commit -m 'Initial Lab 01'` แล้ว Push ขึ้น GitHub พร้อมแนบ AI Disclosure Log ฉบับแรกใน `README.md`"
     ],
-    starterCodeJs: `// === JavaScript (ES6+) - profile.js ===
+    starterCodeJs: `// === Modern JavaScript - profile.js ===
 export const studentProfile = {
   studentId: "66010001",
   name: "สมชาย ใจดี",
@@ -61,7 +61,7 @@ export const studentProfile = {
 
 // ทดสอบรันบน Terminal: node profile.js
 if (!process.env.VITEST) {
-  console.log("=== ข้อมูลนักศึกษา (JavaScript ES6+) ===");
+  console.log("=== ข้อมูลนักศึกษา (Modern JavaScript) ===");
   console.log(studentProfile.displayInfo());
   // ผลลัพธ์ที่คาดหวัง: [66010001] สมชาย ใจดี - เทคโนโลยีดิจิทัลเพื่อธุรกิจ (ปี 2)
 }`,
@@ -116,7 +116,7 @@ describe("Lab 1: Profile Test", () => {
     ],
     rubrics: [
       { criterion: "ความถูกต้องของการตั้งค่า Node.js ES Module และรันสำเร็จ", points: 4, description: "รัน `node profile.js` และ `npx vitest run` ผ่านโดยไม่มี Error" },
-      { criterion: "โครงสร้าง Object และ Method ใน JavaScript (ES6+)", points: 3, description: "มี Property และ displayInfo() ครบถ้วนตามโจทย์" },
+      { criterion: "โครงสร้าง Object และ Method ใน Modern JavaScript", points: 3, description: "มี Property และ displayInfo() ครบถ้วนตามโจทย์" },
       { criterion: "การจัดเก็บและส่งงานผ่าน Git/GitHub", points: 2, description: "มี commit history ชัดเจนและ push สำเร็จ" },
       { criterion: "ความสมบูรณ์ของ AI Disclosure Log", points: 1, description: "บันทึกการใช้ AI อย่างโปร่งใส" }
     ]
@@ -130,7 +130,7 @@ describe("Lab 1: Profile Test", () => {
     durationHours: 2,
     clos: ["CLO1", "CLO3", "CLO4"],
     objective: [
-      "สามารถเขียนฟังก์ชันคำนวณด้วย JavaScript (ES6+) พร้อม Default Values และ Nullish Coalescing (`??`) ได้",
+      "สามารถเขียนฟังก์ชันคำนวณด้วย Modern JavaScript พร้อม Default Values และ Nullish Coalescing (`??`) ได้",
       "สามารถเขียนเงื่อนไข Defensive Data Validation ป้องกันราคาติดลบ จำนวนศูนย์ ส่วนลดเกิน 100% หรือช่องทางชำระเงินผิดได้",
       "สามารถใช้ Optional Chaining (`?.`) ป้องกันข้อผิดพลาดจากข้อมูลที่ไม่สมบูรณ์ได้",
       "สามารถต่อยอดกำกับชนิดข้อมูลด้วย Interface และ Union Types ใน TypeScript ได้"
@@ -144,7 +144,7 @@ describe("Lab 1: Profile Test", () => {
       "5. รันทดสอบด้วย `node orderCalculator.js` และเขียนไฟล์ `orderCalculator.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
       "6. สัปดาห์ที่ 3: เตรียมตัวสอบ Quiz 1 เดี่ยวในห้องแล็บ (ห้ามใช้ AI)"
     ],
-    starterCodeJs: `// orderCalculator.js (JavaScript ES6+)
+    starterCodeJs: `// orderCalculator.js (Modern JavaScript)
 export const VALID_PAYMENT_TYPES = ["CASH", "PROMPTPAY", "CREDIT_CARD"];
 
 export function calculateOrder(order) {
@@ -309,7 +309,7 @@ describe("Lab 2: Order Calculator Tests", () => {
     durationHours: 2,
     clos: ["CLO1", "CLO3", "CLO4"],
     objective: [
-      "สามารถสร้างและจัดการ Arrays ของออบเจกต์ทางธุรกิจใน JavaScript (ES6+) ได้",
+      "สามารถสร้างและจัดการ Arrays ของออบเจกต์ทางธุรกิจใน Modern JavaScript ได้",
       "สามารถประยุกต์ใช้ `.filter()`, `.map()`, และ `.reduce()` แก้ปัญหาทางธุรกิจอย่างเป็นขั้นตอนได้",
       "เข้าใจหลักการ Immutability และสามารถยืนยันได้ว่าอาร์เรย์ต้นฉบับไม่ถูกแก้ไขในหน่วยความจำ"
     ],
@@ -323,7 +323,7 @@ describe("Lab 2: Order Calculator Tests", () => {
       "6. รันทดสอบผลลัพธ์บน Terminal ด้วยคำสั่ง `node salesAnalytics.js` (หรือ `npx tsx salesAnalytics.ts`) และตรวจว่ายอดรวมก่อน VAT = 12000, VAT 7% = 840, ยอดสุทธิ = 12840 บาท",
       "7. สร้างไฟล์ `salesAnalytics.test.js` จากชุดทดสอบด้านล่าง แล้วรัน `npx vitest run` ให้ผ่านครบทั้ง 5 กรณีทดสอบ (รวมถึงเคสตรวจสอบ Immutability)"
     ],
-    starterCodeJs: `// salesAnalytics.js (JavaScript ES6+)
+    starterCodeJs: `// salesAnalytics.js (Modern JavaScript)
 export const salesData = [
   { id: "S1", name: "จอมอนิเตอร์ 27 นิ้ว", category: "IT", price: 4500, quantity: 2 },
   { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, quantity: 50 },
@@ -523,7 +523,7 @@ describe("Lab 3: Sales Analytics Tests", () => {
     ],
     scenario: "นักศึกษาต้องพัฒนาคลาส `Calculator` สำหรับเครื่องคิดเลขอย่างง่ายที่รองรับ 5 การดำเนินการพื้นฐาน ได้แก่ บวก (+), ลบ (-), คูณ (*), หาร (/), และหารเอาเศษ (% MOD) พร้อมเขียนชุดทดสอบอัตโนมัติด้วย Vitest เพื่อยืนยันว่าทุกเมธอดทำงานถูกต้องและดัก Error กรณีตัวหารเป็น 0 ได้สมบูรณ์",
     instructions: [
-      "1. เตรียมโฟลเดอร์และติดตั้งเครื่องมือ: เปิด Terminal รัน `mkdir oop-lab-04 && cd oop-lab-04` จากนั้นรัน `npm init -y`, `npm pkg set type=module` (ให้ Node.js รองรับ ES6 import/export) และ `npm install -D vitest` (หากต่อยอด TypeScript ให้เพิ่ม `typescript tsx`)",
+      "1. เตรียมโฟลเดอร์และติดตั้งเครื่องมือ: เปิด Terminal รัน `mkdir oop-lab-04 && cd oop-lab-04` จากนั้นรัน `npm init -y`, `npm pkg set type=module` (ให้ Node.js รองรับ ES Module (import/export)) และ `npm install -D vitest` (หากต่อยอด TypeScript ให้เพิ่ม `typescript tsx`)",
       "2. สร้างไฟล์ `calculator.js` (เป็นหลัก — หรือต่อยอด `calculator.ts`) และศึกษาตัวอย่างเมธอด `add(a, b)`, `subtract(a, b)` และ `multiply(a, b)`",
       "3. เติมโค้ดส่วน `// TODO 1` ในเมธอด `divide(a, b)` (/) โดยถ้า `b === 0` ให้โยน `new Error(\"ห้ามหารด้วย 0\")` ก่อนคืนค่า `a / b`",
       "4. เติมโค้ดส่วน `// TODO 2` ในเมธอด `modulo(a, b)` (% MOD) โดยถ้า `b === 0` ให้โยน `new Error(\"ห้ามหารเอาเศษ (MOD) ด้วย 0\")` ก่อนคืนค่า `a % b`",
@@ -683,7 +683,7 @@ describe("Lab 4: Simple Calculator (+, -, *, /, % MOD)", () => {
     durationHours: 2,
     clos: ["CLO1", "CLO2", "CLO3", "CLO5", "CLO6"],
     objective: [
-      "สามารถต่อยอดคลาส `Calculator` จากใบงานที่ 4 ให้จำผลลัพธ์ล่าสุดไว้ใน Private Field (`#result`) ด้วย JavaScript (ES6+/ES2022) ได้",
+      "สามารถต่อยอดคลาส `Calculator` จากใบงานที่ 4 ให้จำผลลัพธ์ล่าสุดไว้ใน Private Field (`#result`) ด้วย Modern JavaScript (ES2022) ได้",
       "สามารถเขียน Getter และ Setter เพื่อควบคุมการอ่านและแก้ไขข้อมูล (Encapsulation) ได้",
       "สามารถใช้ Constructor กำหนดค่าเริ่มต้น และใช้ `static` นับจำนวนออบเจกต์ที่สร้างได้",
       "สามารถแปลงแผนภาพ UML Class Diagram เป็นโค้ด JavaScript และต่อยอด TypeScript (`private`) ได้",
@@ -947,7 +947,7 @@ describe("Lab 5: Calculator Encapsulation (#private, Getter/Setter, static)", ()
     durationHours: 2,
     clos: ["CLO2", "CLO3", "CLO4"],
     objective: [
-      "สามารถสร้างคลาสแม่และคลาสลูกใน JavaScript (ES6+) ผ่านคำสั่ง `extends` และ `super()` ได้",
+      "สามารถสร้างคลาสแม่และคลาสลูกใน Modern JavaScript ผ่านคำสั่ง `extends` และ `super()` ได้",
       "สามารถทำ Method Overriding (และใช้คีย์เวิร์ด `override` กับ `protected` เมื่อต่อยอดสู่ TypeScript) ได้",
       "เข้าใจการคำนวณแบบ Polymorphic Array (`employees.reduce(...)`) ระหว่างคลาสลูกหลายชนิด",
       "เข้าใจความแตกต่างระหว่างความสัมพันธ์แบบ is-a และ has-a"
@@ -961,7 +961,7 @@ describe("Lab 5: Calculator Encapsulation (#private, Getter/Setter, static)", ()
       "5. สร้างคลาสลูก `HourlyEmployee` สืบทอดจาก `Employee` รับ `hourlyRate`, `hoursWorked` (ตรวจสอบห้ามติดลบ) และ override เมธอด `calculatePay()`",
       "6. รันทดสอบด้วย `node Employee.js` และเขียน `Employee.test.js` รัน `npx vitest run` ให้ผ่านครบทั้ง 4 เคส"
     ],
-    starterCodeJs: `// Employee.js (JavaScript ES6+ Inheritance)
+    starterCodeJs: `// Employee.js (Modern JavaScript Inheritance)
 export class Employee {
   constructor(id, name, baseSalary) {
     if (baseSalary < 0) throw new Error("เงินเดือนฐานต้องไม่ติดลบ");
@@ -1098,7 +1098,7 @@ describe("Lab 6: Inheritance & Method Overriding Tests", () => {
     expect(totalPayroll).toBe(29000);
   });
 });`,
-    aiPromptChallenge: "ให้ AI เสนอวิธีขยายระบบโดยเพิ่มคลาส `CommissionEmployee` (พนักงานขายได้ค่าคอมมิชชั่นตามยอดขาย) ด้วย JavaScript ES6 จากนั้นตรวจดูว่าละเมิดหลัก Liskov Substitution Principle หรือไม่",
+    aiPromptChallenge: "ให้ AI เสนอวิธีขยายระบบโดยเพิ่มคลาส `CommissionEmployee` (พนักงานขายได้ค่าคอมมิชชั่นตามยอดขาย) ด้วย Modern JavaScript จากนั้นตรวจดูว่าละเมิดหลัก Liskov Substitution Principle หรือไม่",
     submissionRequirements: [
       "ไฟล์ `Employee.js` และ `Employee.test.js` (สามารถต่อยอด `Employee.ts` ได้)",
       "แผนภาพ Class Diagram แสดงความสัมพันธ์ Inheritance (`Employee` -> `FullTimeEmployee`, `HourlyEmployee`)",
@@ -1120,7 +1120,7 @@ describe("Lab 6: Inheritance & Method Overriding Tests", () => {
     durationHours: 2,
     clos: ["CLO1", "CLO2", "CLO3", "CLO4"],
     objective: [
-      "สามารถออกแบบคลาสฐาน/สัญญาเมธอดกลาง (`pay`, `getReceipt`) และทำ Polymorphism ใน JavaScript (ES6+) โดยไม่ต้องใช้ `if-else` ได้",
+      "สามารถออกแบบคลาสฐาน/สัญญาเมธอดกลาง (`pay`, `getReceipt`) และทำ Polymorphism ใน Modern JavaScript โดยไม่ต้องใช้ `if-else` ได้",
       "สามารถต่อยอดการกำหนดสัญญาด้วย `interface` และ `implements` ใน TypeScript ได้",
       "เข้าใจแนวคิด Loose Coupling / Dependency Injection ผ่านคลาส `CheckoutManager`"
     ],
@@ -1133,7 +1133,7 @@ describe("Lab 6: Inheritance & Method Overriding Tests", () => {
       "5. รันทดสอบด้วย `node PaymentGateway.js` และเขียนไฟล์ `PaymentGateway.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
       "6. สัปดาห์ที่ 12: เตรียมตัวสอบย่อย Quiz 3 (ห้ามใช้ AI)"
     ],
-    starterCodeJs: `// PaymentGateway.js (JavaScript ES6+ Polymorphism / Duck Typing)
+    starterCodeJs: `// PaymentGateway.js (Modern JavaScript Polymorphism / Duck Typing)
 export class PromptPayPayment {
   constructor(phoneNumber) {
     this.phoneNumber = phoneNumber;
@@ -1342,7 +1342,7 @@ describe("Lab 7: Polymorphism & Payment Gateway Tests", () => {
       "5. รันทดสอบด้วย `node GenericRepository.js` และสร้างไฟล์ `GenericRepository.test.js` รัน `npx vitest run` ให้ผ่านครบ 5 เคส",
       "6. สัปดาห์ที่ 13: ส่งความก้าวหน้าโครงงานครั้งที่ 2 (Core Classes + Tests) บน GitHub"
     ],
-    starterCodeJs: `// GenericRepository.js (JavaScript ES6+ Map & Custom Exceptions)
+    starterCodeJs: `// GenericRepository.js (Modern JavaScript Map & Custom Exceptions)
 export class ItemNotFoundError extends Error {
   constructor(id) {
     super(\`ไม่พบข้อมูลรหัส: \${id} ในระบบ\`);
@@ -1536,7 +1536,7 @@ describe("Lab 8: Repository & Custom Exceptions Tests", () => {
       "4. สร้างไฟล์ `index.html` และ `app.js` ใช้ `<script type=\"module\" src=\"./app.js\"></script>` เพื่อดึง DOM Elements (`document.getElementById`) ผูกกับ `new PosService()`",
       "5. ทดลองเปิดหน้าเว็บผ่าน Live Server หรือ `npx vite` แล้วกดเพิ่ม/ลบสินค้า และคำนวณยอดเงินสุทธิบนเบราว์เซอร์จริง"
     ],
-    starterCodeJs: `// posService.js (JavaScript ES6+ Service Layer - แยกจาก UI 100%)
+    starterCodeJs: `// posService.js (Modern JavaScript Service Layer - แยกจาก UI 100%)
 export class PosService {
   #cart = new Map();
 
@@ -1718,7 +1718,7 @@ describe("Lab 9: POS Service Logic Tests (Isolated from UI)", () => {
       "5. นำเสนอผลงานหน้าห้องแล็บ FMS504 กลุ่มละ 5-7 นาที พร้อมตอบคำถามปากเปล่า (ห้ามใช้ AI)",
       "6. ส่งมอบ Repository ฉบับสมบูรณ์พร้อมใบประเมิน Peer Code Review และ AI Disclosure Log"
     ],
-    starterCodeJs: `// integrationCheck.js (JavaScript ES6+ Pre-delivery Audit)
+    starterCodeJs: `// integrationCheck.js (Modern JavaScript Pre-delivery Audit)
 export function runPreDeliveryAudit({
   lintPassed,
   unitTestsPassed,

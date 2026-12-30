@@ -426,7 +426,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
                             : 'text-slate-400 hover:text-amber-400'
                         }`}
                       >
-                        JavaScript (ES6) ⭐
+                        Modern JavaScript ⭐
                       </button>
                       <button
                         onClick={() => setCodeTab('ts')}

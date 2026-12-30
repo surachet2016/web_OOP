@@ -19,8 +19,8 @@ export const ProjectAndAIEthics: React.FC = () => {
 
 | ว/ด/ป | เครื่องมือ AI แชทฟรีที่ใช้ | Prompt / คำสั่งที่ป้อนให้ AI | โค้ดหรือคำแนะนำที่ AI เสนอ | การตรวจสอบและแก้ไขด้วยตนเอง (Human Verification) |
 | :---: | :--- | :--- | :--- | :--- |
-| 15/01/69 | Google Gemini (Free) | "ช่วยอธิบายวิธีดักค่า price ติดลบและ paymentType ผิดใน calculateOrder ด้วย JavaScript ES6+" | เสนอใช้ Guard Clauses และ Array.includes() เช็กช่องทางชำระเงิน | นำมาเขียนใน \`orderCalculator.js\` เพิ่มเช็ก \`!Number.isFinite(price)\` และรัน \`npx vitest run\` ผ่านครบ 4 เคส |
-| 22/01/69 | ChatGPT (Free) | "ช่วยเสนอ Edge Cases สำหรับทดสอบคลาส Calculator ที่ใช้ #result ใน JavaScript ES6+" | เสนอเคสหารด้วย 0, MOD ด้วย 0 แล้วผลลัพธ์เดิมต้องไม่เปลี่ยน และชื่อเจ้าของเครื่องว่างเปล่า | นำเคสที่ AI เสนอมาเขียนใน \`calculator.test.js\` และทดสอบรันผ่านครบ 7 เคส |
+| 15/01/69 | Google Gemini (Free) | "ช่วยอธิบายวิธีดักค่า price ติดลบและ paymentType ผิดใน calculateOrder ด้วย Modern JavaScript" | เสนอใช้ Guard Clauses และ Array.includes() เช็กช่องทางชำระเงิน | นำมาเขียนใน \`orderCalculator.js\` เพิ่มเช็ก \`!Number.isFinite(price)\` และรัน \`npx vitest run\` ผ่านครบ 4 เคส |
+| 22/01/69 | ChatGPT (Free) | "ช่วยเสนอ Edge Cases สำหรับทดสอบคลาส Calculator ที่ใช้ #result ใน Modern JavaScript" | เสนอเคสหารด้วย 0, MOD ด้วย 0 แล้วผลลัพธ์เดิมต้องไม่เปลี่ยน และชื่อเจ้าของเครื่องว่างเปล่า | นำเคสที่ AI เสนอมาเขียนใน \`calculator.test.js\` และทดสอบรันผ่านครบ 7 เคส |
 
 **คำรับรองของนักศึกษา:**  
 ข้าพเจ้าขอรับรองว่าได้ตรวจสอบ ทำความเข้าใจ และทดสอบความถูกต้องของโค้ดทุกส่วนด้วยตนเอง และเปิดเผยการใช้ AI ตามความเป็นจริง`;
@@ -206,7 +206,7 @@ export const ProjectAndAIEthics: React.FC = () => {
                     prototypeCodeLang === 'js' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  JavaScript (ES6) ⭐
+                  Modern JavaScript ⭐
                 </button>
                 <button
                   onClick={() => setPrototypeCodeLang('ts')}
@@ -343,7 +343,7 @@ export const ProjectAndAIEthics: React.FC = () => {
                     2. โค้ดคลาสหลัก & ชุดทดสอบ Vitest
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                    พัฒนาคลาสด้วย JavaScript (ES6+) เป็นหลัก (หรือต่อยอดด้วย TypeScript) บังคับใช้ Encapsulation, Inheritance, Polymorphism พร้อมเขียน Unit Test ตรวจสอบ Logic ทางธุรกิจผ่านครบถ้วน
+                    พัฒนาคลาสด้วย Modern JavaScript เป็นหลัก (หรือต่อยอดด้วย TypeScript) บังคับใช้ Encapsulation, Inheritance, Polymorphism พร้อมเขียน Unit Test ตรวจสอบ Logic ทางธุรกิจผ่านครบถ้วน
                   </p>
                 </div>
                 <div className="text-[11px] text-slate-500 border-t border-slate-200 pt-2 font-medium">
@@ -382,7 +382,7 @@ export const ProjectAndAIEthics: React.FC = () => {
             <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
               <h3 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-purple-600 shrink-0" />
-                <span>กระบวนการทำงานร่วมกับ AI แชทฟรี 5 ขั้นตอน (0 บาท — เน้น JavaScript ES6+)</span>
+                <span>กระบวนการทำงานร่วมกับ AI แชทฟรี 5 ขั้นตอน (0 บาท — เน้น Modern JavaScript)</span>
               </h3>
               <p className="text-xs text-slate-500 mb-4">
                 ไม่ต้องสมัครแพ็กเกจเสียเงิน ใช้เว็บ AI แชทฟรี (Gemini, ChatGPT, Claude, DeepSeek, Copilot) ควบคู่กับ VS Code และ Vitest ตามขั้นตอนนี้
@@ -391,7 +391,7 @@ export const ProjectAndAIEthics: React.FC = () => {
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                   <span className="font-mono font-bold text-amber-700 block mb-1">ขั้นที่ 1</span>
                   <strong className="text-slate-900 block mb-0.5">ลองเขียนเองก่อน</strong>
-                  <span className="text-slate-600">อ่านโจทย์และเขียนโค้ด JavaScript (ES6+) ใน VS Code ด้วยตัวเองก่อนเสมอ</span>
+                  <span className="text-slate-600">อ่านโจทย์และเขียนโค้ด Modern JavaScript ใน VS Code ด้วยตัวเองก่อนเสมอ</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                   <span className="font-mono font-bold text-blue-700 block mb-1">ขั้นที่ 2</span>
@@ -491,7 +491,7 @@ export const ProjectAndAIEthics: React.FC = () => {
                     <FileCheck className="w-5 h-5 text-brand-400 shrink-0" />
                     <div className="min-w-0">
                       <h4 className="font-bold text-sm text-white">แบบฟอร์ม AI Disclosure Log</h4>
-                      <span className="text-[11px] text-slate-400">เทมเพลตสำหรับแนบในใบงานและโครงงาน (JS ES6+)</span>
+                      <span className="text-[11px] text-slate-400">เทมเพลตสำหรับแนบในใบงานและโครงงาน (Modern JS)</span>
                     </div>
                   </div>
                   <button

@@ -170,7 +170,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                 {lab.titleTh}
               </h2>
               <p className="text-xs text-slate-400 font-mono break-words">
-                บทที่ {lab.chapterNumber} • {lab.week} • ระยะเวลา {lab.durationHours} ชั่วโมงปฏิบัติการ (FMS504) • JS (ES6+) หลัก
+                บทที่ {lab.chapterNumber} • {lab.week} • ระยะเวลา {lab.durationHours} ชั่วโมงปฏิบัติการ (FMS504) • Modern JS หลัก
               </p>
             </div>
           </div>
@@ -216,7 +216,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                   <span>{lab.durationHours} ชั่วโมงปฏิบัติการ ณ ห้องคอมพิวเตอร์ FMS504</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-                  <span>⭐ JavaScript (ES6+) หลัก • TS ต่อยอด</span>
+                  <span>⭐ Modern JavaScript หลัก • TS ต่อยอด</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-800 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
                   <span>💬 รองรับ AI แชทฟรี 0 บาท</span>
@@ -234,7 +234,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
               </div>
 
               <div className="px-4 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
-                <strong>หมายเหตุ:</strong> เนื้อหาในใบงานใช้ Vanilla JavaScript (ES6+ / Modern JS) บน Node.js โดยตรง ยังไม่ใช้ React
+                <strong>หมายเหตุ:</strong> เนื้อหาในใบงานใช้ Vanilla JavaScript (Modern JS) บน Node.js โดยตรง ยังไม่ใช้ React
               </div>
 
               <div>
@@ -270,7 +270,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                     <span>โครงสร้างไฟล์และคำสั่งเตรียมโปรเจกต์ ({guide.folderName})</span>
                   </h3>
                   <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                    JavaScript (ES6+) หลัก • TS ต่อยอดภายหลัง
+                    Modern JavaScript หลัก • TS ต่อยอดภายหลัง
                   </span>
                 </div>
 
@@ -443,7 +443,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
                           : 'text-slate-400 hover:text-amber-400'
                       }`}
                     >
-                      JavaScript (ES6+) ⭐ (ภาษาหลัก)
+                      Modern JavaScript ⭐ (ภาษาหลัก)
                     </button>
                     <button
                       onClick={() => setCodeTab('ts')}
@@ -509,7 +509,7 @@ export const LabWorksheetModal: React.FC<LabWorksheetModalProps> = ({ lab, onClo
               <div className="bg-amber-50/70 p-5 sm:p-7 rounded-2xl border border-amber-200 shadow-sm space-y-4">
                 <h3 className="font-extrabold text-amber-900 text-base sm:text-lg flex items-center gap-2">
                   <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
-                  <span>วิธีแก้ปัญหาที่พบบ่อย (JS ES6+ Troubleshooting)</span>
+                  <span>วิธีแก้ปัญหาที่พบบ่อย (Modern JS Troubleshooting)</span>
                 </h3>
                 <div className="space-y-3">
                   {guide.troubleshooting.map((item, i) => (

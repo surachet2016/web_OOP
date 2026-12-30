@@ -4,9 +4,9 @@ export const CH1_SLIDES: ChapterSlides = {
   chapterId: "ch1",
   chapterNumber: 1,
   titleTh: "บทที่ 1: แนวคิด OOP ยุคใหม่ และการตั้งค่าสภาพแวดล้อม",
-  titleEn: "Modern OOP Concepts, Architecture & Node.js (ES6+) Environment",
+  titleEn: "Modern OOP Concepts, Architecture & Node.js (Modern JavaScript) Environment",
   weekRange: "สัปดาห์ที่ 1",
-  description: "การเปลี่ยนผ่านกระบวนทัศน์จาก Procedural (Python) สู่ Object-Oriented ด้วย JavaScript (ES6+) เป็นหลัก และต่อยอดสู่ TypeScript พร้อมเครื่องมือและจริยธรรมการใช้ AI",
+  description: "การเปลี่ยนผ่านกระบวนทัศน์จาก Procedural (Python) สู่ Object-Oriented ด้วย Modern JavaScript เป็นหลัก และต่อยอดสู่ TypeScript พร้อมเครื่องมือและจริยธรรมการใช้ AI",
   totalSlides: 12,
   slides: [
     {
@@ -66,10 +66,10 @@ export const CH1_SLIDES: ChapterSlides = {
     },
     {
       id: 5,
-      title: "ทำไมหลักสูตรปรับปรุงปี 2569 จึงเลือกใช้ JavaScript (ES6+) และต่อยอด TypeScript?",
+      title: "ทำไมหลักสูตรปรับปรุงปี 2569 จึงเลือกใช้ Modern JavaScript และต่อยอด TypeScript?",
       bullets: [
         "1. เริ่มต้นง่ายและใช้งานจริงทันที (JS Primary): นักศึกษาเขียนคลาส, `#private`, `extends`, `super()` และรันบน Node.js ได้เลยโดยไม่ต้องติดตั้ง JDK หรือรัน Build ขั้นสูง",
-        "2. ลดความสับสนเรื่องภาษา (Cognitive Load): ปี 1 Python -> ปี 2 OOP ด้วย JS (ES6+) -> ต่อยอด TypeScript -> ปี 3-4 React/Hono/React Native อยู่ในระบบนิเวศเดียวกัน 100%",
+        "2. ลดความสับสนเรื่องภาษา (Cognitive Load): ปี 1 Python -> ปี 2 OOP ด้วย Modern JS -> ต่อยอด TypeScript -> ปี 3-4 React/Hono/React Native อยู่ในระบบนิเวศเดียวกัน 100%",
         "3. ต่อยอดสู่ Type Safety (TS Secondary): เมื่อเข้าใจ OOP ด้วย JS แล้ว สามารถเติม Interface, Access Modifiers (`private/protected`) และ Generics ด้วย TypeScript เพื่อความปลอดภัยระดับองค์กร",
         "4. เป็นทักษะอันดับ 1 ของอุตสาหกรรม Web และ Mobile Application ยุคใหม่"
       ]
@@ -79,21 +79,21 @@ export const CH1_SLIDES: ChapterSlides = {
       title: "สะพานเชื่อมทักษะ 4 ปี (4-Year Learning Pathway)",
       bullets: [
         "ปี 1: หลักการเขียนโปรแกรม (Python) -> วางรากฐาน Logic & Algorithm",
-        "ปี 2: การเขียนโปรแกรมเชิงวัตถุ (วิชานี้: JavaScript ES6+ เป็นหลัก • ต่อยอด TypeScript) -> ออกแบบ Class & Architecture",
+        "ปี 2: การเขียนโปรแกรมเชิงวัตถุ (วิชานี้: Modern JavaScript เป็นหลัก • ต่อยอด TypeScript) -> ออกแบบ Class & Architecture",
         "ปี 3: การพัฒนาเว็บแอปพลิเคชัน (React/Vue + Hono) -> นำ Class & Model ไปต่อยอดเป็น Fullstack Web",
         "ปี 4: โมบายแอปพลิเคชัน (React Native) & โครงงานจบ -> พัฒนาแอปพลิเคชันข้ามแพลตฟอร์มสู่ตลาดจริง"
       ]
     },
     {
       id: 7,
-      title: "การเปรียบเทียบโค้ดแรก: Object ใน JavaScript (ES6+) vs TypeScript (ต่อยอด)",
+      title: "การเปรียบเทียบโค้ดแรก: Object ใน Modern JavaScript vs TypeScript (ต่อยอด)",
       bullets: [
-        "ใน JavaScript (ES6+) เราสร้าง Object Literal และ Method ได้กระชับ รันได้ทันทีบน Node.js หรือเบราว์เซอร์",
+        "ใน Modern JavaScript เราสร้าง Object Literal และ Method ได้กระชับ รันได้ทันทีบน Node.js หรือเบราว์เซอร์",
         "ข้อควรระวังใน JS: หากเผลอพิมพ์ชื่อ Property ผิด (เช่น `product.prce`) จะไม่ถูกเตือนล่วงหน้า",
         "ต่อยอดใน TypeScript: เพิ่ม 'Interface' เพื่อล็อกโครงสร้างข้อมูล ให้ VS Code แจ้งเตือนจุดพิมพ์ผิดตั้งแต่ก่อนรัน"
       ],
       hasCode: true,
-      jsCode: `// === JavaScript (ES6) ===
+      jsCode: `// === Modern JavaScript ===
 // สร้าง Object ได้เร็ว แต่ไม่มี Type ตรวจสอบ
 const product = {
   id: "P001",
@@ -132,7 +132,8 @@ console.log(product.getDetails());
       id: 8,
       title: "เครื่องมือพัฒนาในห้องปฏิบัติการ FMS504",
       bullets: [
-        "1. Node.js (v20+ LTS): สภาพแวดล้อมหลักสำหรับรัน JavaScript (ES6+) โดยตรงด้วยคำสั่ง `node`",
+        "1. Node.js (v24+ LTS): สภาพแวดล้อมหลักสำหรับรัน Modern JavaScript โดยตรงด้วยคำสั่ง `node`",
+        "   • Modern JavaScript คือ JavaScript ตั้งแต่มาตรฐาน ES2015 (หรือที่เรียกว่า ES6) จนถึง ES2026 ซึ่งออกรุ่นใหม่ทุกปี หากเจอคำว่า ES6 หรือ ES6+ ในเว็บอื่น ให้เข้าใจว่าเป็นภาษาเดียวกัน",
         "2. VS Code: โปรแกรมแก้ไขโค้ด พร้อม Extensions สำคัญ:",
         "   • Prettier (จัดรูปแบบโค้ดอัตโนมัติ)",
         "   • Error Lens (แสดงข้อผิดพลาดบนบรรทัดโค้ดทันที)",
@@ -150,9 +151,9 @@ console.log(product.getDetails());
         "ทดสอบเขียนโปรแกรมแสดงข้อมูลโปรไฟล์นักศึกษาเพื่อยืนยันความพร้อมของสภาพแวดล้อม"
       ],
       hasCode: true,
-      jsCode: `// main.js (JavaScript ES6+ หลัก)
+      jsCode: `// main.js (Modern JavaScript หลัก)
 const courseCode = "07-034-206";
-const courseName = "การเขียนโปรแกรมเชิงวัตถุ (JS ES6+)";
+const courseName = "การเขียนโปรแกรมเชิงวัตถุ (Modern JS)";
 const studentName = "สมชาย ใจดี";
 
 console.log(\`กำลังเรียนวิชา: \${courseCode} - \${courseName}\`);
@@ -192,9 +193,9 @@ console.log("รันสำเร็จด้วย npx tsx!");`
       id: 12,
       title: "สรุปบทที่ 1 และกิจกรรมปฏิบัติการใบงานที่ 1",
       bullets: [
-        "สรุป: OOP มุ่งเน้นการรวมข้อมูลและการทำงานไว้ใน Object เดียวกัน โดยใช้ JavaScript (ES6+) เป็นหลัก และต่อยอด TypeScript เพื่อความปลอดภัย",
+        "สรุป: OOP มุ่งเน้นการรวมข้อมูลและการทำงานไว้ใน Object เดียวกัน โดยใช้ Modern JavaScript เป็นหลัก และต่อยอด TypeScript เพื่อความปลอดภัย",
         "งานในชั่วโมงปฏิบัติการ (ใบงานที่ 1):",
-        "1. ติดตั้ง Node.js (v20+), VS Code ตั้งค่า ES Module และทดสอบรัน `node profile.js` พร้อม `npx vitest run`",
+        "1. ติดตั้ง Node.js (v24+), VS Code ตั้งค่า ES Module และทดสอบรัน `node profile.js` พร้อม `npx vitest run`",
         "2. สร้าง GitHub Repository สำหรับเก็บใบงานวิชา OOP ตลอดทั้งเทอม",
         "3. ทดลองตั้งคำถามกับ AI เรื่อง Node.js ES Module / TypeScript แล้วบันทึกลงใน AI Disclosure Log ฉบับแรก",
         "สัปดาห์หน้า: บทที่ 2 ชนิดข้อมูล ฟังก์ชัน และ Data Validation"

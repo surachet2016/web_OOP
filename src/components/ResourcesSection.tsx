@@ -21,11 +21,11 @@ export const ResourcesSection: React.FC = () => {
   };
 
   const jsCommands = [
-    { id: 'js1', label: 'ตรวจสอบเวอร์ชัน Node.js (แนะนำ v20+ LTS เพื่อรองรับ ES6+ และ #private)', cmd: 'node -v' },
-    { id: 'js2', label: 'รันไฟล์ JavaScript (ES6+) ทันทีด้วย Node.js', cmd: 'node index.js' },
+    { id: 'js1', label: 'ตรวจสอบเวอร์ชัน Node.js (แนะนำ v24+ LTS เพื่อรองรับ Modern JavaScript และ #private)', cmd: 'node -v' },
+    { id: 'js2', label: 'รันไฟล์ Modern JavaScript ทันทีด้วย Node.js', cmd: 'node index.js' },
     { id: 'js3', label: 'รันและรีโหลดอัตโนมัติทุกครั้งที่บันทึกไฟล์ (Watch Mode)', cmd: 'node --watch index.js' },
     { id: 'js4', label: 'รันชุดทดสอบ Unit Test ด้วย Vitest (รองรับทั้ง .js และ .ts)', cmd: 'npx vitest run' },
-    { id: 'js5', label: 'สร้างโปรเจกต์เว็บใหม่ด้วย Vite + JavaScript (ES6+)', cmd: 'npm create vite@latest my-app -- --template vanilla' },
+    { id: 'js5', label: 'สร้างโปรเจกต์เว็บใหม่ด้วย Vite + Modern JavaScript', cmd: 'npm create vite@latest my-app -- --template vanilla' },
   ];
 
   const tsCommands = [
@@ -41,23 +41,23 @@ export const ResourcesSection: React.FC = () => {
     {
       name: 'MDN Web Docs — JavaScript Classes & OOP',
       url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes',
-      desc: 'คู่มืออ้างอิงคลาส ES6+, Constructor, Private #fields และการสืบทอด (extends/super) มาตรฐานสากล',
+      desc: 'คู่มืออ้างอิงคลาสใน Modern JavaScript, Constructor, Private #fields และการสืบทอด (extends/super) มาตรฐานสากล',
       lang: 'js',
-      badge: 'JS (ES6+)',
+      badge: 'Modern JS',
     },
     {
-      name: 'JAVASCRIPT.INFO — Modern JavaScript ES6+ Tutorial',
+      name: 'JAVASCRIPT.INFO — Modern JavaScript Tutorial',
       url: 'https://javascript.info/classes',
       desc: 'บทเรียนเชิงลึก JavaScript ยุคใหม่ เรื่อง Class, Inheritance, Private Fields และ Mixins พร้อมแบบฝึกหัด',
       lang: 'js',
-      badge: 'JS (ES6+)',
+      badge: 'Modern JS',
     },
     {
-      name: 'PlayCode — JavaScript ES6+ Online Playground',
+      name: 'PlayCode — Modern JavaScript Online Playground',
       url: 'https://playcode.io/javascript',
-      desc: 'ทดลองเขียนและรันโค้ด JavaScript (ES6+) บนเบราว์เซอร์ได้ทันที พร้อม Console แสดงผลแบบเรียลไทม์',
+      desc: 'ทดลองเขียนและรันโค้ด Modern JavaScript บนเบราว์เซอร์ได้ทันที พร้อม Console แสดงผลแบบเรียลไทม์',
       lang: 'js',
-      badge: 'JS (ES6+)',
+      badge: 'Modern JS',
     },
     {
       name: 'TypeScript Official Playground',
@@ -69,7 +69,7 @@ export const ResourcesSection: React.FC = () => {
     {
       name: 'StackBlitz (Node.js & Vite in Browser)',
       url: 'https://stackblitz.com',
-      desc: 'สภาพแวดล้อม Fullstack จำลองเสมือน VS Code รันได้ทั้ง JavaScript ES6+, TypeScript และ Vitest ในเบราว์เซอร์',
+      desc: 'สภาพแวดล้อม Fullstack จำลองเสมือน VS Code รันได้ทั้ง Modern JavaScript, TypeScript และ Vitest ในเบราว์เซอร์',
       lang: 'both',
       badge: 'JS & TS',
     },
@@ -91,7 +91,7 @@ export const ResourcesSection: React.FC = () => {
       name: 'Google Gemini (Free)',
       url: 'https://gemini.google.com',
       badge: 'แนะนำอันดับ 1',
-      desc: 'อธิบาย JavaScript (ES6+) ภาษาไทยเข้าใจง่าย โควตาใช้งานฟรีสูง เชื่อมต่อบัญชี Google ได้ทันทีโดยไม่ต้องผูกบัตร',
+      desc: 'อธิบาย Modern JavaScript ภาษาไทยเข้าใจง่าย โควตาใช้งานฟรีสูง เชื่อมต่อบัญชี Google ได้ทันทีโดยไม่ต้องผูกบัตร',
     },
     {
       name: 'ChatGPT (Free)',
@@ -115,7 +115,7 @@ export const ResourcesSection: React.FC = () => {
       name: 'Microsoft Copilot (Free)',
       url: 'https://copilot.microsoft.com',
       badge: 'ฟรีบนเว็บ',
-      desc: 'เข้าใช้งานผ่านบัญชี Microsoft ได้สะดวก เหมาะสำหรับค้นหาคำอธิบายคำสั่ง Node.js และ ES6+',
+      desc: 'เข้าใช้งานผ่านบัญชี Microsoft ได้สะดวก เหมาะสำหรับค้นหาคำอธิบายคำสั่ง Node.js และ Modern JavaScript',
     },
   ];
 
@@ -126,13 +126,13 @@ export const ResourcesSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200 mb-2">
             <Wrench className="w-3.5 h-3.5" />
-            <span>Developer Tools & Quick Links (JS ES6+ & TS)</span>
+            <span>Developer Tools & Quick Links (Modern JS & TS)</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             เครื่องมือและแหล่งเรียนรู้สนับสนุน
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-            เริ่มต้นใช้งาน JavaScript (ES6+) และ TypeScript ได้ทันทีทั้งบนเครื่องคอมพิวเตอร์และเบราว์เซอร์
+            เริ่มต้นใช้งาน Modern JavaScript และ TypeScript ได้ทันทีทั้งบนเครื่องคอมพิวเตอร์และเบราว์เซอร์
           </p>
         </div>
 
@@ -143,14 +143,14 @@ export const ResourcesSection: React.FC = () => {
               <div className="min-w-0">
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-brand-400 shrink-0" />
-                  <span>คำสั่งใช้งานด่วนในห้องปฏิบัติการ (JS ES6+ หลัก)</span>
+                  <span>คำสั่งใช้งานด่วนในห้องปฏิบัติการ (Modern JS หลัก)</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
-                  ใช้คำสั่ง JavaScript (ES6+) เป็นหลักใน Terminal ของ VS Code (TS สำหรับต่อยอด)
+                  ใช้คำสั่ง Modern JavaScript เป็นหลักใน Terminal ของ VS Code (TS สำหรับต่อยอด)
                 </p>
               </div>
 
-              {/* JS ES6+ vs TS Switcher */}
+              {/* Modern JS vs TS Switcher */}
               <div className="flex flex-wrap items-center bg-slate-950 p-0.5 rounded-xl border border-slate-800 shrink-0">
                 <button
                   type="button"
@@ -161,7 +161,7 @@ export const ResourcesSection: React.FC = () => {
                       : 'text-slate-400 hover:text-amber-400'
                   }`}
                 >
-                  JavaScript (ES6+) ⭐
+                  Modern JavaScript ⭐
                 </button>
                 <button
                   type="button"
@@ -206,7 +206,7 @@ export const ResourcesSection: React.FC = () => {
 
             {activeLang === 'js' ? (
               <div className="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-slate-300 leading-relaxed">
-                💡 <strong>เทคนิค JavaScript (ES6+):</strong> ให้เพิ่ม{' '}
+                💡 <strong>เทคนิค Modern JavaScript:</strong> ให้เพิ่ม{' '}
                 <code className="bg-slate-950 px-1.5 py-0.5 rounded text-amber-300 font-mono">
                   "type": "module"
                 </code>{' '}
@@ -257,7 +257,7 @@ export const ResourcesSection: React.FC = () => {
                       : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
                   }`}
                 >
-                  JavaScript (ES6+)
+                  Modern JavaScript
                 </button>
                 <button
                   type="button"
@@ -316,7 +316,7 @@ export const ResourcesSection: React.FC = () => {
                 AI แชทฟรีสำหรับนักศึกษา (0 บาท ไม่ต้องผูกบัตร)
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                ไม่ต้องซื้อ Cursor Pro หรือ Copilot Pro — ใช้เว็บแชทฟรีเหล่านี้เป็นติวเตอร์คู่ใจในการเรียน JavaScript (ES6+) และคัดลอก Prompt จากแต่ละใบงานไปถามได้ทันที
+                ไม่ต้องซื้อ Cursor Pro หรือ Copilot Pro — ใช้เว็บแชทฟรีเหล่านี้เป็นติวเตอร์คู่ใจในการเรียน Modern JavaScript และคัดลอก Prompt จากแต่ละใบงานไปถามได้ทันที
               </p>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-center">
@@ -365,8 +365,8 @@ export const ResourcesSection: React.FC = () => {
                 คัดลอกเฉพาะฟังก์ชันที่สงสัยและข้อความ Error จาก Terminal ไม่วางทั้งโปรเจกต์
               </div>
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <strong className="text-slate-900 block mb-0.5">3. ระบุ JavaScript ES6+ เสมอ</strong>
-                บอกใน Prompt ทุกครั้งว่า "ใช้ JavaScript (ES6+)" เพื่อไม่ให้ AI ตอบเป็น TypeScript หรือโค้ดเก่า
+                <strong className="text-slate-900 block mb-0.5">3. ระบุ Modern JavaScript เสมอ</strong>
+                บอกใน Prompt ทุกครั้งว่า "ใช้ Modern JavaScript" เพื่อไม่ให้ AI ตอบเป็น TypeScript หรือโค้ดเก่า
               </div>
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                 <strong className="text-slate-900 block mb-0.5">4. สลับเว็บฟรีเมื่อโควตาเต็ม</strong>

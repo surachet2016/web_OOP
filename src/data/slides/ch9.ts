@@ -16,7 +16,7 @@ export const CH9_SLIDES: ChapterSlides = {
       bullets: [
         "ในบทที่ 1–8 เราได้พัฒนาคลาสและทดสอบผลลัพธ์ผ่าน Terminal และ Vitest",
         "ในอดีต วิชา OOP มักใช้ JavaFX หรือ Swing ในการสร้างหน้าต่างเดสก์ท็อป ซึ่งปัจจุบันแทบไม่มีการใช้งานในตลาดงานแล้ว",
-        "ในหลักสูตรปรับปรุงปี 2569 เรานำคลาส JavaScript (ES6+) และ TypeScript ที่เขียนไว้ไปเชื่อมต่อกับ **Modern Web Interface (HTML/CSS/JS)** ทันที",
+        "ในหลักสูตรปรับปรุงปี 2569 เรานำคลาส Modern JavaScript และ TypeScript ที่เขียนไว้ไปเชื่อมต่อกับ **Modern Web Interface (HTML/CSS/JS)** ทันที",
         "นี่คือสะพานเชื่อมที่ส่งตรงสู่วิชา 'การพัฒนาเว็บแอปพลิเคชัน (React/Vue + Hono)' ในเทอมถัดไปอย่างไร้รอยต่อ!"
       ]
     },
@@ -56,7 +56,7 @@ export const CH9_SLIDES: ChapterSlides = {
         "แยก Business Logic ออกจาก UI ด้วย Service Class (ใน JS เขียนคลาสตรงๆ และเพิ่ม Interface `CheckoutResult` ได้ใน TS)"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): Service Layer แยกการคำนวณออกจากหน้าเว็บ
+      jsCode: `// Modern JS: Service Layer แยกการคำนวณออกจากหน้าเว็บ
 export class CartService {
   #cart;
 
@@ -103,7 +103,7 @@ export class CartService {
         "ผูก Event Listener เช่น `click` หรือ `submit` เข้ากับเมธอดของ Service Class โดยไม่เขียนสูตรคำนวณปนใน Event Handler"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): เชื่อมต่อ DOM เข้ากับ Service Layer
+      jsCode: `// Modern JS: เชื่อมต่อ DOM เข้ากับ Service Layer
 const checkoutBtn = document.getElementById("checkout-btn");
 
 if (checkoutBtn) {
@@ -185,7 +185,7 @@ if (checkoutBtn) {
       id: 12,
       title: "การใช้ AI ช่วยสร้างส่วนติดต่อผู้ใช้ (UI Prototyping)",
       bullets: [
-        "นักศึกษาสามารถนำคลาส JavaScript (ES6+) / TypeScript ที่ออกแบบเสร็จแล้ว ป้อนให้ AI แล้วขอให้ AI ช่วยออกแบบหน้าจอ HTML/CSS เบื้องต้นสำหรับทดสอบได้",
+        "นักศึกษาสามารถนำคลาส Modern JavaScript / TypeScript ที่ออกแบบเสร็จแล้ว ป้อนให้ AI แล้วขอให้ AI ช่วยออกแบบหน้าจอ HTML/CSS เบื้องต้นสำหรับทดสอบได้",
         "เงื่อนไข: ต้องเข้าใจโค้ดที่ AI สร้าง และผูก Event Listener กับคลาสของตนเองอย่างถูกต้อง พร้อมบันทึกใน AI Disclosure Log"
       ]
     },

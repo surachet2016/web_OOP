@@ -6,13 +6,13 @@ export const CH3_SLIDES: ChapterSlides = {
   titleTh: "บทที่ 3: อาร์เรย์ ข้อความ และการประมวลผลข้อมูลทางธุรกิจ",
   titleEn: "Arrays, Strings & Modern Functional Processing",
   weekRange: "สัปดาห์ที่ 4",
-  description: "การจัดการอาร์เรย์และออบเจกต์ใน JavaScript (ES6+), Higher-Order Functions (.map, .filter, .reduce), Immutability, String Manipulation, Reference vs Value และต่อยอด Typed Arrays / Tuple ใน TypeScript",
+  description: "การจัดการอาร์เรย์และออบเจกต์ใน Modern JavaScript, Higher-Order Functions (.map, .filter, .reduce), Immutability, String Manipulation, Reference vs Value และต่อยอด Typed Arrays / Tuple ใน TypeScript",
   totalSlides: 12,
   slides: [
     {
       id: 1,
       title: "บทที่ 3: อาร์เรย์ ข้อความ และการประมวลผลข้อมูลทางธุรกิจ",
-      subtitle: "ประมวลผลชุดข้อมูลทางธุรกิจใน JavaScript (ES6+) ด้วย .filter(), .map(), .reduce() และ Immutability",
+      subtitle: "ประมวลผลชุดข้อมูลทางธุรกิจใน Modern JavaScript ด้วย .filter(), .map(), .reduce() และ Immutability",
       bullets: [
         "ในระบบธุรกิจ เราไม่ได้ทำงานกับข้อมูลเดี่ยว ๆ แต่ทำงานกับ 'กลุ่มข้อมูล' (Collections of Data)",
         "ตัวอย่าง: รายการสินค้าในตะกร้า, ประวัติการสั่งซื้อย้อนหลัง, รายชื่อลูกค้าในระบบ CRM",
@@ -24,7 +24,7 @@ export const CH3_SLIDES: ChapterSlides = {
       id: 2,
       title: "อาร์เรย์ใน JavaScript และ การต่อยอด Typed Arrays ใน TypeScript",
       bullets: [
-        "ใน JavaScript (ES6+): อาร์เรย์เก็บข้อมูลหลายชนิดปนกันได้ แต่ในงานธุรกิจควรเก็บชนิดเดียวกันและตรวจด้วย `typeof` / `every()`",
+        "ใน Modern JavaScript: อาร์เรย์เก็บข้อมูลหลายชนิดปนกันได้ แต่ในงานธุรกิจควรเก็บชนิดเดียวกันและตรวจด้วย `typeof` / `every()`",
         "ต่อยอดใน TypeScript: กำหนด `ชนิดข้อมูล[]` เช่น `number[]`, `string[]`, `Product[]` หรือ `Array<ชนิดข้อมูล>`",
         "ประโยชน์ของ Typed Array: ห้ามไม่ให้เผลอ `.push()` ข้อมูลผิดประเภทเข้าไปในอาร์เรย์"
       ],
@@ -49,7 +49,7 @@ const prices: number[] = [100, 250];
         "• ผลลัพธ์สถานะและการทำงาน: `[boolean, string]` (สำเร็จหรือไม่, ข้อความอธิบาย)"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): Array ที่มีโครงสร้างตำแหน่งคงที่ + Destructuring
+      jsCode: `// Modern JavaScript: Array ที่มีโครงสร้างตำแหน่งคงที่ + Destructuring
 const coordinate = [6.4255, 101.8253];
 const [lat, lng] = coordinate;
 console.log(\`พิกัด: \${lat}, \${lng}\`);
@@ -120,7 +120,7 @@ const products: Product[] = [
         "โจทย์: คัดกรองเฉพาะสินค้าที่มีสต็อกมากกว่า 0 และราคาต่ำกว่า 1,000 บาท"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): คัดกรองด้วย .filter() โดยไม่แก้ไขอาร์เรย์เดิม
+      jsCode: `// Modern JavaScript: คัดกรองด้วย .filter() โดยไม่แก้ไขอาร์เรย์เดิม
 const products = [
   { id: "P1", name: "เมาส์ไร้สาย", price: 650, stock: 12 },
   { id: "P2", name: "คีย์บอร์ดเกมมิ่ง", price: 1500, stock: 5 },
@@ -150,7 +150,7 @@ const availableItems: InventoryItem[] = products.filter(
         "โจทย์: ต้องการสกัดเฉพาะ 'ชื่อสินค้าและราคาพร้อมภาษี' เพื่อนำไปแสดงผลบนหน้าเว็บ"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): แปลงโครงสร้างข้อมูลด้วย .map()
+      jsCode: `// Modern JavaScript: แปลงโครงสร้างข้อมูลด้วย .map()
 const products = [
   { id: "P1", name: "เมาส์ไร้สาย", price: 650 },
   { id: "P2", name: "คีย์บอร์ด", price: 1200 }
@@ -180,7 +180,7 @@ const tags: DisplayTag[] = products.map((p: InventoryItem): DisplayTag => ({
         "รูปแบบ: `array.reduce((accumulator, currentItem) => ..., initialValue)`"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): สรุปยอดรวมด้วย .reduce() เริ่มต้นที่ 0
+      jsCode: `// Modern JavaScript: สรุปยอดรวมด้วย .reduce() เริ่มต้นที่ 0
 const orders = [
   { orderId: "O1", amount: 1500 },
   { orderId: "O2", amount: 2500 }

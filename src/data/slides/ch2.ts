@@ -6,7 +6,7 @@ export const CH2_SLIDES: ChapterSlides = {
   titleTh: "บทที่ 2: พื้นฐานภาษา ชนิดข้อมูล และ Data Validation",
   titleEn: "Syntax, Types, Functions & Data Validation",
   weekRange: "สัปดาห์ที่ 2 - 3",
-  description: "ชนิดข้อมูลใน JavaScript (ES6+), Defensive Programming, การป้องกัน Null/Undefined (?. และ ??), การต่อยอดสู่ Static Typing / Union Types ใน TypeScript และเตรียมสอบ Quiz 1",
+  description: "ชนิดข้อมูลใน Modern JavaScript, Defensive Programming, การป้องกัน Null/Undefined (?. และ ??), การต่อยอดสู่ Static Typing / Union Types ใน TypeScript และเตรียมสอบ Quiz 1",
   totalSlides: 14,
   slides: [
     {
@@ -15,7 +15,7 @@ export const CH2_SLIDES: ChapterSlides = {
       subtitle: "เขียน JavaScript เชิงธุรกิจอย่างปลอดภัยด้วย Defensive Validation และต่อยอด Type Safety ด้วย TypeScript",
       bullets: [
         "ในระบบธุรกิจ ความผิดพลาดของประเภทข้อมูลสร้างความเสียหายมหาศาล (เช่น คำนวณยอดเงินผิด, ได้ค่า NaN, สต็อกติดลบ)",
-        "JavaScript (ES6+) เป็นภาษาหลักที่มีความยืดหยุ่นแบบ Dynamic Typing จึงต้องอาศัย `typeof` และการตรวจสอบข้อมูล (Validation) อย่างรัดกุม",
+        "Modern JavaScript เป็นภาษาหลักที่มีความยืดหยุ่นแบบ Dynamic Typing จึงต้องอาศัย `typeof` และการตรวจสอบข้อมูล (Validation) อย่างรัดกุม",
         "ต่อยอดใน TypeScript: เพิ่มระบบ Static Typing ช่วยตรวจจับชนิดข้อมูลผิดพลาดตั้งแต่ตอนพิมพ์โค้ด (Compile-time)",
         "หัวใจของบทนี้: เขียนฟังก์ชัน JS ที่ตรวจจับข้อมูลผิดพลาดได้แม่นยำ และเข้าใจบทบาทของ Type Safety ในการพัฒนาซอฟต์แวร์"
       ]
@@ -64,7 +64,7 @@ let productPrice: number = 500;
         "คำแนะนำ: ตัวแปรทั่วไปสามารถปล่อยให้ TS ทำ Inference ได้ แต่พารามิเตอร์ของฟังก์ชันควรระบุ Type เสมอ"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): ตรวจสอบชนิดด้วย typeof ก่อนใช้งาน
+      jsCode: `// Modern JavaScript: ตรวจสอบชนิดด้วย typeof ก่อนใช้งาน
 let storeName = "ร้านสะดวกซื้อ MIT";
 console.log(typeof storeName); // "string"
 
@@ -83,7 +83,7 @@ let storeName = "ร้านสะดวกซื้อ MIT"; // TS รู้�
         "ต่อยอดใน TypeScript: มี `unknown` ที่บังคับให้ทำ Type Narrowing ก่อนใช้งาน (ปลอดภัยกว่า `any` ที่ปิดการตรวจทั้งหมด)"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): ป้องกัน Crash ด้วยการเช็ก typeof
+      jsCode: `// Modern JavaScript: ป้องกัน Crash ด้วยการเช็ก typeof
 function handleApiPayload(data) {
   if (typeof data === "string") {
     return data.trim().toUpperCase();
@@ -126,7 +126,7 @@ let orderStatus: OrderStatus = "PENDING";
         "ต่อยอดใน TypeScript: ใช้ Union Type (`|`) และ Literal Type ช่วยล็อกค่าที่อนุญาตตั้งแต่ตอนเขียนโค้ด"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): รองรับรหัสได้ทั้ง string และ number
+      jsCode: `// Modern JavaScript: รองรับรหัสได้ทั้ง string และ number
 function printId(id) {
   if (typeof id === "string") {
     console.log("ID ข้อความ:", id.toUpperCase());
@@ -156,7 +156,7 @@ function printId(id: string | number): void {
         "รูปแบบ: `function name(a, b) { ... }` (JS) -> `function name(a: number, b: number): number { ... }` (TS)"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): ตรวจพารามิเตอร์ก่อนคำนวณ
+      jsCode: `// Modern JavaScript: ตรวจพารามิเตอร์ก่อนคำนวณ
 function calculateInvoice(subtotal, vatRate = 0.07) {
   if (typeof subtotal !== "number" || subtotal < 0) {
     throw new Error("ยอดเงินต้องเป็นตัวเลขและไม่ติดลบ");
@@ -179,7 +179,7 @@ function calculateInvoice(subtotal: number, vatRate: number = 0.07): number {
         "ต่อยอดใน TS: ใส่ `?` หลังชื่อพารามิเตอร์ (เช่น `couponCode?: string`) เพื่อบอกว่าเป็นทางเลือกและวางไว้หลังสุด"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): Default & Optional handling
+      jsCode: `// Modern JavaScript: Default & Optional handling
 function applyDiscount(price, discountPercent = 5, couponCode) {
   const extra = couponCode?.toUpperCase() === "VIP10" ? 10 : 0;
   const totalRate = (discountPercent + extra) / 100;
@@ -255,7 +255,7 @@ function printInfo(acc: UserAccount): void {
       title: "เตรียมตัวสอบย่อยครั้งที่ 1 (Quiz 1 - ไม่ใช้ AI)",
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 3 ในห้องแล็บ FMS504 (ระยะเวลา 15-20 นาที)",
-        "รูปแบบ: ปฏิบัติการเขียนโค้ด JavaScript (ES6+) เดี่ยว โดยปิดระบบ AI และอินเทอร์เน็ตทั้งหมด",
+        "รูปแบบ: ปฏิบัติการเขียนโค้ด Modern JavaScript เดี่ยว โดยปิดระบบ AI และอินเทอร์เน็ตทั้งหมด",
         "เนื้อหาที่ออกสอบ:",
         "• การเขียนฟังก์ชันคำนวณพร้อม Default Value, `?.` และ `??`",
         "• การเขียนคำสั่งเงื่อนไข Defensive Data Validation (`typeof`, ตรวจค่าติดลบ, ส่วนลดเกินขอบเขต)",

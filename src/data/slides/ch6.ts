@@ -46,7 +46,7 @@ export const CH6_SLIDES: ChapterSlides = {
         "จุดเด่น: เปลี่ยนแปลงส่วนประกอบภายในได้ง่าย โดยไม่ส่งผลกระทบต่อโครงสร้างระดับสูง"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): Composition (Order has OrderItem[])
+      jsCode: `// Modern JavaScript: Composition (Order has OrderItem[])
 class OrderItem {
   constructor(name, price, qty) {
     this.name = name;
@@ -117,7 +117,7 @@ class Order {
         "⚠️ กฎเหล็ก: ใน constructor ของคลาสลูก คุณ 'ต้องเรียก `super(...)` เป็นคำสั่งแรกสุด' ก่อนที่จะใช้คำสั่ง `this` เสมอ"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): extends & super()
+      jsCode: `// Modern JavaScript: extends & super()
 class Person {
   constructor(name, nationalId) {
     this.name = name;
@@ -167,11 +167,11 @@ class Student extends Person {
       title: "การเข้าถึงข้อมูลระหว่างแม่-ลูก (_protected ใน JS vs protected ใน TS)",
       bullets: [
         "ทบทวน: `#balance` ใน JavaScript (และ `private` ใน TS) ซ่อนจากคลาสลูกด้วย จึงเข้าถึงจาก `extends` ไม่ได้",
-        "• ใน JavaScript (ES6+): นิยมใช้ `_balance` (Leading Underscore) หรือให้คลาสแม่เตรียม Getter/Setter ไว้ให้คลาสลูกใช้งาน",
+        "• ใน Modern JavaScript: นิยมใช้ `_balance` (Leading Underscore) หรือให้คลาสแม่เตรียม Getter/Setter ไว้ให้คลาสลูกใช้งาน",
         "• ต่อยอดใน TypeScript: มีคีย์เวิร์ด `protected` ให้คลาสลูกเข้าถึงได้โดยตรง แต่ยังห้ามบุคคลภายนอกเรียกใช้"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): ใช้ _balance ร่วมกับ protected helper method
+      jsCode: `// Modern JavaScript: ใช้ _balance ร่วมกับ protected helper method
 class BankAccount {
   constructor() {
     this._balance = 0; // สัญลักษณ์สื่อสารว่าใช้ภายในแม่และคลาสลูกเท่านั้น
@@ -216,7 +216,7 @@ class SavingsAccount extends BankAccount {
         "ใน TypeScript มีคีย์เวิร์ด `override` บังคับเช็คว่าเราสะกดชื่อเมธอดตรงกับคลาสแม่จริงหรือไม่ ป้องกันการสะกดชื่อผิดพลาดเงียบๆ"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES6+): Method Overriding & super.method()
+      jsCode: `// Modern JavaScript: Method Overriding & super.method()
 class Employee {
   calcSalary() {
     return 15000;

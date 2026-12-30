@@ -39,7 +39,7 @@ export const CH7_SLIDES: ChapterSlides = {
         "แบบมี Polymorphism: สั่ง `customer.calculateDiscount()` คำสั่งเดียว จบ! ออบเจกต์แต่ละตัวจะรู้สูตรคำนวณของตัวเองโดยอัตโนมัติ"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): ใช้ Polymorphism (ทุกคลาสมี getDiscount(price) เหมือนกัน)
+      jsCode: `// Modern JS: ใช้ Polymorphism (ทุกคลาสมี getDiscount(price) เหมือนกัน)
 class VipCustomer {
   getDiscount(price) { return price * 0.8; }
 }
@@ -98,7 +98,7 @@ function checkout(c: Customer, total: number): number {
         "สร้างคลาสแม่ `PaymentProcessor` และมี abstract method `processPayment`"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): จำลอง Abstract Class ด้วย new.target และต่อยอดด้วย extends
+      jsCode: `// Modern JS: จำลอง Abstract Class ด้วย new.target และต่อยอดด้วย extends
 class PaymentProcessor {
   constructor() {
     if (new.target === PaymentProcessor) {
@@ -147,7 +147,7 @@ abstract class PaymentProcessor {
         "เราสามารถแบ่ง Interface ออกเป็นชิ้นเล็กๆ ที่ชัดเจน (Interface Segregation Principle)"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): ใช้ Duck Typing — คลาสที่มีเมธอด print() และ shareViaEmail() ครบตามข้อตกลง
+      jsCode: `// Modern JS: ใช้ Duck Typing — คลาสที่มีเมธอด print() และ shareViaEmail() ครบตามข้อตกลง
 class TaxInvoice {
   constructor(invoiceNumber) {
     this.invoiceNumber = invoiceNumber;
@@ -207,7 +207,7 @@ class TaxInvoice implements Printable, Shareable {
         "ช่วยให้เราสามารถสร้างสัญญาระดับสูงที่ต่อยอดจากสัญญาระดับพื้นฐานได้"
       ],
       hasCode: true,
-      jsCode: `// JS (ES6+): ขยายคุณสมบัติและพฤติกรรมผ่าน extends
+      jsCode: `// Modern JS: ขยายคุณสมบัติและพฤติกรรมผ่าน extends
 class User {
   constructor(id, name) {
     this.id = id;
