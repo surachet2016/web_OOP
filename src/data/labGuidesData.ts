@@ -295,14 +295,15 @@ $ npx vitest run
       'สังเกต 3 เมธอดแรก (`add`, `subtract`, `multiply`) ที่เขียนไว้เป็นต้นแบบว่าเขียนภายในปีกกา `{ ... }` ของ `class Calculator` โดยไม่ต้องใส่คำว่า `function` หน้าชื่อเมธอด',
       'ใน `// TODO 1` เมธอด `divide(a, b)`: เขียน `if (b === 0) throw new Error("ห้ามหารด้วย 0");` ก่อน `return a / b;`',
       'ใน `// TODO 2` เมธอด `modulo(a, b)`: เขียน `if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");` ก่อน `return a % b;` (ข้อความต้องตรงเพื่อให้ Test ผ่าน)',
-      'รัน `node calculator.js` แล้วตรวจผลลัพธ์ทีละบรรทัด: `10+5=15`, `10-5=5`, `10*5=50`, `10/2=5`, `10%3=1`',
+      'รัน `node calculator.js` แล้วตรวจผลลัพธ์ทีละบรรทัด: `10 + 5 = 15`, `10 - 4 = 6`, `6 * 7 = 42`, `20 / 4 = 5`, `10 % 3 (MOD) = 1`',
       'สร้าง `calculator.test.js` ใส่ทั้ง 7 กรณีทดสอบแล้วรัน `npx vitest run` ให้ขึ้นสีเขียว `7 passed (7)`',
     ],
     expectedOutput: `$ node calculator.js
+=== ทดสอบเมธอดเครื่องคิดเลข (JS) ===
 10 + 5 = 15
-10 - 5 = 5
-10 * 5 = 50
-10 / 2 = 5
+10 - 4 = 6
+6 * 7 = 42
+20 / 4 = 5
 10 % 3 (MOD) = 1
 
 $ npx vitest run
@@ -361,79 +362,91 @@ $ npx vitest run
     labNumber: 5,
     folderName: 'oop-lab-05',
     fileStructure: `oop-lab-05/
-├── package.json           # "type": "module"
-├── BankAccount.js         # คลาส BankAccount ใช้ #private field (ES2022+)
-├── BankAccount.test.js    # ชุดทดสอบ Vitest (5 กรณีทดสอบ)
-├── README.md              # สรุปผล + AI Disclosure Log
-└── (ทางเลือกต่อยอด TS) BankAccount.ts`,
+├── package.json          # "type": "module"
+├── calculator.js         # คลาส Calculator ต่อยอดจากใบงานที่ 4 (#private, get/set, static)
+├── calculator.test.js    # ชุดทดสอบ Vitest (7 กรณีทดสอบ)
+├── README.md             # แผนภาพ UML, สรุปผล และ AI Disclosure Log
+└── (ทางเลือกต่อยอด TS) calculator.ts`,
     setupCommands: [
       { label: '1. สร้างโฟลเดอร์โปรเจกต์', command: 'mkdir oop-lab-05 && cd oop-lab-05' },
       { label: '2. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '3. รันทดสอบคลาส BankAccount', command: 'node BankAccount.js' },
-      { label: '4. รันชุดทดสอบ Vitest (5 เคส)', command: 'npx vitest run' },
+      { label: '3. รันทดสอบเครื่องคิดเลขบน Terminal', command: 'node calculator.js' },
+      { label: '4. รันชุดทดสอบ Vitest (7 เคส)', command: 'npx vitest run' },
     ],
     stepTips: [
-      'ตั้งชื่อไฟล์ `BankAccount.js` โดยคำนึงถึงตัวพิมพ์ใหญ่-เล็กให้ตรงเป๊ะ (สำคัญมากบน Linux/macOS และ Git)',
-      'ตรวจให้แน่ใจว่ามี Node.js v20+ เพื่อรองรับ `#balance` และ `#accountHolder` ซึ่งเป็น Private Class Fields มาตรฐานของ JavaScript สมัยใหม่',
-      'ประกาศ `#balance;`, `#accountHolder;` และ `static totalAccountsOpened = 0;` ไว้ด้านบนสุดภายในปีกกา `class BankAccount { ... }`',
-      'ใน `constructor` ให้ตรวจสอบ `if (initialDeposit < 0) throw new Error(...)` ก่อนกำหนดค่าและเพิ่ม `BankAccount.totalAccountsOpened += 1;` ส่วน `get balance()` ให้คืนค่า `this.#balance` และ `set accountHolder(newName)` ต้องดักชื่อว่างเปล่า',
-      'รัน `node BankAccount.js` สังเกตยอดเงินหลังฝาก/ถอน และจำนวนบัญชีสะสม แล้วรัน `npx vitest run` ให้ผ่านทั้ง 5 เคส',
+      'สร้างโฟลเดอร์ใหม่ `oop-lab-05` แยกจากใบงานที่ 4 และตรวจว่ามี `"type": "module"` ใน `package.json` (ใช้ Node.js v20+ เพื่อรองรับ `#private` field)',
+      'ใน UML ใช้ `-` แทน private (`result`, `ownerName`) และ `+` แทน public ส่วนสมาชิก `static` ให้ขีดเส้นใต้ เมื่อแปลงเป็น JavaScript เครื่องหมาย `-` จะกลายเป็น `#` หน้าชื่อฟิลด์',
+      'ประกาศ `#result = 0;`, `#ownerName = "";` และ `static totalCalculators = 0;` ไว้บนสุดภายใน `class Calculator { ... }` ก่อน `constructor`',
+      'เปลี่ยน `return a + b;` ของใบงานที่ 4 เป็น `this.#result = a + b;` แล้ว `return this.#result;` ส่วน `divide`/`modulo` ให้บรรทัด `if (b === 0) throw ...` อยู่ก่อนเสมอ',
+      '`get result()` คืนค่า `this.#result` โดยไม่ต้องเขียน `set result` เพื่อให้อ่านได้อย่างเดียว ส่วน `set ownerName(newName)` ต้องเก็บลง `this.#ownerName`',
+      'รัน `node calculator.js` เทียบกับผลลัพธ์ตัวอย่าง แล้วรัน `npx vitest run` ให้ขึ้นสีเขียว `7 passed (7)`',
       'สัปดาห์ที่ 7 เตรียมส่งแบบร่างโครงงาน (ปัญหา + UML Class Diagram) และทบทวนความต่างระหว่าง `#private` กับ `static` สำหรับสอบ Quiz 2 (ห้ามใช้ AI)',
     ],
-    expectedOutput: `$ node BankAccount.js
-=== ระบบบัญชีธนาคาร (JavaScript ES6+ Encapsulation) ===
-ยอดคงเหลือบัญชี: 1500 บาท | จำนวนบัญชีที่เปิดแล้ว: 1
+    expectedOutput: `$ node calculator.js
+=== เครื่องคิดเลขของ สมหญิง มีสุข ===
+10 + 5 = 15
+10 - 4 = 6
+6 * 7 = 42
+20 / 4 = 5
+10 % 3 (MOD) = 1
+ผลลัพธ์ล่าสุด = 1
+หลังล้างค่า = 0
+จำนวนเครื่องคิดเลขทั้งหมด = 1
 
 $ npx vitest run
- ✓ BankAccount.test.js (5 tests)
+ ✓ calculator.test.js (7 tests)
  Test Files  1 passed (1)
-      Tests  5 passed (5)`,
+      Tests  7 passed (7)`,
     troubleshooting: [
       {
-        problem: 'SyntaxError: Private field \'#balance\' must be declared in an enclosing class',
-        solution: 'ต้องประกาศ `#balance;` และ `#accountHolder;` ล่วงหน้าไว้ด้านบนภายใน `class BankAccount` ก่อนเรียกใช้ใน `constructor` หรือเมธอด',
+        problem: 'SyntaxError: Private field \'#result\' must be declared in an enclosing class',
+        solution: 'ต้องประกาศ `#result = 0;` และ `#ownerName = "";` ไว้ด้านบนภายใน `class Calculator` ก่อนเรียกใช้ใน `constructor` หรือเมธอด และห้ามเรียก `calc.#result` จากนอกคลาส',
       },
       {
         problem: 'Setter ทำงานวนลูปไม่จบ (RangeError: Maximum call stack size exceeded)',
-        solution: 'ใน `set accountHolder(newName)` ต้องกำหนดค่าเข้าตัวแปรภายใน `this.#accountHolder = newName.trim();` ไม่ใช่ `this.accountHolder = ...` (ซึ่งจะเรียก Setter ตัวเดิมซ้ำ)',
+        solution: 'ใน `set ownerName(newName)` ต้องกำหนดค่าเข้า `this.#ownerName = newName.trim();` ไม่ใช่ `this.ownerName = ...` (ซึ่งจะเรียก Setter ตัวเดิมซ้ำ)',
       },
       {
-        problem: 'acc.totalAccountsOpened ได้ undefined',
-        solution: 'สมาชิก `static` เป็นของคลาส ไม่ใช่ของ Instance ให้เรียกผ่านชื่อคลาส: `BankAccount.totalAccountsOpened`',
+        problem: 'TypeError: calc.result is not a function',
+        solution: 'Getter เรียกเหมือนอ่านตัวแปร ให้เขียน `calc.result` โดยไม่ต้องใส่วงเล็บ `()`',
+      },
+      {
+        problem: 'calc.totalCalculators ได้ undefined',
+        solution: 'สมาชิก `static` เป็นของคลาส ไม่ใช่ของ Instance ให้เรียกผ่านชื่อคลาส: `Calculator.totalCalculators`',
       },
     ],
     freeAiPrompts: [
       {
         role: 'tutor',
         title: 'โหมดติวเตอร์: เข้าใจ #private Field, Getter/Setter และ static',
-        whenToUse: 'ใช้ก่อนลงมือเขียน `BankAccount.js` เพื่อทำความเข้าใจหลัก Encapsulation ใน JavaScript',
-        promptText: `ช่วยอธิบายหลัก Encapsulation ใน JavaScript (ES6+/ES2022) ด้วยตัวอย่างสั้นๆ ที่ไม่ใช่ BankAccount:
+        whenToUse: 'ใช้ก่อนลงมือต่อยอด `calculator.js` เพื่อทำความเข้าใจหลัก Encapsulation ใน JavaScript',
+        promptText: `ช่วยอธิบายหลัก Encapsulation ใน JavaScript (ES6+/ES2022) ด้วยตัวอย่างสั้นๆ ที่ไม่ใช่เครื่องคิดเลข:
 1. #private field ช่วยป้องกันการแก้ไขข้อมูลจากภายนอกอย่างไร
 2. get และ set ทำงานต่างจากเมธอดธรรมดาอย่างไร
 3. static property ใช้เก็บข้อมูลอะไรและเรียกใช้อย่างไร`,
-        verifyTip: 'ลองพิมพ์ `console.log(acc.#balance)` นอกคลาสแล้วดูว่า JavaScript ปฏิเสธการเข้าถึงจริงหรือไม่',
+        verifyTip: 'ลองพิมพ์ `console.log(calc.#result)` นอกคลาสแล้วดูว่า JavaScript ปฏิเสธการเข้าถึงจริงหรือไม่',
       },
       {
         role: 'debug',
         title: 'โหมดช่วยอ่าน Error: วิเคราะห์บั๊ก Private Field หรือ Setter',
-        whenToUse: 'ใช้เมื่อเจอ `Private field must be declared` หรือ `Maximum call stack size exceeded`',
-        promptText: `ฉันเขียนคลาส BankAccount ด้วย JavaScript (#private field) แล้วเจอ Error นี้:
+        whenToUse: 'ใช้เมื่อเจอ `Private field must be declared`, `Maximum call stack size exceeded` หรือ Test ข้อใดข้อหนึ่งใน 7 ข้อขึ้น Failed',
+        promptText: `ฉันเขียนคลาส Calculator ด้วย JavaScript (#private field) สำหรับใบงานที่ 5 แล้วเจอ Error นี้:
 --- ข้อความ Error ---
 [วาง Error จาก Terminal]
 --- โค้ดในคลาสที่มีปัญหา ---
-[วางเฉพาะ constructor/getter/setter]
+[วางเฉพาะ constructor/เมธอด/getter/setter ที่เกี่ยวข้อง]
 ช่วยชี้จุดผิดเป็นภาษาไทยสั้นๆ และอธิบายวิธีแก้`,
-        verifyTip: 'แก้แล้วรัน `npx vitest run` ให้ผ่านครบ 5 เคส',
+        verifyTip: 'แก้แล้วรัน `npx vitest run` ให้ผ่านครบ 7 เคส',
       },
       {
         role: 'challenge',
-        title: 'โหมดโจทย์ท้าทาย: เทียบ #balance (JS) กับ private (TS)',
+        title: 'โหมดโจทย์ท้าทาย: เทียบ #result (JS) กับ private (TS)',
         whenToUse: 'ใช้ทำโจทย์ท้าทายใบงานที่ 5 เพื่อเข้าใจข้อดีของ ES2022 Private Field',
-        promptText: `ช่วยเปรียบเทียบแบบชัดเจนระหว่างการใช้ #balance ใน JavaScript (ES2022+) กับการใช้ private _balance ใน TypeScript เมื่อโค้ดถูกรันจริง (Runtime): อันไหนป้องกันการแอบแก้ค่าได้จริงกว่า และเพราะเหตุใด?`,
+        promptText: `ช่วยเปรียบเทียบแบบชัดเจนระหว่างการใช้ #result ใน JavaScript (ES2022+) กับการใช้ private _result ใน TypeScript เมื่อโค้ดถูกรันจริง (Runtime): อันไหนป้องกันการแอบแก้ค่าได้จริงกว่า และเพราะเหตุใด?`,
         verifyTip: 'บันทึกข้อสรุปและผลการทดลองเข้าถึงจากภายนอกลงใน AI Disclosure Log',
       },
     ],
-    sampleAiLogRow: '| 23/12/69 | Google Gemini (Free) | "เปรียบเทียบ #balance ใน JS กับ private _balance ใน TS ตอน Runtime" | ชี้ว่า #balance ล็อกจริงตอน Runtime ส่วน TS private ถูกลบหลังแปลงเป็น JS | ทดสอบเขียน `acc["balance"]` และ `acc.#balance` ใน `BankAccount.js` และรัน Test ผ่านครบ 5 เคส |',
+    sampleAiLogRow: '| 23/12/69 | Google Gemini (Free) | "เปรียบเทียบ #result ใน JS กับ private _result ใน TS ตอน Runtime" | ชี้ว่า #result ล็อกจริงตอน Runtime ส่วน TS private ถูกลบหลังแปลงเป็น JS | ทดลองเขียน `calc.result = 999` และ `calc.#result` ใน `calculator.js` พบว่า Error ทั้งคู่ และรัน Test ผ่านครบ 7 เคส |',
   },
 
   6: {

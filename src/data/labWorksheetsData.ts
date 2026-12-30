@@ -677,182 +677,265 @@ describe("Lab 4: Simple Calculator (+, -, *, /, % MOD)", () => {
   {
     labNumber: 5,
     chapterNumber: 5,
-    titleTh: "ใบงานที่ 5: การสร้างคลาส BankAccount และการห่อหุ้มข้อมูล (Encapsulation)",
-    titleEn: "Lab 5: Class Design, Encapsulation (#private), Getter/Setter & UML",
+    titleTh: "ใบงานที่ 5: การสร้างคลาสเครื่องคิดเลข (Calculator) และการห่อหุ้มข้อมูล (Encapsulation)",
+    titleEn: "Lab 5: Calculator Class Design, Encapsulation (#private), Getter/Setter & UML",
     week: "สัปดาห์ที่ 6 - 7",
     durationHours: 2,
     clos: ["CLO1", "CLO2", "CLO3", "CLO5", "CLO6"],
     objective: [
-      "สามารถสร้างคลาสด้วย JavaScript (ES6+/ES2022) และซ่อนข้อมูลด้วย Private Field (`#balance`) ได้",
-      "สามารถเขียน Getter และ Setter เพื่อควบคุมความถูกต้องของข้อมูล (Encapsulation) ได้",
-      "สามารถแปลงแผนภาพ UML Class Diagram เป็นโค้ด JavaScript และต่อยอด TypeScript (`private`, `readonly`) ได้",
+      "สามารถต่อยอดคลาส `Calculator` จากใบงานที่ 4 ให้จำผลลัพธ์ล่าสุดไว้ใน Private Field (`#result`) ด้วย JavaScript (ES6+/ES2022) ได้",
+      "สามารถเขียน Getter และ Setter เพื่อควบคุมการอ่านและแก้ไขข้อมูล (Encapsulation) ได้",
+      "สามารถใช้ Constructor กำหนดค่าเริ่มต้น และใช้ `static` นับจำนวนออบเจกต์ที่สร้างได้",
+      "สามารถแปลงแผนภาพ UML Class Diagram เป็นโค้ด JavaScript และต่อยอด TypeScript (`private`) ได้",
       "เตรียมพร้อมส่งแบบร่างโครงงานครั้งที่ 1 (Milestone 1) และสอบย่อย Quiz 2"
     ],
-    scenario: "สถาบันการเงินต้องการคลาส `BankAccount` สำหรับบริหารบัญชีเงินฝากของลูกค้า โดยห้ามบุคคลภายนอกแก้ไขยอดเงินคงเหลือ (`#balance`) ได้โดยตรง ต้องฝากหรือถอนผ่านเมธอดที่มีการตรวจสอบเงื่อนไขความถูกต้อง พร้อมรองรับการเปลี่ยนชื่อเจ้าของบัญชีผ่าน Setter ที่ตรวจค่าว่าง",
+    scenario: "ต่อยอดจากใบงานที่ 4: เครื่องคิดเลขเดิมคำนวณ +, -, *, /, % (MOD) ได้แล้ว แต่ยังจำผลลัพธ์ไม่ได้ นักศึกษาต้องพัฒนาคลาส `Calculator` ให้เก็บผลลัพธ์ล่าสุดไว้ใน `#result` โดยห้ามภายนอกแก้ไขโดยตรง ต้องเปลี่ยนค่าผ่านเมธอดคำนวณหรือ `clear()` เท่านั้น พร้อมระบุชื่อเจ้าของเครื่องผ่าน Setter ที่ตรวจค่าว่าง และนับจำนวนเครื่องคิดเลขทั้งหมดด้วย `static`",
     instructions: [
-      "1. เตรียมโฟลเดอร์ `mkdir oop-lab-05 && cd oop-lab-05` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest`",
-      "2. สร้างไฟล์ `BankAccount.js` (เป็นหลัก — หรือต่อยอด `BankAccount.ts`)",
-      "3. กำหนดให้ `#balance` และ `#accountHolder` เป็น Private Field และสร้าง `static totalAccountsOpened = 0` นับจำนวนบัญชีทั้งหมด",
-      "4. สร้าง `constructor(accountNumber, accountHolder, initialDeposit = 0)` ดัก Error หาก `initialDeposit < 0` พร้อมเมธอด `deposit(amount)`, `withdraw(amount)`, `get balance()`, `get accountHolder()` และ `set accountHolder(newName)`",
-      "5. รันทดสอบด้วย `node BankAccount.js` และเขียนไฟล์ทดสอบ `BankAccount.test.js` รัน `npx vitest run` ให้ผ่านทั้ง 5 เคส",
-      "6. สัปดาห์ที่ 7: ส่งเอกสารแบบร่างโครงงานครั้งที่ 1 พร้อมแผนภาพ UML และสอบ Quiz 2 (ห้ามใช้ AI)"
+      "1. เตรียมโฟลเดอร์ `mkdir oop-lab-05 && cd oop-lab-05` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest` (หากต่อยอด TypeScript ให้เพิ่ม `typescript tsx`)",
+      "2. วาด UML Class Diagram ของ `Calculator`: ข้อมูล `- result`, `- ownerName`, `+ totalCalculators` (static) และเมธอด `+ add`, `+ subtract`, `+ multiply`, `+ divide`, `+ modulo`, `+ clear`",
+      "3. สร้างไฟล์ `calculator.js` (เป็นหลัก — หรือต่อยอด `calculator.ts`) โดยนำ 5 เมธอดจากใบงานที่ 4 มาใช้ต่อ แล้วประกาศ `#result`, `#ownerName`, `static totalCalculators = 0` และ `constructor(ownerName)`",
+      "4. ปรับทั้ง 5 เมธอดให้เก็บผลลัพธ์ลง `this.#result` ก่อน `return` โดย `divide` และ `modulo` (`// TODO 1–2`) ต้องดัก `b === 0` ก่อนเก็บค่า เพื่อไม่ให้ผลลัพธ์เดิมเสียหาย",
+      "5. เติม `// TODO 3–5`: เมธอด `clear()`, `get result()` และ `set ownerName(newName)` ที่โยน Error เมื่อชื่อสั้นกว่า 2 ตัวอักษร",
+      "6. รัน `node calculator.js` (หรือ `npx tsx calculator.ts`) ตรวจผลลัพธ์ แล้วสร้าง `calculator.test.js` จากชุดทดสอบด้านล่าง รัน `npx vitest run` ให้ผ่านทั้ง 7 เคส",
+      "7. สัปดาห์ที่ 7: ส่งเอกสารแบบร่างโครงงานครั้งที่ 1 พร้อมแผนภาพ UML และสอบ Quiz 2 (ห้ามใช้ AI)"
     ],
-    starterCodeJs: `// BankAccount.js (JavaScript ES2022 Private #fields)
-export class BankAccount {
-  static totalAccountsOpened = 0;
+    starterCodeJs: `// calculator.js (ต่อยอดจากใบงานที่ 4 ด้วย ES2022 Private #fields)
+export class Calculator {
+  static totalCalculators = 0; // นับจำนวนเครื่องคิดเลขทั้งหมด (เป็นของคลาส)
 
-  #balance = 0;
-  #accountHolder = "";
+  #result = 0;     // ผลลัพธ์ล่าสุด (ภายนอกแก้ไขโดยตรงไม่ได้)
+  #ownerName = ""; // ชื่อเจ้าของเครื่อง
 
-  constructor(accountNumber, accountHolder, initialDeposit = 0) {
-    if (initialDeposit < 0) {
-      throw new Error("ยอดเงินฝากเริ่มต้นต้องไม่ติดลบ");
-    }
-    this.accountNumber = accountNumber;
-    this.accountHolder = accountHolder; // เรียกผ่าน Setter เพื่อตรวจชื่อ
-    this.#balance = initialDeposit;
-    BankAccount.totalAccountsOpened++;
+  constructor(ownerName) {
+    this.ownerName = ownerName; // เรียกผ่าน Setter เพื่อตรวจชื่อ
+    Calculator.totalCalculators++;
   }
 
-  deposit(amount) {
-    if (amount <= 0) throw new Error("ยอดเงินฝากต้องมากกว่า 0 บาท");
-    this.#balance += amount;
+  // [ตัวอย่าง] บวก (+) แล้วเก็บผลลัพธ์ไว้ใน #result
+  add(a, b) {
+    this.#result = a + b;
+    return this.#result;
   }
 
-  withdraw(amount) {
-    if (amount <= 0) throw new Error("ยอดเงินที่ต้องการถอนต้องมากกว่า 0 บาท");
-    if (amount > this.#balance) return false;
-    this.#balance -= amount;
-    return true;
+  // [ตัวอย่าง] ลบ (-)
+  subtract(a, b) {
+    this.#result = a - b;
+    return this.#result;
   }
 
-  get balance() {
-    return this.#balance;
+  // [ตัวอย่าง] คูณ (*)
+  multiply(a, b) {
+    this.#result = a * b;
+    return this.#result;
   }
 
-  get accountHolder() {
-    return this.#accountHolder;
+  // TODO 1: หาร (/) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    this.#result = a / b;
+    return this.#result;
   }
 
-  set accountHolder(newName) {
+  // TODO 2: หารเอาเศษ (% MOD) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    this.#result = a % b;
+    return this.#result;
+  }
+
+  // TODO 3: ล้างผลลัพธ์กลับเป็น 0 (ปุ่ม C)
+  clear() {
+    this.#result = 0;
+  }
+
+  // TODO 4: Getter อ่านผลลัพธ์ล่าสุด (ไม่มี Setter จึงอ่านได้อย่างเดียว)
+  get result() {
+    return this.#result;
+  }
+
+  get ownerName() {
+    return this.#ownerName;
+  }
+
+  // TODO 5: Setter ตรวจชื่อก่อนบันทึก
+  set ownerName(newName) {
     if (!newName || newName.trim().length < 2) {
-      throw new Error("ชื่อเจ้าของบัญชีต้องมีอย่างน้อย 2 ตัวอักษร");
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
     }
-    this.#accountHolder = newName.trim();
+    this.#ownerName = newName.trim();
   }
 }
 
-// ทดสอบรันบน Terminal: node BankAccount.js
+// ทดสอบรันผลลัพธ์บน Terminal: node calculator.js
 if (!process.env.VITEST) {
-  const acc = new BankAccount("ACC-001", "สมหญิง มีสุข", 1000);
-  acc.deposit(500);
-  acc.withdraw(200);
-  console.log("=== ข้อมูลบัญชี (JS) ===");
-  console.log("เจ้าของบัญชี:", acc.accountHolder, "| ยอดคงเหลือ:", acc.balance, "บาท");
-  console.log("จำนวนบัญชีทั้งหมด:", BankAccount.totalAccountsOpened);
-  // ผลลัพธ์ที่คาดหวัง: ยอดคงเหลือ 1300 บาท | จำนวนบัญชีทั้งหมด 1
+  const calc = new Calculator("สมหญิง มีสุข");
+  console.log("=== เครื่องคิดเลขของ", calc.ownerName, "===");
+  console.log("10 + 5 =", calc.add(10, 5));
+  console.log("10 - 4 =", calc.subtract(10, 4));
+  console.log("6 * 7 =", calc.multiply(6, 7));
+  console.log("20 / 4 =", calc.divide(20, 4));
+  console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
+  console.log("ผลลัพธ์ล่าสุด =", calc.result);
+  calc.clear();
+  console.log("หลังล้างค่า =", calc.result);
+  console.log("จำนวนเครื่องคิดเลขทั้งหมด =", Calculator.totalCalculators);
+  // ผลลัพธ์ที่คาดหวัง: 15, 6, 42, 5, 1 | ล่าสุด 1 | หลังล้างค่า 0 | ทั้งหมด 1
 }`,
-    starterCodeTs: `// BankAccount.ts (TypeScript OOP ต่อยอด)
-export class BankAccount {
-  public static totalAccountsOpened: number = 0;
+    starterCodeTs: `// calculator.ts (TypeScript OOP ต่อยอดจากใบงานที่ 4)
+export class Calculator {
+  public static totalCalculators: number = 0; // นับจำนวนเครื่องคิดเลขทั้งหมด (เป็นของคลาส)
 
-  public readonly accountNumber: string;
-  private _accountHolder: string = "";
-  private _balance: number = 0;
+  private _result: number = 0;     // ผลลัพธ์ล่าสุด (ภายนอกแก้ไขโดยตรงไม่ได้)
+  private _ownerName: string = ""; // ชื่อเจ้าของเครื่อง
 
-  constructor(accountNumber: string, accountHolder: string, initialDeposit: number = 0) {
-    if (initialDeposit < 0) {
-      throw new Error("ยอดเงินฝากเริ่มต้นต้องไม่ติดลบ");
-    }
-    this.accountNumber = accountNumber;
-    this.accountHolder = accountHolder;
-    this._balance = initialDeposit;
-    BankAccount.totalAccountsOpened++;
+  constructor(ownerName: string) {
+    this.ownerName = ownerName; // เรียกผ่าน Setter เพื่อตรวจชื่อ
+    Calculator.totalCalculators++;
   }
 
-  public deposit(amount: number): void {
-    if (amount <= 0) throw new Error("ยอดเงินฝากต้องมากกว่า 0 บาท");
-    this._balance += amount;
+  // [ตัวอย่าง] บวก (+) แล้วเก็บผลลัพธ์ไว้ใน _result
+  public add(a: number, b: number): number {
+    this._result = a + b;
+    return this._result;
   }
 
-  public withdraw(amount: number): boolean {
-    if (amount <= 0) throw new Error("ยอดเงินที่ต้องการถอนต้องมากกว่า 0 บาท");
-    if (amount > this._balance) return false;
-    this._balance -= amount;
-    return true;
+  // [ตัวอย่าง] ลบ (-)
+  public subtract(a: number, b: number): number {
+    this._result = a - b;
+    return this._result;
   }
 
-  public get balance(): number {
-    return this._balance;
+  // [ตัวอย่าง] คูณ (*)
+  public multiply(a: number, b: number): number {
+    this._result = a * b;
+    return this._result;
   }
 
-  public get accountHolder(): string {
-    return this._accountHolder;
+  // TODO 1: หาร (/) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    this._result = a / b;
+    return this._result;
   }
 
-  public set accountHolder(newName: string) {
+  // TODO 2: หารเอาเศษ (% MOD) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    this._result = a % b;
+    return this._result;
+  }
+
+  // TODO 3: ล้างผลลัพธ์กลับเป็น 0 (ปุ่ม C)
+  public clear(): void {
+    this._result = 0;
+  }
+
+  // TODO 4: Getter อ่านผลลัพธ์ล่าสุด (ไม่มี Setter จึงอ่านได้อย่างเดียว)
+  public get result(): number {
+    return this._result;
+  }
+
+  public get ownerName(): string {
+    return this._ownerName;
+  }
+
+  // TODO 5: Setter ตรวจชื่อก่อนบันทึก
+  public set ownerName(newName: string) {
     if (!newName || newName.trim().length < 2) {
-      throw new Error("ชื่อเจ้าของบัญชีต้องมีอย่างน้อย 2 ตัวอักษร");
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
     }
-    this._accountHolder = newName.trim();
+    this._ownerName = newName.trim();
   }
 }
 
-// ทดสอบรันบน Terminal: npx tsx BankAccount.ts
+// ทดสอบรันผลลัพธ์บน Terminal: npx tsx calculator.ts
 if (!process.env.VITEST) {
-  const acc = new BankAccount("ACC-001", "สมหญิง มีสุข", 1000);
-  acc.deposit(500);
-  console.log("ยอดคงเหลือ (TS):", acc.balance, "บาท");
+  const calc = new Calculator("สมหญิง มีสุข");
+  console.log("=== เครื่องคิดเลขของ", calc.ownerName, "===");
+  console.log("10 + 5 =", calc.add(10, 5));
+  console.log("10 - 4 =", calc.subtract(10, 4));
+  console.log("6 * 7 =", calc.multiply(6, 7));
+  console.log("20 / 4 =", calc.divide(20, 4));
+  console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
+  console.log("ผลลัพธ์ล่าสุด =", calc.result);
+  calc.clear();
+  console.log("หลังล้างค่า =", calc.result);
+  console.log("จำนวนเครื่องคิดเลขทั้งหมด =", Calculator.totalCalculators);
+  // ผลลัพธ์ที่คาดหวัง: 15, 6, 42, 5, 1 | ล่าสุด 1 | หลังล้างค่า 0 | ทั้งหมด 1
 }`,
-    vitestTestCode: `// BankAccount.test.js (รันด้วยคำสั่ง: npx vitest run)
-import { describe, it, expect } from "vitest";
-import { BankAccount } from "./BankAccount.js";
+    vitestTestCode: `// calculator.test.js (รันด้วยคำสั่ง: npx vitest run)
+import { describe, it, expect, beforeEach } from "vitest";
+import { Calculator } from "./calculator.js";
 
-describe("Lab 5: BankAccount Encapsulation Tests", () => {
-  it("1. ควรเปิดบัญชีพร้อมเงินเริ่มต้นและฝากเงินเพิ่มได้ถูกต้อง", () => {
-    const acc = new BankAccount("ACC-001", "สมหญิง มีสุข", 1000);
-    acc.deposit(500);
-    expect(acc.balance).toBe(1500);
+describe("Lab 5: Calculator Encapsulation (#private, Getter/Setter, static)", () => {
+  let calc;
+
+  beforeEach(() => {
+    calc = new Calculator("สมหญิง มีสุข");
   });
 
-  it("2. ควรปฏิเสธการถอนเงินเมื่อยอดเงินไม่เพียงพอ", () => {
-    const acc = new BankAccount("ACC-002", "สมชาย ชาตรี", 500);
-    const success = acc.withdraw(1000);
-    expect(success).toBe(false);
-    expect(acc.balance).toBe(500);
+  it("1. ทั้ง 5 เมธอด (+, -, *, /, % MOD) ควรคำนวณได้ถูกต้องเหมือนใบงานที่ 4", () => {
+    expect(calc.add(10, 5)).toBe(15);
+    expect(calc.subtract(10, 4)).toBe(6);
+    expect(calc.multiply(6, 7)).toBe(42);
+    expect(calc.divide(10, 3)).toBeCloseTo(3.33, 2);
+    expect(calc.modulo(10, 3)).toBe(1);
   });
 
-  it("3. ควรโยน Error เมื่อฝากเงินหรือถอนเงินน้อยกว่าเท่ากับ 0", () => {
-    const acc = new BankAccount("ACC-003", "มานี มีนา", 500);
-    expect(() => acc.deposit(-100)).toThrowError("ยอดเงินฝากต้องมากกว่า 0 บาท");
-    expect(() => acc.withdraw(0)).toThrowError("ยอดเงินที่ต้องการถอนต้องมากกว่า 0 บาท");
+  it("2. Getter result ควรเริ่มที่ 0 และคืนค่าผลลัพธ์ล่าสุดเสมอ", () => {
+    expect(calc.result).toBe(0);
+    calc.add(10, 5);
+    expect(calc.result).toBe(15);
+    calc.multiply(6, 7);
+    expect(calc.result).toBe(42);
   });
 
-  it("4. Setter ควรตรวจสอบความถูกต้องเมื่อเปลี่ยนชื่อเจ้าของบัญชี", () => {
-    const acc = new BankAccount("ACC-004", "สมศักดิ์", 0);
-    acc.accountHolder = "สมศักดิ์ รักเรียน";
-    expect(acc.accountHolder).toBe("สมศักดิ์ รักเรียน");
-    expect(() => { acc.accountHolder = " "; }).toThrowError("ชื่อเจ้าของบัญชีต้องมีอย่างน้อย 2 ตัวอักษร");
+  it("3. ภายนอกต้องแก้ไข result โดยตรงไม่ได้ (Encapsulation)", () => {
+    calc.add(10, 5);
+    expect(() => { calc.result = 999; }).toThrowError(TypeError);
+    expect(calc.result).toBe(15);
   });
 
-  it("5. การนับจำนวนบัญชีแบบ Static ต้องเพิ่มขึ้นถูกต้อง", () => {
-    const initial = BankAccount.totalAccountsOpened;
-    new BankAccount("ACC-005", "ทดสอบ 1");
-    new BankAccount("ACC-006", "ทดสอบ 2");
-    expect(BankAccount.totalAccountsOpened).toBe(initial + 2);
+  it("4. หารหรือ MOD ด้วย 0 ต้องโยน Error และผลลัพธ์เดิมต้องไม่เปลี่ยน", () => {
+    calc.add(10, 5);
+    expect(() => calc.divide(10, 0)).toThrowError("ห้ามหารด้วย 0");
+    expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    expect(calc.result).toBe(15);
+  });
+
+  it("5. เมธอด clear ควรล้างผลลัพธ์กลับเป็น 0", () => {
+    calc.add(10, 5);
+    calc.clear();
+    expect(calc.result).toBe(0);
+  });
+
+  it("6. Setter ownerName ควรตรวจสอบชื่อก่อนบันทึก", () => {
+    calc.ownerName = "  สมชาย ชาตรี  ";
+    expect(calc.ownerName).toBe("สมชาย ชาตรี");
+    expect(() => { calc.ownerName = " "; }).toThrowError("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
+    expect(calc.ownerName).toBe("สมชาย ชาตรี");
+  });
+
+  it("7. static totalCalculators ควรเพิ่มขึ้นทุกครั้งที่สร้างเครื่องใหม่", () => {
+    const initial = Calculator.totalCalculators;
+    new Calculator("ทดสอบ 1");
+    new Calculator("ทดสอบ 2");
+    expect(Calculator.totalCalculators).toBe(initial + 2);
   });
 });`,
-    aiPromptChallenge: "ให้ AI ช่วยวิเคราะห์ว่าคลาส BankAccount ด้วย `#balance` ใน JS กับ `private _balance` ใน TS แตกต่างกันอย่างไรในระดับ Runtime เมื่อถูกเข้าถึงจากภายนอก",
+    aiPromptChallenge: "ให้ AI ช่วยวิเคราะห์ว่าคลาส Calculator ที่ใช้ `#result` ใน JS กับ `private _result` ใน TS แตกต่างกันอย่างไรในระดับ Runtime เมื่อมีคนพยายามแก้ผลลัพธ์จากภายนอก แล้วทดลองรันจริงเพื่อยืนยันคำตอบ",
     submissionRequirements: [
-      "ไฟล์ `BankAccount.js` และ `BankAccount.test.js` (สามารถต่อยอด `BankAccount.ts` ได้)",
-      "ภาพแผนภาพ UML Class Diagram ของคลาส BankAccount",
+      "ไฟล์ `calculator.js` (และต่อยอด `calculator.ts` ได้) ที่มีครบทั้ง 5 เมธอดคำนวณ, `clear()`, Getter/Setter และ `static`",
+      "ไฟล์ `calculator.test.js` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 7 เคส (สีเขียว)",
+      "ภาพแผนภาพ UML Class Diagram ของคลาส Calculator",
+      "ตาราง AI Disclosure Log ในไฟล์ `README.md`",
       "ลิงก์ GitHub ส่งโครงงานร่างครั้งที่ 1 (โจทย์ + Class Diagram อย่างน้อย 4 คลาส)"
     ],
     rubrics: [
-      { criterion: "การประยุกต์ใช้ Encapsulation (#private) และ Getter/Setter", points: 4, description: "ตัวแปรถูกซ่อนอย่างมิดชิดและ Setter ตรวจสอบความถูกต้อง" },
-      { criterion: "การใช้งาน Constructor และ Static Property", points: 3, description: "ดักเงินติดลบและนับจำนวนบัญชีถูกต้อง" },
-      { criterion: "ความถูกต้องของชุดทดสอบ Vitest (5 เคส)", points: 2, description: "รันผ่านทุกเคสทดสอบ" },
-      { criterion: "แบบร่างโครงงานครั้งที่ 1 และ AI Log", points: 1, description: "ส่งงานตรงเวลาและครบถ้วน" }
+      { criterion: "การประยุกต์ใช้ Encapsulation (#private) และ Getter/Setter", points: 4, description: "`#result` แก้จากภายนอกไม่ได้ และ Setter ตรวจสอบชื่อก่อนบันทึก" },
+      { criterion: "เมธอดคำนวณ, Constructor และ Static Property", points: 3, description: "คำนวณครบ 5 ตัวดำเนินการ ดักตัวหารเป็น 0 และนับจำนวนเครื่องถูกต้อง" },
+      { criterion: "ความถูกต้องของชุดทดสอบ Vitest (7 เคส)", points: 2, description: "รัน `npx vitest run` ผ่านทุกกรณีทดสอบ" },
+      { criterion: "แผนภาพ UML, แบบร่างโครงงานครั้งที่ 1 และ AI Log", points: 1, description: "ส่งงานตรงเวลาและครบถ้วน" }
     ]
   },
   {

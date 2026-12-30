@@ -20,7 +20,7 @@ export const ProjectAndAIEthics: React.FC = () => {
 | ว/ด/ป | เครื่องมือ AI แชทฟรีที่ใช้ | Prompt / คำสั่งที่ป้อนให้ AI | โค้ดหรือคำแนะนำที่ AI เสนอ | การตรวจสอบและแก้ไขด้วยตนเอง (Human Verification) |
 | :---: | :--- | :--- | :--- | :--- |
 | 15/01/69 | Google Gemini (Free) | "ช่วยอธิบายวิธีดักค่า price ติดลบและ paymentType ผิดใน calculateOrder ด้วย JavaScript ES6+" | เสนอใช้ Guard Clauses และ Array.includes() เช็กช่องทางชำระเงิน | นำมาเขียนใน \`orderCalculator.js\` เพิ่มเช็ก \`!Number.isFinite(price)\` และรัน \`npx vitest run\` ผ่านครบ 4 เคส |
-| 22/01/69 | ChatGPT (Free) | "ช่วยเสนอ Edge Cases สำหรับทดสอบคลาส BankAccount ที่ใช้ #balance ใน JavaScript ES6+" | เสนอเคสฝากเงิน 0 บาท, ถอนเกินยอดคงเหลือ และชื่อเจ้าของบัญชีว่างเปล่า | นำเคสที่ AI เสนอมาเขียนใน \`BankAccount.test.js\` และทดสอบรันผ่านครบ 5 เคส |
+| 22/01/69 | ChatGPT (Free) | "ช่วยเสนอ Edge Cases สำหรับทดสอบคลาส Calculator ที่ใช้ #result ใน JavaScript ES6+" | เสนอเคสหารด้วย 0, MOD ด้วย 0 แล้วผลลัพธ์เดิมต้องไม่เปลี่ยน และชื่อเจ้าของเครื่องว่างเปล่า | นำเคสที่ AI เสนอมาเขียนใน \`calculator.test.js\` และทดสอบรันผ่านครบ 7 เคส |
 
 **คำรับรองของนักศึกษา:**  
 ข้าพเจ้าขอรับรองว่าได้ตรวจสอบ ทำความเข้าใจ และทดสอบความถูกต้องของโค้ดทุกส่วนด้วยตนเอง และเปิดเผยการใช้ AI ตามความเป็นจริง`;

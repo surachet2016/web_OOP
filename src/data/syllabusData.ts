@@ -305,7 +305,7 @@ describe("เครื่องคิดเลขอย่างง่าย (Ty
       "ความแตกต่างระหว่าง Instance Member กับ Static Member (Utility Methods)",
       "การอ่านและเขียนสัญลักษณ์ UML Class Diagram เบื้องต้น"
     ],
-    labWorksheet: "ใบงานที่ 5 ส่วนที่ 1 (BankAccount.js): วาด Class Diagram ระบบบัญชีธนาคาร และแปลงเป็นคลาส BankAccount ด้วย JavaScript (ES6+) พร้อมเมธอด deposit, withdraw และประวัติธุรกรรม",
+    labWorksheet: "ใบงานที่ 5 ส่วนที่ 1 (calculator.js): ต่อยอดเครื่องคิดเลขจากใบงานที่ 4 วาด Class Diagram ของคลาส Calculator แล้วแปลงเป็นโค้ด JavaScript (ES6+) พร้อม constructor, เมธอด +, -, *, /, % (MOD) และ static นับจำนวนเครื่อง",
     aiPromptTask: "พิมพ์คำอธิบายโจทย์ร้านกาแฟใน AI แชทฟรี ให้เสนอ Class Diagram แบบ Mermaid.js สำหรับนำไปเขียนเป็นคลาส JavaScript (ES6+) แล้วตรวจทานความถูกต้องด้วยตนเอง",
     jsCode: `// === JavaScript (ES6) ===
 class CoffeeCup {
@@ -371,7 +371,7 @@ console.log("ยอดแก้วสะสม:", CoffeeCup.totalCupsSold);`
       "ส่งแบบร่างโครงงานครั้งที่ 1 (Problem Domain & Initial Class Diagram)",
       "ทดสอบย่อยครั้งที่ 2: การออกแบบคลาสและการห่อหุ้มข้อมูล (ห้ามใช้ AI)"
     ],
-    labWorksheet: "ใบงานที่ 5 ส่วนที่ 2 (BankAccount.js): ใช้ #balance แบบ Private ป้องกันการแก้ไขยอดเงินโดยตรง เขียน Getter/Setter ตรวจสอบยอดติดลบ ทดสอบด้วย BankAccount.test.js (5 เคส) และส่งโครงงานร่าง 1",
+    labWorksheet: "ใบงานที่ 5 ส่วนที่ 2 (calculator.js): เก็บผลลัพธ์ล่าสุดใน #result แบบ Private ป้องกันการแก้ไขโดยตรง เขียน Getter/Setter ตรวจสอบข้อมูล ทดสอบด้วย calculator.test.js (7 เคส) และส่งโครงงานร่าง 1",
     aiPromptTask: "คัดลอกคลาส JS (ES6+) ไปถาม AI แชทฟรีว่ามีช่องโหว่ด้าน Data Integrity ตรงไหน (เช่น ตัวแปรใดยังถูกแก้จากภายนอกได้แทนการใช้ #private field)",
     jsCode: `// === JavaScript (ES6 / ES2022) ===
 class UserProfile {

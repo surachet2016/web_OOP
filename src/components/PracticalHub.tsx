@@ -244,69 +244,180 @@ console.log("10 % 3 (MOD) =", calc.modulo(10, 3));`,
   {
     id: "ex2",
     labNumber: 5,
-    title: "แล็บ 5: การสร้างคลาส BankAccount และ Encapsulation",
-    description: "ทดสอบการสร้างคลาส การซ่อนข้อมูลยอดเงิน และการป้องกันการถอนเงินเกินบัญชี",
-    defaultJsCode: `// ทดสอบภาคปฏิบัติ: Encapsulation & Class Design
-class BankAccount {
-  #balance = 0; // private field
+    title: "แล็บ 5: คลาสเครื่องคิดเลขและ Encapsulation",
+    description: "ต่อยอดเครื่องคิดเลขจากแล็บ 4 ให้จำผลลัพธ์ล่าสุดไว้ใน #result ที่ภายนอกแก้ไขไม่ได้ พร้อม Getter/Setter และ static",
+    defaultJsCode: `"use strict";
+// ทดสอบภาคปฏิบัติ แล็บ 5: Calculator + Encapsulation
+class Calculator {
+  static totalCalculators = 0; // นับจำนวนเครื่องคิดเลขทั้งหมด (เป็นของคลาส)
 
-  constructor(accountNumber, initialDeposit = 0) {
-    this.accountNumber = accountNumber;
-    if (initialDeposit > 0) this.#balance = initialDeposit;
+  #result = 0;     // ผลลัพธ์ล่าสุด (ภายนอกแก้ไขโดยตรงไม่ได้)
+  #ownerName = ""; // ชื่อเจ้าของเครื่อง
+
+  constructor(ownerName) {
+    this.ownerName = ownerName; // เรียกผ่าน Setter เพื่อตรวจชื่อ
+    Calculator.totalCalculators++;
   }
 
-  deposit(amount) {
-    if (amount <= 0) throw new Error("ยอดเงินฝากต้องมากกว่า 0");
-    this.#balance += amount;
-    console.log(\`ฝากเงินสำเร็จ +\${amount} บาท\`);
+  // [ตัวอย่าง] บวก (+) แล้วเก็บผลลัพธ์ไว้ใน #result
+  add(a, b) {
+    this.#result = a + b;
+    return this.#result;
   }
 
-  withdraw(amount) {
-    if (amount > this.#balance) {
-      console.warn("ยอดเงินคงเหลือไม่พอสำหรับการถอน!");
-      return false;
+  // [ตัวอย่าง] ลบ (-)
+  subtract(a, b) {
+    this.#result = a - b;
+    return this.#result;
+  }
+
+  // [ตัวอย่าง] คูณ (*)
+  multiply(a, b) {
+    this.#result = a * b;
+    return this.#result;
+  }
+
+  // TODO 1: หาร (/) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    this.#result = a / b;
+    return this.#result;
+  }
+
+  // TODO 2: หารเอาเศษ (% MOD) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    this.#result = a % b;
+    return this.#result;
+  }
+
+  // TODO 3: ล้างผลลัพธ์กลับเป็น 0 (ปุ่ม C)
+  clear() {
+    this.#result = 0;
+  }
+
+  // TODO 4: Getter อ่านผลลัพธ์ล่าสุด (ไม่มี Setter จึงอ่านได้อย่างเดียว)
+  get result() {
+    return this.#result;
+  }
+
+  get ownerName() {
+    return this.#ownerName;
+  }
+
+  // TODO 5: Setter ตรวจชื่อก่อนบันทึก
+  set ownerName(newName) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
     }
-    this.#balance -= amount;
-    console.log(\`ถอนเงินสำเร็จ -\${amount} บาท\`);
-    return true;
-  }
-
-  getBalance() {
-    return this.#balance;
+    this.#ownerName = newName.trim();
   }
 }
 
-const myAcc = new BankAccount("07-034-206", 1000);
-console.log("ยอดเงินเริ่มต้น =", myAcc.getBalance(), "บาท");
-myAcc.deposit(500);
-myAcc.withdraw(300);
-console.log("ยอดเงินคงเหลือสุทธิ =", myAcc.getBalance(), "บาท");
-console.log("ทดลองถอนเงินเกินบัญชี 2000 บาท:");
-myAcc.withdraw(2000);`,
-    defaultTsCode: `// TypeScript Class
-class BankAccount {
-  private balance: number = 0;
+const calc = new Calculator("สมหญิง มีสุข");
+console.log("เจ้าของเครื่อง:", calc.ownerName);
+console.log("10 + 5 =", calc.add(10, 5));
+console.log("10 % 3 (MOD) =", calc.modulo(10, 3));
+console.log("6 * 7 =", calc.multiply(6, 7));
+console.log("ผลลัพธ์ล่าสุด =", calc.result);
 
-  constructor(public readonly accountNumber: string, initialDeposit: number = 0) {
-    if (initialDeposit > 0) this.balance = initialDeposit;
+try {
+  calc.result = 999; // แอบแก้ผลลัพธ์จากภายนอก
+} catch (err) {
+  console.log("แก้ result จากภายนอกไม่ได้:", err.name);
+}
+
+try {
+  calc.divide(10, 0);
+} catch (err) {
+  console.log("จับ Error ได้:", err.message);
+}
+console.log("ผลลัพธ์เดิมยังอยู่ครบ =", calc.result);
+
+calc.clear();
+console.log("หลังล้างค่า =", calc.result);
+console.log("จำนวนเครื่องคิดเลขทั้งหมด =", Calculator.totalCalculators);`,
+    defaultTsCode: `// TypeScript Equivalent (calculator.ts)
+class Calculator {
+  public static totalCalculators: number = 0; // นับจำนวนเครื่องคิดเลขทั้งหมด (เป็นของคลาส)
+
+  private _result: number = 0;     // ผลลัพธ์ล่าสุด (ภายนอกแก้ไขโดยตรงไม่ได้)
+  private _ownerName: string = ""; // ชื่อเจ้าของเครื่อง
+
+  constructor(ownerName: string) {
+    this.ownerName = ownerName; // เรียกผ่าน Setter เพื่อตรวจชื่อ
+    Calculator.totalCalculators++;
   }
 
-  public deposit(amount: number): void {
-    if (amount <= 0) throw new Error("ยอดฝากต้องมากกว่า 0");
-    this.balance += amount;
+  // [ตัวอย่าง] บวก (+) แล้วเก็บผลลัพธ์ไว้ใน _result
+  public add(a: number, b: number): number {
+    this._result = a + b;
+    return this._result;
   }
 
-  public getBalance(): number {
-    return this.balance;
+  // [ตัวอย่าง] ลบ (-)
+  public subtract(a: number, b: number): number {
+    this._result = a - b;
+    return this._result;
   }
-}`,
-    expectedOutput: `ยอดเงินเริ่มต้น = 1000 บาท
-ฝากเงินสำเร็จ +500 บาท
-ถอนเงินสำเร็จ -300 บาท
-ยอดเงินคงเหลือสุทธิ = 1200 บาท
-ทดลองถอนเงินเกินบัญชี 2000 บาท:
-ยอดเงินคงเหลือไม่พอสำหรับการถอน!`,
-    hint: "สังเกตว่าเราไม่สามารถเข้าถึง myAcc.#balance หรือ myAcc.balance ได้โดยตรงจากภายนอก"
+
+  // [ตัวอย่าง] คูณ (*)
+  public multiply(a: number, b: number): number {
+    this._result = a * b;
+    return this._result;
+  }
+
+  // TODO 1: หาร (/) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    this._result = a / b;
+    return this._result;
+  }
+
+  // TODO 2: หารเอาเศษ (% MOD) ดักตัวหารเป็น 0 ก่อนเก็บผลลัพธ์
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    this._result = a % b;
+    return this._result;
+  }
+
+  // TODO 3: ล้างผลลัพธ์กลับเป็น 0 (ปุ่ม C)
+  public clear(): void {
+    this._result = 0;
+  }
+
+  // TODO 4: Getter อ่านผลลัพธ์ล่าสุด (ไม่มี Setter จึงอ่านได้อย่างเดียว)
+  public get result(): number {
+    return this._result;
+  }
+
+  public get ownerName(): string {
+    return this._ownerName;
+  }
+
+  // TODO 5: Setter ตรวจชื่อก่อนบันทึก
+  public set ownerName(newName: string) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
+    }
+    this._ownerName = newName.trim();
+  }
+}
+
+const calc = new Calculator("สมหญิง มีสุข");
+console.log("10 + 5 =", calc.add(10, 5));
+console.log("ผลลัพธ์ล่าสุด =", calc.result);`,
+    expectedOutput: `เจ้าของเครื่อง: สมหญิง มีสุข
+10 + 5 = 15
+10 % 3 (MOD) = 1
+6 * 7 = 42
+ผลลัพธ์ล่าสุด = 42
+แก้ result จากภายนอกไม่ได้: TypeError
+จับ Error ได้: ห้ามหารด้วย 0
+ผลลัพธ์เดิมยังอยู่ครบ = 42
+หลังล้างค่า = 0
+จำนวนเครื่องคิดเลขทั้งหมด = 1`,
+    hint: "ลองเปลี่ยนชื่อใน new Calculator(\"สมหญิง มีสุข\") เป็น \"\" เพื่อดูว่า Setter โยน Error หรือไม่ หรือลองเขียน calc.#result นอกคลาสแล้วสังเกต SyntaxError"
   },
   {
     id: "ex3",
