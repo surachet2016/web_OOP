@@ -12,87 +12,105 @@ export const CH3_SLIDES: ChapterSlides = {
     {
       id: 1,
       title: "บทที่ 3: อาร์เรย์ ข้อความ และการประมวลผลข้อมูลทางธุรกิจ",
-      subtitle: "ประมวลผลชุดข้อมูลทางธุรกิจใน Modern JavaScript ด้วย .filter(), .map(), .reduce() และ Immutability",
+      subtitle: "ประมวลผลประวัติของเครื่องคิดเลขด้วย .filter(), .map(), .reduce() และ Immutability",
       bullets: [
-        "ในระบบธุรกิจ เราไม่ได้ทำงานกับข้อมูลเดี่ยว ๆ แต่ทำงานกับ 'กลุ่มข้อมูล' (Collections of Data)",
-        "ตัวอย่าง: รายการสินค้าในตะกร้า, ประวัติการสั่งซื้อย้อนหลัง, รายชื่อลูกค้าในระบบ CRM",
+        "เครื่องคิดเลขจริงไม่ได้คิดแค่ครั้งเดียว แต่มี 'ประวัติการคำนวณ' หลายรายการ (Collections of Data)",
+        "บทนี้เราจะเก็บประวัติเป็นอาร์เรย์ แล้วค้นหา จัดรูปแบบ และสรุปผลจากประวัตินั้น",
         "การใช้ Higher-Order Functions ใน JavaScript ช่วยให้จัดการชุดข้อมูลได้สั้น กระชับ และไม่แก้ข้อมูลเดิม (Immutable)",
-        "ต่อยอดใน TypeScript: เพิ่ม Typed Arrays (`Product[]`) และ Tuple เพื่อป้องกันข้อมูลผิดชนิดหลุดเข้าอาร์เรย์"
+        "ต่อยอดใน TypeScript: เพิ่ม Typed Arrays (`Calculation[]`) และ Tuple เพื่อป้องกันข้อมูลผิดชนิดหลุดเข้าอาร์เรย์",
+        "เทคนิคเดียวกันนี้ใช้กับข้อมูลธุรกิจอื่นได้ทันที เช่น รายการขายหรือรายชื่อลูกค้า"
       ]
     },
     {
       id: 2,
       title: "อาร์เรย์ใน JavaScript และ การต่อยอด Typed Arrays ใน TypeScript",
       bullets: [
-        "ใน Modern JavaScript: อาร์เรย์เก็บข้อมูลหลายชนิดปนกันได้ แต่ในงานธุรกิจควรเก็บชนิดเดียวกันและตรวจด้วย `typeof` / `every()`",
-        "ต่อยอดใน TypeScript: กำหนด `ชนิดข้อมูล[]` เช่น `number[]`, `string[]`, `Product[]` หรือ `Array<ชนิดข้อมูล>`",
+        "ใน Modern JavaScript: อาร์เรย์เก็บข้อมูลหลายชนิดปนกันได้ แต่ควรเก็บชนิดเดียวกันและตรวจด้วย `typeof` / `every()`",
+        "ต่อยอดใน TypeScript: กำหนด `ชนิดข้อมูล[]` เช่น `number[]`, `string[]` หรือ `Array<ชนิดข้อมูล>`",
         "ประโยชน์ของ Typed Array: ห้ามไม่ให้เผลอ `.push()` ข้อมูลผิดประเภทเข้าไปในอาร์เรย์"
       ],
       hasCode: true,
       jsCode: `// JavaScript: เก็บอะไรปนกันก็ได้ เสี่ยงบั๊ก
-const prices = [100, 250, "สามร้อย", false];
-const total = prices.reduce((sum, p) => sum + p, 0);
-console.log(total); // "350สามร้อยfalse" (ผลลัพธ์เพี้ยน!)`,
+const results = [15, 6, "สี่สิบสอง", 5];
+const total = results.reduce((sum, value) => sum + value, 0);
+console.log(total); // "21สี่สิบสอง5" (ผลลัพธ์เพี้ยน!)
+
+// ตรวจก่อนรวม
+const allNumbers = results.every((value) => typeof value === "number");
+console.log(allNumbers); // false`,
       tsCode: `// TypeScript: บังคับประเภทชัดเจน
-const prices: number[] = [100, 250];
-// prices.push("สามร้อย"); // Error: Type 'string' is not assignable to parameter of type 'number'.
-// prices.push(false);     // Error ทันที! ป้องกันบั๊กได้อย่างสมบูรณ์`
+const results: number[] = [15, 6, 42, 5];
+// results.push("สี่สิบสอง"); // Error: 'string' ใส่ใน number[] ไม่ได้
+
+const total: number = results.reduce((sum, value) => sum + value, 0);
+console.log(total); // 68`
     },
     {
       id: 3,
       title: "ทูเพิล (Tuple): อาร์เรย์ที่มีโครงสร้างคงที่",
       bullets: [
         "Tuple คืออาร์เรย์ที่ระบุทั้ง 'จำนวนสมาชิก' และ 'ชนิดข้อมูลของแต่ละตำแหน่ง' อย่างชัดเจน",
-        "ตัวอย่างการใช้งาน:",
-        "• พิกัดทางภูมิศาสตร์: `[number, number]` (ละติจูด, ลองจิจูด)",
-        "• รหัสและชื่อสาขา: `[number, string]` เช่น `[101, 'สาขานราธิวาส']`",
-        "• ผลลัพธ์สถานะและการทำงาน: `[boolean, string]` (สำเร็จหรือไม่, ข้อความอธิบาย)"
+        "ตัวอย่างในเครื่องคิดเลข:",
+        "• โจทย์ 1 ข้อ: `[number, string, number]` เช่น `[10, '+', 5]`",
+        "• ผลการหารแบบมีเศษ: `[number, number]` คือ (ผลหาร, เศษ)",
+        "ใช้ Destructuring แยกแต่ละตำแหน่งออกมาตั้งชื่อได้ทันที"
       ],
       hasCode: true,
-      jsCode: `// Modern JavaScript: Array ที่มีโครงสร้างตำแหน่งคงที่ + Destructuring
-const coordinate = [6.4255, 101.8253];
-const [lat, lng] = coordinate;
-console.log(\`พิกัด: \${lat}, \${lng}\`);
+      jsCode: `// Modern JavaScript: Array ตำแหน่งคงที่ + Destructuring
+const question = [10, "+", 5];
+const [a, operator, b] = question;
+console.log(\`โจทย์: \${a} \${operator} \${b}\`); // โจทย์: 10 + 5
 
-function processPayment() {
-  return [true, "การชำระเงินสำเร็จ"];
+// คืนค่า 2 ตัวพร้อมกัน: [ผลหาร, เศษ]
+function divideWithRemainder(x, y) {
+  return [Math.floor(x / y), x % y];
 }
-const [isSuccess, message] = processPayment();
-console.log(isSuccess, message);`,
+const [quotient, remainder] = divideWithRemainder(10, 3);
+console.log(quotient, remainder); // 3 1`,
       tsCode: `// TypeScript: Tuple กำหนดลำดับประเภท
-type GeoPoint = [number, number];
-const location: GeoPoint = [6.4255, 101.8253];
+type Question = [number, string, number];
+const question: Question = [10, "+", 5];
+const [a, operator, b] = question;
+console.log(\`โจทย์: \${a} \${operator} \${b}\`); // โจทย์: 10 + 5
 
-type ServiceResult = [boolean, string];
-function processPayment(): ServiceResult {
-  return [true, "การชำระเงินสำเร็จ"];
-}`
+// คืนค่า 2 ตัวพร้อมกัน: [ผลหาร, เศษ]
+function divideWithRemainder(x: number, y: number): [number, number] {
+  return [Math.floor(x / y), x % y];
+}
+const [quotient, remainder] = divideWithRemainder(10, 3);
+console.log(quotient, remainder); // 3 1`
     },
     {
       id: 4,
       title: "อาร์เรย์ของออบเจกต์ (Array of Custom Objects)",
       bullets: [
-        "การผสมผสาน Interface เข้ากับ Array: สร้าง Typed Collection สำหรับธุรกิจ",
-        "ทุก Element ในอาร์เรย์จะต้องมีโครงสร้างตรงตาม Interface ที่กำหนดไว้เป๊ะๆ"
+        "ประวัติการคำนวณ 1 รายการมีหลายข้อมูล จึงเก็บเป็นออบเจกต์ แล้วรวมหลายรายการไว้ในอาร์เรย์",
+        "ต่อยอดใน TypeScript: ทุก Element ในอาร์เรย์จะต้องมีโครงสร้างตรงตาม Interface ที่กำหนดไว้เป๊ะ ๆ"
       ],
       hasCode: true,
       jsCode: `// JavaScript
-const products = [
-  { id: "P1", name: "เม้าส์", price: 450 },
-  { id: "P2", name: "คีย์บอร์ด" } // ลืมใส่ price แต่ JS ไม่เตือน
-];`,
+const history = [
+  { id: 1, operator: "+", a: 10, b: 5, result: 15 },
+  { id: 2, operator: "*", a: 6, b: 7 } // ลืม result แต่ JS ไม่เตือน
+];
+
+console.log(history[0].result); // 15
+console.log(history[1].result); // undefined`,
       tsCode: `// TypeScript
-interface Product {
-  id: string;
-  name: string;
-  price: number;
+interface Calculation {
+  id: number;
+  operator: string;
+  a: number;
+  b: number;
+  result: number;
 }
 
-const products: Product[] = [
-  { id: "P1", name: "เม้าส์", price: 450 },
-  // { id: "P2", name: "คีย์บอร์ด" } // Error: Property 'price' is missing!
-  { id: "P2", name: "คีย์บอร์ด", price: 1200 }
-];`
+const history: Calculation[] = [
+  { id: 1, operator: "+", a: 10, b: 5, result: 15 },
+  // { id: 2, operator: "*", a: 6, b: 7 } // Error: ขาด 'result'
+  { id: 2, operator: "*", a: 6, b: 7, result: 42 }
+];
+console.log(history[1].result); // 42`
     },
     {
       id: 5,
@@ -117,87 +135,110 @@ const products: Product[] = [
       id: 7,
       title: "เจาะลึกการใช้งาน .filter()",
       bullets: [
-        "โจทย์: คัดกรองเฉพาะสินค้าที่มีสต็อกมากกว่า 0 และราคาต่ำกว่า 1,000 บาท"
+        "โจทย์: คัดเฉพาะรายการที่เป็นการบวก และได้ผลลัพธ์มากกว่า 100",
+        "`.filter()` คืนอาร์เรย์ใหม่ ส่วนประวัติเดิมยังอยู่ครบ"
       ],
       hasCode: true,
-      jsCode: `// Modern JavaScript: คัดกรองด้วย .filter() โดยไม่แก้ไขอาร์เรย์เดิม
-const products = [
-  { id: "P1", name: "เมาส์ไร้สาย", price: 650, stock: 12 },
-  { id: "P2", name: "คีย์บอร์ดเกมมิ่ง", price: 1500, stock: 5 },
-  { id: "P3", name: "สายชาร์จ", price: 250, stock: 0 }
+      jsCode: `// Modern JavaScript: คัดกรองด้วย .filter()
+const history = [
+  { id: 1, operator: "+", a: 10, b: 5, result: 15 },
+  { id: 2, operator: "+", a: 120, b: 80, result: 200 },
+  { id: 3, operator: "*", a: 50, b: 6, result: 300 }
 ];
 
-const availableItems = products.filter(
-  (p) => p.stock > 0 && p.price < 1000
+const largeSums = history.filter(
+  (item) => item.operator === "+" && item.result > 100
 );
-console.log(availableItems); // ได้เฉพาะเมาส์ไร้สาย`,
+console.log(largeSums.length); // 1
+console.log(largeSums[0].result); // 200
+console.log(history.length); // 3 (ของเดิมไม่หาย)`,
       tsCode: `// TypeScript: มี Type ช่วยแนะนำชื่อ Property
-interface InventoryItem {
-  id: string;
-  name: string;
-  price: number;
-  stock: number;
+interface Calculation {
+  id: number; operator: string; a: number; b: number; result: number;
 }
+const history: Calculation[] = [
+  { id: 1, operator: "+", a: 10, b: 5, result: 15 },
+  { id: 2, operator: "+", a: 120, b: 80, result: 200 },
+  { id: 3, operator: "*", a: 50, b: 6, result: 300 }
+];
 
-const availableItems: InventoryItem[] = products.filter(
-  (p: InventoryItem): boolean => p.stock > 0 && p.price < 1000
-);`
+const largeSums: Calculation[] = history.filter(
+  (item: Calculation): boolean => item.operator === "+" && item.result > 100
+);
+console.log(largeSums.length); // 1
+console.log(largeSums[0].result); // 200
+console.log(history.length); // 3 (ของเดิมไม่หาย)`
     },
     {
       id: 8,
       title: "เจาะลึกการใช้งาน .map()",
       bullets: [
-        "โจทย์: ต้องการสกัดเฉพาะ 'ชื่อสินค้าและราคาพร้อมภาษี' เพื่อนำไปแสดงผลบนหน้าเว็บ"
+        "โจทย์: แปลงประวัติแต่ละรายการให้เป็นข้อความที่อ่านง่าย เช่น `10 + 5 = 15` เพื่อแสดงบนหน้าจอ",
+        "เข้ามากี่รายการ ออกไปเท่านั้นรายการ แค่เปลี่ยนรูปแบบ"
       ],
       hasCode: true,
-      jsCode: `// Modern JavaScript: แปลงโครงสร้างข้อมูลด้วย .map()
-const products = [
-  { id: "P1", name: "เมาส์ไร้สาย", price: 650 },
-  { id: "P2", name: "คีย์บอร์ด", price: 1200 }
+      jsCode: `// Modern JavaScript: แปลงแต่ละรายการด้วย .map()
+const history = [
+  { a: 10, operator: "+", b: 5, result: 15 },
+  { a: 6, operator: "*", b: 7, result: 42 }
 ];
 
-const tags = products.map((p) => ({
-  title: p.name,
-  priceWithVat: Number((p.price * 1.07).toFixed(2))
-}));
-console.log(tags);`,
-      tsCode: `// TypeScript
-interface DisplayTag {
-  title: string;
-  priceWithVat: number;
-}
+const lines = history.map(
+  (item) => \`\${item.a} \${item.operator} \${item.b} = \${item.result}\`
+);
 
-const tags: DisplayTag[] = products.map((p: InventoryItem): DisplayTag => ({
-  title: p.name,
-  priceWithVat: Number((p.price * 1.07).toFixed(2))
-}));`
+console.log(lines[0]); // 10 + 5 = 15
+console.log(lines[1]); // 6 * 7 = 42`,
+      tsCode: `// TypeScript
+interface Calculation {
+  a: number; operator: string; b: number; result: number;
+}
+const history: Calculation[] = [
+  { a: 10, operator: "+", b: 5, result: 15 },
+  { a: 6, operator: "*", b: 7, result: 42 }
+];
+
+const lines: string[] = history.map(
+  (item: Calculation): string =>
+    \`\${item.a} \${item.operator} \${item.b} = \${item.result}\`
+);
+console.log(lines[0]); // 10 + 5 = 15
+console.log(lines[1]); // 6 * 7 = 42`
     },
     {
       id: 9,
       title: "เจาะลึกการใช้งาน .reduce()",
       bullets: [
-        "โจทย์: คำนวณยอดขายรวมของใบสั่งซื้อทั้งหมด โดยเริ่มต้นที่ 0 บาท",
-        "รูปแบบ: `array.reduce((accumulator, currentItem) => ..., initialValue)`"
+        "โจทย์: รวมผลลัพธ์ทุกรายการในประวัติ โดยเริ่มต้นที่ 0 (เหมือนปุ่ม M+ ของเครื่องคิดเลข)",
+        "รูปแบบ: `array.reduce((accumulator, currentItem) => ..., initialValue)`",
+        "ห้ามลืมค่าเริ่มต้น `0` ตัวสุดท้าย"
       ],
       hasCode: true,
-      jsCode: `// Modern JavaScript: สรุปยอดรวมด้วย .reduce() เริ่มต้นที่ 0
-const orders = [
-  { orderId: "O1", amount: 1500 },
-  { orderId: "O2", amount: 2500 }
+      jsCode: `// Modern JavaScript: รวมผลลัพธ์ด้วย .reduce() เริ่มที่ 0
+const history = [
+  { a: 10, operator: "+", b: 5, result: 15 },
+  { a: 6, operator: "*", b: 7, result: 42 }
 ];
 
-const totalSales = orders.reduce((sum, order) => sum + order.amount, 0);
-console.log("ยอดขายรวม:", totalSales, "บาท"); // 4000 บาท`,
-      tsCode: `// TypeScript: ระบุ Type ของ accumulator ป้องกันผิดพลาด
-interface OrderRecord {
-  orderId: string;
-  amount: number;
-}
+const total = history.reduce((sum, item) => sum + item.result, 0);
+console.log("ผลรวม:", total); // ผลรวม: 57
 
-const totalSales: number = orders.reduce(
-  (sum: number, order: OrderRecord): number => sum + order.amount,
+// รอบที่ 1: 0 + 15 = 15
+// รอบที่ 2: 15 + 42 = 57`,
+      tsCode: `// TypeScript: ระบุ Type ของ accumulator ป้องกันผิดพลาด
+interface Calculation {
+  a: number; operator: string; b: number; result: number;
+}
+const history: Calculation[] = [
+  { a: 10, operator: "+", b: 5, result: 15 },
+  { a: 6, operator: "*", b: 7, result: 42 }
+];
+
+const total: number = history.reduce(
+  (sum: number, item: Calculation): number => sum + item.result,
   0
-);`
+);
+console.log("ผลรวม:", total); // ผลรวม: 57`
     },
     {
       id: 10,
@@ -207,7 +248,7 @@ const totalSales: number = orders.reduce(
         "เมธอดที่พบบ่อย:",
         "• `.trim()`: ลบช่องว่างหัว-ท้าย",
         "• `.includes()`, `.startsWith()`, `.endsWith()`: ตรวจสอบคำ",
-        "• `.replace()` และ `.replaceAll()`: แทนที่ข้อความ",
+        "• `.replace()` และ `.replaceAll()`: แทนที่ข้อความ เช่น เปลี่ยน `*` เป็น `×` ก่อนแสดงบนหน้าจอ",
         "การใช้ Regex พื้นฐานตรวจสอบรูปแบบอีเมลหรือรหัสนักศึกษา: `/^[0-9]{2}-[0-9]{3}-[0-9]{3}$/`"
       ]
     },
@@ -226,11 +267,11 @@ const totalSales: number = orders.reduce(
       title: "สรุปบทที่ 3 และกิจกรรมปฏิบัติการใบงานที่ 3",
       bullets: [
         "สรุป: การประมวลผลชุดข้อมูลใน JavaScript ด้วย `.filter()`, `.map()`, `.reduce()` และ Immutability คือรากฐานสำคัญของเว็บแอปพลิเคชันยุคใหม่",
-        "ใบงานที่ 3 ในห้องปฏิบัติการ (`salesAnalytics.js`):",
-        "1. สร้างชุดข้อมูลจำลองสินค้า 8 รายการ (IT, FOOD, OFFICE)",
-        "2. ใช้ `.filter()` กรองเฉพาะสินค้าหมวด IT ที่ยอดขายเกิน 1,000 บาท",
-        "3. ใช้ `.map()` จัดรูปแบบรายงานสรุปเป็นข้อความรายบรรทัด",
-        "4. ใช้ `.reduce()` คำนวณยอดรวม + VAT 7% พร้อมรัน Vitest 5 เคส (รวมเคส Immutability)",
+        "ใบงานที่ 3 ในห้องปฏิบัติการ (`historyAnalytics.js`):",
+        "1. ใช้ข้อมูลประวัติการคำนวณ 8 รายการ (`+` `-` `*` `/`)",
+        "2. ใช้ `.filter()` กรองเฉพาะรายการบวกที่ผลลัพธ์มากกว่า 100",
+        "3. ใช้ `.map()` แปลงเป็นข้อความ เช่น `120 + 80 = 200`",
+        "4. ใช้ `.reduce()` หาผลรวมและค่าเฉลี่ย พร้อมรัน Vitest 5 เคส (รวมเคส Immutability)",
         "สัปดาห์หน้า: บทที่ 4 การออกแบบเมธอดเครื่องคิดเลข (+, -, *, /, % MOD) และ Vitest"
       ]
     }

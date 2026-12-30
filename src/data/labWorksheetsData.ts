@@ -27,96 +27,105 @@ export const LAB_WORKSHEETS: LabWorksheetItem[] = [
   {
     labNumber: 1,
     chapterNumber: 1,
-    titleTh: "ใบงานที่ 1: การติดตั้งสภาพแวดล้อม และโปรแกรมแรกด้วย Modern JavaScript",
-    titleEn: "Lab 1: Environment Setup, Hello World with Node.js (Modern JavaScript) & Git/AI Ethics",
+    titleTh: "ใบงานที่ 1: การติดตั้งสภาพแวดล้อม และเครื่องคิดเลขเครื่องแรกด้วย Modern JavaScript",
+    titleEn: "Lab 1: Environment Setup, My First Calculator Object with Node.js & Git/AI Ethics",
     week: "สัปดาห์ที่ 1",
     durationHours: 2,
     clos: ["CLO1", "CLO6"],
     objective: [
       "สามารถติดตั้งและตรวจสอบการทำงานของ Node.js (v24+ LTS) และ VS Code ได้",
-      "สามารถรันไฟล์ Modern JavaScript ด้วยคำสั่ง `node profile.js` และตั้งค่า ES Module ได้ถูกต้อง",
+      "สามารถรันไฟล์ Modern JavaScript ด้วยคำสั่ง `node myCalculator.js` และตั้งค่า ES Module ได้ถูกต้อง",
       "สามารถสร้าง Git Repository บน GitHub สำหรับเก็บงานตลอดภาคการศึกษา",
       "สามารถกรอกและบันทึกตารางการใช้ AI (AI Disclosure Log) ได้ถูกต้องตามจริยธรรม"
     ],
-    scenario: "บริษัท MIT Solutions ต้องการให้นักศึกษาเตรียมสภาพแวดล้อมการพัฒนา และเขียนสคริปต์แรกด้วย Modern JavaScript สำหรับแสดงข้อมูลโปรไฟล์นักศึกษา พร้อมทดสอบอัตโนมัติและบันทึกการส่งงานผ่าน Git",
+    scenario: "ตลอดเทอมนี้นักศึกษาจะพัฒนาเครื่องคิดเลขของตัวเองให้เก่งขึ้นทีละใบงาน เริ่มจากเตรียมสภาพแวดล้อม แล้วสร้างเครื่องคิดเลขเครื่องแรกเป็นออบเจกต์ง่าย ๆ ที่บอกชื่อเจ้าของ บวกเลขได้ และจำผลลัพธ์ได้ พร้อมทดสอบอัตโนมัติและส่งงานผ่าน Git",
     instructions: [
       "1. เปิด Terminal ใน VS Code ตรวจสอบเวอร์ชัน Node.js ด้วยคำสั่ง `node -v` (ต้องเป็น v24 ขึ้นไป)",
       "2. สร้างโฟลเดอร์ `mkdir oop-lab-01 && cd oop-lab-01` แล้วรัน `npm init -y`, `npm pkg set type=module`, `npm install -D vitest` (หากต่อยอด TypeScript ให้เพิ่ม `typescript tsx`)",
-      "3. สร้างไฟล์ `profile.js` (เป็นหลัก — หรือต่อยอด `profile.ts` ในแท็บ TS) ตามโค้ดเริ่มต้น",
-      "4. ทดลองรันด้วยคำสั่ง `node profile.js` (หรือ `npx tsx profile.ts`) และสังเกตผลลัพธ์ในคอนโซล",
-      "5. สร้างไฟล์ `profile.test.js` ตามชุดทดสอบด้านล่าง แล้วรัน `npx vitest run` ให้ผ่านทั้งหมด",
+      "3. สร้างไฟล์ `myCalculator.js` (เป็นหลัก — หรือต่อยอด `myCalculator.ts` ในแท็บ TS) ตามโค้ดเริ่มต้น แล้วเปลี่ยน `studentId` และ `ownerName` เป็นของตัวเอง",
+      "4. ทดลองรันด้วยคำสั่ง `node myCalculator.js` (หรือ `npx tsx myCalculator.ts`) และสังเกตผลลัพธ์ในคอนโซล",
+      "5. สร้างไฟล์ `myCalculator.test.js` ตามชุดทดสอบด้านล่าง แล้วรัน `npx vitest run` ให้ผ่านทั้งหมด",
       "6. ใช้คำสั่ง `git init`, `git add .`, `git commit -m 'Initial Lab 01'` แล้ว Push ขึ้น GitHub พร้อมแนบ AI Disclosure Log ฉบับแรกใน `README.md`"
     ],
-    starterCodeJs: `// === Modern JavaScript - profile.js ===
-export const studentProfile = {
+    starterCodeJs: `// === Modern JavaScript - myCalculator.js ===
+export const myCalculator = {
   studentId: "66010001",
-  name: "สมชาย ใจดี",
-  faculty: "คณะวิทยาการจัดการ",
-  major: "เทคโนโลยีดิจิทัลเพื่อธุรกิจ",
-  year: 2,
+  ownerName: "สมชาย ใจดี",
+  result: 0, // ผลลัพธ์ล่าสุด
+
+  add(a, b) {
+    this.result = a + b;
+    return this.result;
+  },
+
   displayInfo() {
-    return \`[\${this.studentId}] \${this.name} - \${this.major} (ปี \${this.year})\`;
+    return \`[\${this.studentId}] เครื่องคิดเลขของ \${this.ownerName} | ผลลัพธ์ล่าสุด: \${this.result}\`;
   }
 };
 
-// ทดสอบรันบน Terminal: node profile.js
+// ทดสอบรันบน Terminal: node myCalculator.js
 if (!process.env.VITEST) {
-  console.log("=== ข้อมูลนักศึกษา (Modern JavaScript) ===");
-  console.log(studentProfile.displayInfo());
-  // ผลลัพธ์ที่คาดหวัง: [66010001] สมชาย ใจดี - เทคโนโลยีดิจิทัลเพื่อธุรกิจ (ปี 2)
+  console.log("=== เครื่องคิดเลขเครื่องแรกของฉัน (Modern JavaScript) ===");
+  console.log("10 + 5 =", myCalculator.add(10, 5));
+  console.log(myCalculator.displayInfo());
+  // ผลลัพธ์ที่คาดหวัง: [66010001] เครื่องคิดเลขของ สมชาย ใจดี | ผลลัพธ์ล่าสุด: 15
 }`,
-    starterCodeTs: `// === TypeScript (ต่อยอด) - profile.ts ===
-export interface StudentProfile {
+    starterCodeTs: `// === TypeScript (ต่อยอด) - myCalculator.ts ===
+export interface MyCalculator {
   studentId: string;
-  name: string;
-  faculty: string;
-  major: string;
-  year: number;
+  ownerName: string;
+  result: number;
+  add(a: number, b: number): number;
   displayInfo(): string;
 }
 
-export const studentProfile: StudentProfile = {
+export const myCalculator: MyCalculator = {
   studentId: "66010001",
-  name: "สมชาย ใจดี",
-  faculty: "คณะวิทยาการจัดการ",
-  major: "เทคโนโลยีดิจิทัลเพื่อธุรกิจ",
-  year: 2,
+  ownerName: "สมชาย ใจดี",
+  result: 0, // ผลลัพธ์ล่าสุด
+
+  add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
+  },
+
   displayInfo(): string {
-    return \`[\${this.studentId}] \${this.name} - \${this.major} (ปี \${this.year})\`;
+    return \`[\${this.studentId}] เครื่องคิดเลขของ \${this.ownerName} | ผลลัพธ์ล่าสุด: \${this.result}\`;
   }
 };
 
-// ทดสอบรันบน Terminal: npx tsx profile.ts
+// ทดสอบรันบน Terminal: npx tsx myCalculator.ts
 if (!process.env.VITEST) {
-  console.log("=== ข้อมูลนักศึกษา (TypeScript) ===");
-  console.log(studentProfile.displayInfo());
-  // ผลลัพธ์ที่คาดหวัง: [66010001] สมชาย ใจดี - เทคโนโลยีดิจิทัลเพื่อธุรกิจ (ปี 2)
+  console.log("=== เครื่องคิดเลขเครื่องแรกของฉัน (TypeScript) ===");
+  console.log("10 + 5 =", myCalculator.add(10, 5));
+  console.log(myCalculator.displayInfo());
+  // ผลลัพธ์ที่คาดหวัง: [66010001] เครื่องคิดเลขของ สมชาย ใจดี | ผลลัพธ์ล่าสุด: 15
 }`,
-    vitestTestCode: `// profile.test.js (รันด้วยคำสั่ง: npx vitest run)
+    vitestTestCode: `// myCalculator.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect } from "vitest";
-import { studentProfile } from "./profile.js";
+import { myCalculator } from "./myCalculator.js";
 
-describe("Lab 1: Profile Test", () => {
-  it("1. ควรมีรหัสนักศึกษา 8 หลักและชื่อเป็นข้อความ", () => {
-    expect(studentProfile.studentId).toHaveLength(8);
-    expect(studentProfile.name).toBeTypeOf("string");
+describe("Lab 1: My First Calculator Test", () => {
+  it("1. ควรมีรหัสนักศึกษา 8 หลักและชื่อเจ้าของเป็นข้อความ", () => {
+    expect(myCalculator.studentId).toHaveLength(8);
+    expect(myCalculator.ownerName).toBeTypeOf("string");
   });
 
-  it("2. เมธอด displayInfo() ควรแสดงข้อมูลนักศึกษาครบถ้วน", () => {
-    const info = studentProfile.displayInfo();
-    expect(info).toContain("66010001");
-    expect(info).toContain("สมชาย ใจดี");
+  it("2. เมธอด add() ควรบวกถูกต้อง และ displayInfo() ควรแสดงผลลัพธ์ล่าสุด", () => {
+    expect(myCalculator.add(10, 5)).toBe(15);
+    expect(myCalculator.displayInfo()).toContain(myCalculator.ownerName);
+    expect(myCalculator.displayInfo()).toContain("ผลลัพธ์ล่าสุด: 15");
   });
 });`,
     aiPromptChallenge: "ให้นักศึกษาใช้ AI ถามว่า 'เหตุใด Node.js ยุคใหม่จึงแนะนำให้ตั้งค่า type: module ใน package.json และ TypeScript ช่วยต่อยอดจาก JavaScript ตรงไหนบ้าง?' จากนั้นสรุปใจความและบันทึกลงใน AI Disclosure Log",
     submissionRequirements: [
-      "ลิงก์ GitHub Repository ที่มีไฟล์ `profile.js`, `profile.test.js` (และ `profile.ts` หากต่อยอด) พร้อม commit history ชัดเจน",
-      "ภาพถ่ายหน้าจอ Terminal ขณะรัน `node profile.js` และ `npx vitest run` สำเร็จ",
+      "ลิงก์ GitHub Repository ที่มีไฟล์ `myCalculator.js`, `myCalculator.test.js` (และ `myCalculator.ts` หากต่อยอด) พร้อม commit history ชัดเจน",
+      "ภาพถ่ายหน้าจอ Terminal ขณะรัน `node myCalculator.js` และ `npx vitest run` สำเร็จ",
       "ไฟล์ `README.md` ที่แนบตาราง AI Disclosure Log ฉบับแรก"
     ],
     rubrics: [
-      { criterion: "ความถูกต้องของการตั้งค่า Node.js ES Module และรันสำเร็จ", points: 4, description: "รัน `node profile.js` และ `npx vitest run` ผ่านโดยไม่มี Error" },
-      { criterion: "โครงสร้าง Object และ Method ใน Modern JavaScript", points: 3, description: "มี Property และ displayInfo() ครบถ้วนตามโจทย์" },
+      { criterion: "ความถูกต้องของการตั้งค่า Node.js ES Module และรันสำเร็จ", points: 4, description: "รัน `node myCalculator.js` และ `npx vitest run` ผ่านโดยไม่มี Error" },
+      { criterion: "โครงสร้าง Object และ Method ใน Modern JavaScript", points: 3, description: "มี Property, add() และ displayInfo() ครบถ้วนตามโจทย์" },
       { criterion: "การจัดเก็บและส่งงานผ่าน Git/GitHub", points: 2, description: "มี commit history ชัดเจนและ push สำเร็จ" },
       { criterion: "ความสมบูรณ์ของ AI Disclosure Log", points: 1, description: "บันทึกการใช้ AI อย่างโปร่งใส" }
     ]
@@ -124,178 +133,160 @@ describe("Lab 1: Profile Test", () => {
   {
     labNumber: 2,
     chapterNumber: 2,
-    titleTh: "ใบงานที่ 2: การพัฒนาฟังก์ชันคำนวณราคาและ Defensive Validation",
-    titleEn: "Lab 2: Price Calculation, Payment Types & Defensive Data Validation",
+    titleTh: "ใบงานที่ 2: ฟังก์ชันเครื่องคิดเลขที่ตรวจข้อมูลก่อนคำนวณ (Defensive Validation)",
+    titleEn: "Lab 2: Safe Calculator Function, Operator Types & Defensive Data Validation",
     week: "สัปดาห์ที่ 2 - 3",
     durationHours: 2,
     clos: ["CLO1", "CLO3", "CLO4"],
     objective: [
       "สามารถเขียนฟังก์ชันคำนวณด้วย Modern JavaScript พร้อม Default Values และ Nullish Coalescing (`??`) ได้",
-      "สามารถเขียนเงื่อนไข Defensive Data Validation ป้องกันราคาติดลบ จำนวนศูนย์ ส่วนลดเกิน 100% หรือช่องทางชำระเงินผิดได้",
+      "สามารถเขียนเงื่อนไข Defensive Data Validation ป้องกันค่าที่ไม่ใช่ตัวเลข เครื่องหมายผิด ตัวหารเป็น 0 และจำนวนทศนิยมเกินขอบเขตได้",
       "สามารถใช้ Optional Chaining (`?.`) ป้องกันข้อผิดพลาดจากข้อมูลที่ไม่สมบูรณ์ได้",
       "สามารถต่อยอดกำกับชนิดข้อมูลด้วย Interface และ Union Types ใน TypeScript ได้"
     ],
-    scenario: "ร้านค้าออนไลน์ต้องการระบบคำนวณราคาสินค้ารวม (คำนวณส่วนลดและภาษีมูลค่าเพิ่ม 7%) ที่รับออบเจกต์คำสั่งซื้อ `{ orderId, price, quantity, discountPercent, paymentType }` พร้อมระบบตรวจสอบความถูกต้องของข้อมูลทุกฟิลด์ก่อนคำนวณ",
+    scenario: "เครื่องคิดเลขจากใบงานที่ 1 บวกได้อย่างเดียว และยังเชื่อทุกอย่างที่ผู้ใช้กด ใบงานนี้ให้สร้างฟังก์ชัน `calculate(input)` ที่รับออบเจกต์ `{ a, b, operator, decimals }` คำนวณได้ 5 เครื่องหมาย (`+` `-` `*` `/` `%`) และตรวจข้อมูลทุกช่องก่อนคำนวณเสมอ",
     instructions: [
       "1. เตรียมโฟลเดอร์โปรเจกต์ `mkdir oop-lab-02 && cd oop-lab-02` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest`",
-      "2. สร้างไฟล์ `orderCalculator.js` (เป็นหลัก — หรือต่อยอด `orderCalculator.ts`) กำหนดรายการช่องทางชำระเงินที่รองรับ (`\"CASH\"`, `\"PROMPTPAY\"`, `\"CREDIT_CARD\"`)",
-      "3. พัฒนาฟังก์ชัน `calculateOrder(order)` ที่รับพารามิเตอร์แบบ Object และคืนค่า `{ orderId, subtotal, discountAmount, vatAmount, grandTotal }`",
-      "4. เขียน Defensive Validation ดัก Error กรณี `price <= 0`, `quantity <= 0`, `discountPercent < 0 || discountPercent > 100`, หรือ `paymentType` ไม่ถูกต้อง",
-      "5. รันทดสอบด้วย `node orderCalculator.js` และเขียนไฟล์ `orderCalculator.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
+      "2. สร้างไฟล์ `safeCalculator.js` (เป็นหลัก — หรือต่อยอด `safeCalculator.ts`) กำหนดรายการเครื่องหมายที่รองรับ `VALID_OPERATORS` (`\"+\"`, `\"-\"`, `\"*\"`, `\"/\"`, `\"%\"`)",
+      "3. พัฒนาฟังก์ชัน `calculate(input)` ที่รับพารามิเตอร์แบบ Object และคืนค่า `{ expression, result }` เช่น `{ expression: '10 / 3 = 3.33', result: 3.33 }`",
+      "4. เขียน Defensive Validation ดัก Error 4 กรณี: `a` หรือ `b` ไม่ใช่ตัวเลข, `operator` ไม่อยู่ในรายการ, หารหรือ MOD ด้วย 0, และ `decimals` ไม่ใช่จำนวนเต็ม 0–10",
+      "5. รันทดสอบด้วย `node safeCalculator.js` และเขียนไฟล์ `safeCalculator.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
       "6. สัปดาห์ที่ 3: เตรียมตัวสอบ Quiz 1 เดี่ยวในห้องแล็บ (ห้ามใช้ AI)"
     ],
-    starterCodeJs: `// orderCalculator.js (Modern JavaScript)
-export const VALID_PAYMENT_TYPES = ["CASH", "PROMPTPAY", "CREDIT_CARD"];
+    starterCodeJs: `// safeCalculator.js (Modern JavaScript)
+export const VALID_OPERATORS = ["+", "-", "*", "/", "%"];
 
-export function calculateOrder(order) {
-  if (!order || order.price <= 0) {
-    throw new Error("ราคาสินค้าต้องมากกว่า 0 บาท");
+export function calculate(input) {
+  const a = input?.a; // ?. ป้องกัน Crash เมื่อไม่ได้ส่ง input
+  const b = input?.b;
+  const operator = input?.operator;
+  const decimals = input?.decimals ?? 2; // ไม่ส่งมา = ทศนิยม 2 ตำแหน่ง
+
+  // ตรวจข้อมูลทุกช่องก่อนคำนวณ (Guard Clauses)
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    throw new Error("a และ b ต้องเป็นตัวเลข");
   }
-  if (order.quantity <= 0) {
-    throw new Error("จำนวนสินค้าต้องอย่างน้อย 1 ชิ้น");
+  if (!VALID_OPERATORS.includes(operator)) {
+    throw new Error("เครื่องหมายไม่ถูกต้อง");
   }
-  const discountPercent = order.discountPercent ?? 0;
-  if (discountPercent < 0 || discountPercent > 100) {
-    throw new Error("ส่วนลดต้องอยู่ระหว่าง 0 ถึง 100 เปอร์เซ็นต์");
+  if ((operator === "/" || operator === "%") && b === 0) {
+    throw new Error("ห้ามหารด้วย 0");
   }
-  if (!VALID_PAYMENT_TYPES.includes(order.paymentType)) {
-    throw new Error("ช่องทางชำระเงินไม่ถูกต้อง");
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 10) {
+    throw new Error("จำนวนทศนิยมต้องเป็นจำนวนเต็ม 0 ถึง 10");
   }
 
-  const subtotal = order.price * order.quantity;
-  const discountAmount = Number((subtotal * (discountPercent / 100)).toFixed(2));
-  const taxableAmount = subtotal - discountAmount;
-  const vatAmount = Number((taxableAmount * 0.07).toFixed(2));
-  const grandTotal = Number((taxableAmount + vatAmount).toFixed(2));
+  let answer;
+  if (operator === "+") answer = a + b;
+  else if (operator === "-") answer = a - b;
+  else if (operator === "*") answer = a * b;
+  else if (operator === "/") answer = a / b;
+  else answer = a % b;
 
-  return {
-    orderId: order.orderId,
-    subtotal,
-    discountAmount,
-    vatAmount,
-    grandTotal
-  };
+  const result = Number(answer.toFixed(decimals));
+  return { expression: \`\${a} \${operator} \${b} = \${result}\`, result };
 }
 
-// ทดสอบรันผลลัพธ์บน Terminal: node orderCalculator.js
+// ทดสอบรันผลลัพธ์บน Terminal: node safeCalculator.js
 if (!process.env.VITEST) {
-  const result = calculateOrder({
-    orderId: "ORD-001",
-    price: 100,
-    quantity: 2,
-    discountPercent: 10,
-    paymentType: "PROMPTPAY"
-  });
-  console.log("=== ผลการคำนวณคำสั่งซื้อ (JS) ===");
-  console.log(result);
-  // ผลลัพธ์ที่คาดหวัง: { orderId: 'ORD-001', subtotal: 200, discountAmount: 20, vatAmount: 12.6, grandTotal: 192.6 }
+  console.log("=== เครื่องคิดเลขที่ตรวจข้อมูลก่อนคำนวณ (JS) ===");
+  console.log(calculate({ a: 10, b: 5, operator: "+" }));
+  console.log(calculate({ a: 10, b: 3, operator: "/" }));
+  console.log(calculate({ a: 10, b: 3, operator: "/", decimals: 4 }));
+  // ผลลัพธ์ที่คาดหวัง: 15, 3.33, 3.3333
 }`,
-    starterCodeTs: `// orderCalculator.ts (TypeScript ต่อยอด)
-export type PaymentType = "CASH" | "PROMPTPAY" | "CREDIT_CARD";
-export const VALID_PAYMENT_TYPES: PaymentType[] = ["CASH", "PROMPTPAY", "CREDIT_CARD"];
+    starterCodeTs: `// safeCalculator.ts (TypeScript ต่อยอด)
+export type Operator = "+" | "-" | "*" | "/" | "%";
+export const VALID_OPERATORS: Operator[] = ["+", "-", "*", "/", "%"];
 
-export interface OrderInput {
-  orderId: string;
-  price: number;
-  quantity: number;
-  discountPercent?: number;
-  paymentType: PaymentType;
+export interface CalculationInput {
+  a: number;
+  b: number;
+  operator: Operator;
+  decimals?: number;
 }
 
-export interface OrderResult {
-  orderId: string;
-  subtotal: number;
-  discountAmount: number;
-  vatAmount: number;
-  grandTotal: number;
+export interface CalculationResult {
+  expression: string;
+  result: number;
 }
 
-export function calculateOrder(order: OrderInput): OrderResult {
-  if (order.price <= 0) throw new Error("ราคาสินค้าต้องมากกว่า 0 บาท");
-  if (order.quantity <= 0) throw new Error("จำนวนสินค้าต้องอย่างน้อย 1 ชิ้น");
+export function calculate(input: CalculationInput): CalculationResult {
+  const { a, b, operator } = input;
+  const decimals = input.decimals ?? 2; // ไม่ส่งมา = ทศนิยม 2 ตำแหน่ง
 
-  const discountPercent = order.discountPercent ?? 0;
-  if (discountPercent < 0 || discountPercent > 100) {
-    throw new Error("ส่วนลดต้องอยู่ระหว่าง 0 ถึง 100 เปอร์เซ็นต์");
+  // TS ตรวจชนิดให้ตอนพิมพ์ แต่ค่าพิเศษอย่าง NaN และตัวหาร 0 ยังต้องตรวจเอง
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    throw new Error("a และ b ต้องเป็นตัวเลข");
   }
-  if (!VALID_PAYMENT_TYPES.includes(order.paymentType)) {
-    throw new Error("ช่องทางชำระเงินไม่ถูกต้อง");
+  if (!VALID_OPERATORS.includes(operator)) {
+    throw new Error("เครื่องหมายไม่ถูกต้อง");
+  }
+  if ((operator === "/" || operator === "%") && b === 0) {
+    throw new Error("ห้ามหารด้วย 0");
+  }
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 10) {
+    throw new Error("จำนวนทศนิยมต้องเป็นจำนวนเต็ม 0 ถึง 10");
   }
 
-  const subtotal = order.price * order.quantity;
-  const discountAmount = Number((subtotal * (discountPercent / 100)).toFixed(2));
-  const taxableAmount = subtotal - discountAmount;
-  const vatAmount = Number((taxableAmount * 0.07).toFixed(2));
-  const grandTotal = Number((taxableAmount + vatAmount).toFixed(2));
+  let answer: number;
+  if (operator === "+") answer = a + b;
+  else if (operator === "-") answer = a - b;
+  else if (operator === "*") answer = a * b;
+  else if (operator === "/") answer = a / b;
+  else answer = a % b;
 
-  return {
-    orderId: order.orderId,
-    subtotal,
-    discountAmount,
-    vatAmount,
-    grandTotal
-  };
+  const result = Number(answer.toFixed(decimals));
+  return { expression: \`\${a} \${operator} \${b} = \${result}\`, result };
 }
 
-// ทดสอบรันบน Terminal: npx tsx orderCalculator.ts
+// ทดสอบรันบน Terminal: npx tsx safeCalculator.ts
 if (!process.env.VITEST) {
-  console.log(calculateOrder({ orderId: "ORD-001", price: 100, quantity: 2, discountPercent: 10, paymentType: "PROMPTPAY" }));
+  console.log(calculate({ a: 10, b: 3, operator: "/", decimals: 4 }));
 }`,
-    vitestTestCode: `// orderCalculator.test.js (รันด้วยคำสั่ง: npx vitest run)
+    vitestTestCode: `// safeCalculator.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect } from "vitest";
-import { calculateOrder } from "./orderCalculator.js";
+import { calculate } from "./safeCalculator.js";
 
-describe("Lab 2: Order Calculator Tests", () => {
-  it("1. ควรคำนวณราคาสินค้า 100 บาท 2 ชิ้น ส่วนลด 10% ได้ถูกต้อง", () => {
-    const result = calculateOrder({
-      orderId: "ORD-001",
-      price: 100,
-      quantity: 2,
-      discountPercent: 10,
-      paymentType: "PROMPTPAY"
+describe("Lab 2: Safe Calculator Tests", () => {
+  it("1. ควรคำนวณได้ถูกต้องครบทั้ง 5 เครื่องหมาย", () => {
+    expect(calculate({ a: 10, b: 5, operator: "+" }).result).toBe(15);
+    expect(calculate({ a: 10, b: 4, operator: "-" }).result).toBe(6);
+    expect(calculate({ a: 6, b: 7, operator: "*" }).result).toBe(42);
+    expect(calculate({ a: 20, b: 4, operator: "/" }).result).toBe(5);
+    expect(calculate({ a: 10, b: 3, operator: "%" }).result).toBe(1);
+  });
+
+  it("2. หากไม่ส่ง decimals ควรปัดทศนิยม 2 ตำแหน่ง และส่ง 0 มาก็ต้องใช้ 0", () => {
+    expect(calculate({ a: 10, b: 3, operator: "/" })).toEqual({
+      expression: "10 / 3 = 3.33",
+      result: 3.33
     });
-    expect(result.subtotal).toBe(200);
-    expect(result.discountAmount).toBe(20);
-    expect(result.vatAmount).toBe(12.60);
-    expect(result.grandTotal).toBe(192.60);
+    expect(calculate({ a: 10, b: 3, operator: "/", decimals: 0 }).result).toBe(3);
   });
 
-  it("2. หากไม่ส่ง discountPercent ควรใช้ค่าเริ่มต้น 0%", () => {
-    const result = calculateOrder({
-      orderId: "ORD-002",
-      price: 100,
-      quantity: 1,
-      paymentType: "CASH"
-    });
-    expect(result.discountAmount).toBe(0);
-    expect(result.grandTotal).toBe(107);
+  it("3. ควรโยนข้อผิดพลาดเมื่อไม่ใช่ตัวเลข หรือไม่ได้ส่งข้อมูลมา", () => {
+    expect(() => calculate({ a: "10", b: 5, operator: "+" })).toThrowError("a และ b ต้องเป็นตัวเลข");
+    expect(() => calculate({ a: NaN, b: 5, operator: "+" })).toThrowError("a และ b ต้องเป็นตัวเลข");
+    expect(() => calculate()).toThrowError("a และ b ต้องเป็นตัวเลข");
   });
 
-  it("3. ควรโยนข้อผิดพลาดถ้าราคาสินค้าติดลบหรือส่วนลดเกิน 100%", () => {
-    expect(() =>
-      calculateOrder({ orderId: "ORD-003", price: -50, quantity: 1, paymentType: "CASH" })
-    ).toThrowError("ราคาสินค้าต้องมากกว่า 0 บาท");
-
-    expect(() =>
-      calculateOrder({ orderId: "ORD-004", price: 100, quantity: 1, discountPercent: 150, paymentType: "CASH" })
-    ).toThrowError("ส่วนลดต้องอยู่ระหว่าง 0 ถึง 100 เปอร์เซ็นต์");
-  });
-
-  it("4. ควรโยนข้อผิดพลาดถ้าช่องทางชำระเงินไม่อยู่ในรายการที่รองรับ", () => {
-    expect(() =>
-      calculateOrder({ orderId: "ORD-005", price: 100, quantity: 1, paymentType: "CRYPTO" })
-    ).toThrowError("ช่องทางชำระเงินไม่ถูกต้อง");
+  it("4. ควรโยนข้อผิดพลาดเมื่อเครื่องหมายผิด หารด้วย 0 หรือทศนิยมเกินขอบเขต", () => {
+    expect(() => calculate({ a: 10, b: 5, operator: "บวก" })).toThrowError("เครื่องหมายไม่ถูกต้อง");
+    expect(() => calculate({ a: 10, b: 0, operator: "/" })).toThrowError("ห้ามหารด้วย 0");
+    expect(() => calculate({ a: 10, b: 0, operator: "%" })).toThrowError("ห้ามหารด้วย 0");
+    expect(() => calculate({ a: 10, b: 3, operator: "/", decimals: 11 })).toThrowError("จำนวนทศนิยม");
   });
 });`,
-    aiPromptChallenge: "ส่งฟังก์ชันที่เขียนเสร็จให้ AI ช่วยคิด Test Cases สำหรับทดสอบพารามิเตอร์ขอบเขต (เช่น discountPercent = 100, หรือส่ง null/undefined เข้ามา) แล้วนำมาเขียนเพิ่มใน Vitest",
+    aiPromptChallenge: "ส่งฟังก์ชันที่เขียนเสร็จให้ AI ช่วยคิด Test Cases สำหรับค่าขอบเขต (เช่น decimals = 10, ตัวเลขติดลบ, 0.1 + 0.2 หรือส่ง null เข้ามา) แล้วนำมาเขียนเพิ่มใน Vitest",
     submissionRequirements: [
-      "ไฟล์ `orderCalculator.js` และ `orderCalculator.test.js` (สามารถแนบ `orderCalculator.ts` ต่อยอดได้)",
+      "ไฟล์ `safeCalculator.js` และ `safeCalculator.test.js` (สามารถแนบ `safeCalculator.ts` ต่อยอดได้)",
       "ผลการรัน `npx vitest run` ผ่านทั้ง 4 เคสบน GitHub",
       "แบบฟอร์ม AI Disclosure Log"
     ],
     rubrics: [
-      { criterion: "ความถูกต้องของตรรกะการคำนวณและภาษี VAT 7%", points: 4, description: "ผลลัพธ์ตัวเลขถูกต้องแม่นยำ" },
-      { criterion: "ระบบ Defensive Data Validation", points: 3, description: "ดักจับราคาติดลบ ส่วนลดเกินขอบเขต และช่องทางชำระเงินผิดพลาด" },
+      { criterion: "ความถูกต้องของการคำนวณทั้ง 5 เครื่องหมาย", points: 4, description: "ผลลัพธ์และการปัดทศนิยมถูกต้อง" },
+      { criterion: "ระบบ Defensive Data Validation", points: 3, description: "ดักค่าที่ไม่ใช่ตัวเลข เครื่องหมายผิด ตัวหารเป็น 0 และทศนิยมเกินขอบเขต" },
       { criterion: "ชุดทดสอบ Vitest รันผ่านครบทั้ง 4 เคส", points: 2, description: "ครอบคลุมเคสปกติ ค่าเริ่มต้น และ Error" },
       { criterion: "การเปิดเผยการใช้ AI (AI Disclosure Log)", points: 1, description: "บันทึกข้อมูลครบถ้วน" }
     ]
@@ -303,206 +294,194 @@ describe("Lab 2: Order Calculator Tests", () => {
   {
     labNumber: 3,
     chapterNumber: 3,
-    titleTh: "ใบงานที่ 3: การประมวลผลข้อมูลยอดขายด้วย Higher-Order Functions",
-    titleEn: "Lab 3: Business Data Analytics using filter, map & reduce",
+    titleTh: "ใบงานที่ 3: การวิเคราะห์ประวัติเครื่องคิดเลขด้วย Higher-Order Functions",
+    titleEn: "Lab 3: Calculation History Analytics using filter, map & reduce",
     week: "สัปดาห์ที่ 4",
     durationHours: 2,
     clos: ["CLO1", "CLO3", "CLO4"],
     objective: [
-      "สามารถสร้างและจัดการ Arrays ของออบเจกต์ทางธุรกิจใน Modern JavaScript ได้",
-      "สามารถประยุกต์ใช้ `.filter()`, `.map()`, และ `.reduce()` แก้ปัญหาทางธุรกิจอย่างเป็นขั้นตอนได้",
+      "สามารถสร้างและจัดการ Arrays ของออบเจกต์ใน Modern JavaScript ได้",
+      "สามารถประยุกต์ใช้ `.filter()`, `.map()`, และ `.reduce()` แก้ปัญหาอย่างเป็นขั้นตอนได้",
       "เข้าใจหลักการ Immutability และสามารถยืนยันได้ว่าอาร์เรย์ต้นฉบับไม่ถูกแก้ไขในหน่วยความจำ"
     ],
-    scenario: "ฝ่ายบัญชีและการเงินต้องการสคริปต์ประมวลผลข้อมูลยอดขายประจำวัน โดยคัดกรองเฉพาะรายการสินค้าหมวด \"IT\" ที่มียอดขายต่อรายการ (price * quantity) เกิน 1,000 บาท จัดทำข้อความรายงานสรุปเป็นรายบรรทัด และคำนวณยอดขายรวม พร้อมภาษีมูลค่าเพิ่ม (VAT 7%)",
+    scenario: "เครื่องคิดเลขเก็บประวัติการคำนวณไว้ 8 รายการ เจ้าของเครื่องอยากรู้ว่ามีการบวกครั้งใดบ้างที่ได้ผลลัพธ์มากกว่า 100 ต้องการดูเป็นข้อความที่อ่านง่าย และอยากได้ผลรวมกับค่าเฉลี่ย โดยห้ามแก้ไขประวัติเดิม",
     instructions: [
       "1. เตรียมโฟลเดอร์และติดตั้งเครื่องมือ: เปิด Terminal รัน `mkdir oop-lab-03 && cd oop-lab-03`, `npm init -y`, `npm pkg set type=module`, `npm install -D vitest` (หากต่อยอด TS ให้เพิ่ม `typescript tsx`)",
-      "2. สร้างไฟล์ `salesAnalytics.js` (เป็นหลัก — หรือต่อยอด `salesAnalytics.ts`) พร้อมชุดข้อมูลจำลอง `salesData` 8 รายการที่มีโครงสร้าง `{ id, name, category, price, quantity }`",
-      "3. ศึกษาตัวอย่างฟังก์ชัน `getHighValueITSales(sales, minTotal = 1000)` ที่ใช้ `.filter()` คัดกรองเฉพาะหมวด `\"IT\"` ที่ `item.price * item.quantity > minTotal` โดยไม่แก้ไขอาร์เรย์ต้นฉบับ",
-      "4. เติมโค้ดส่วน `// TODO 1` ในฟังก์ชัน `formatSalesReport(sales)` ด้วย `.map()` เพื่อคืนค่าอาร์เรย์ข้อความรูปแบบ `\"ชื่อสินค้า (จำนวน ชิ้น): ยอดรวม บาท\"`",
-      "5. เติมโค้ดส่วน `// TODO 2` ในฟังก์ชัน `calculateTotalWithVat(sales, vatRate = 0.07)` ด้วย `.reduce()` เพื่อคำนวณ `{ subtotal, vat, grandTotal }` (ปัดทศนิยม 2 ตำแหน่งด้วย `Number((...).toFixed(2))`)",
-      "6. รันทดสอบผลลัพธ์บน Terminal ด้วยคำสั่ง `node salesAnalytics.js` (หรือ `npx tsx salesAnalytics.ts`) และตรวจว่ายอดรวมก่อน VAT = 12000, VAT 7% = 840, ยอดสุทธิ = 12840 บาท",
-      "7. สร้างไฟล์ `salesAnalytics.test.js` จากชุดทดสอบด้านล่าง แล้วรัน `npx vitest run` ให้ผ่านครบทั้ง 5 กรณีทดสอบ (รวมถึงเคสตรวจสอบ Immutability)"
+      "2. สร้างไฟล์ `historyAnalytics.js` (เป็นหลัก — หรือต่อยอด `historyAnalytics.ts`) พร้อมประวัติ `historyData` 8 รายการที่มีโครงสร้าง `{ id, a, operator, b, result }`",
+      "3. ศึกษาตัวอย่างฟังก์ชัน `getLargeSums(history, minResult = 100)` ที่ใช้ `.filter()` คัดกรองเฉพาะเครื่องหมาย `\"+\"` ที่ `item.result > minResult` โดยไม่แก้ไขอาร์เรย์ต้นฉบับ",
+      "4. เติมโค้ดส่วน `// TODO 1` ในฟังก์ชัน `formatHistory(history)` ด้วย `.map()` เพื่อคืนค่าอาร์เรย์ข้อความรูปแบบ `\"120 + 80 = 200\"`",
+      "5. เติมโค้ดส่วน `// TODO 2` ในฟังก์ชัน `summarizeResults(history)` ด้วย `.reduce()` เพื่อคำนวณ `{ count, total, average }` (ถ้าไม่มีรายการเลย ค่าเฉลี่ยต้องเป็น 0)",
+      "6. รันทดสอบผลลัพธ์บน Terminal ด้วยคำสั่ง `node historyAnalytics.js` (หรือ `npx tsx historyAnalytics.ts`) และตรวจว่าได้ 2 รายการ ผลรวม = 500 ค่าเฉลี่ย = 250",
+      "7. สร้างไฟล์ `historyAnalytics.test.js` จากชุดทดสอบด้านล่าง แล้วรัน `npx vitest run` ให้ผ่านครบทั้ง 5 กรณีทดสอบ (รวมถึงเคสตรวจสอบ Immutability)"
     ],
-    starterCodeJs: `// salesAnalytics.js (Modern JavaScript)
-export const salesData = [
-  { id: "S1", name: "จอมอนิเตอร์ 27 นิ้ว", category: "IT", price: 4500, quantity: 2 },
-  { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, quantity: 50 },
-  { id: "S3", name: "เมาส์ไร้สาย", category: "IT", price: 650, quantity: 2 },
-  { id: "S4", name: "สายชาร์จ USB-C", category: "IT", price: 250, quantity: 3 },
-  { id: "S5", name: "สมุดโน้ต", category: "OFFICE", price: 45, quantity: 10 },
-  { id: "S6", name: "คีย์บอร์ดเกมมิ่ง", category: "IT", price: 1700, quantity: 1 },
-  { id: "S7", name: "ขนมปังโฮลวีต", category: "FOOD", price: 40, quantity: 30 },
-  { id: "S8", name: "กระดาษ A4 (รีม)", category: "OFFICE", price: 120, quantity: 10 }
+    starterCodeJs: `// historyAnalytics.js (Modern JavaScript)
+export const historyData = [
+  { id: 1, a: 10, operator: "+", b: 5, result: 15 },
+  { id: 2, a: 120, operator: "+", b: 80, result: 200 },
+  { id: 3, a: 6, operator: "*", b: 7, result: 42 },
+  { id: 4, a: 50, operator: "-", b: 20, result: 30 },
+  { id: 5, a: 250, operator: "+", b: 50, result: 300 },
+  { id: 6, a: 20, operator: "/", b: 4, result: 5 },
+  { id: 7, a: 60, operator: "+", b: 40, result: 100 },
+  { id: 8, a: 30, operator: "*", b: 10, result: 300 }
 ];
 
-// [ตัวอย่าง] 1. ใช้ .filter() คัดกรองหมวด IT ที่ยอดขายเกิน 1,000 บาท
-export function getHighValueITSales(sales, minTotal = 1000) {
-  return sales.filter(
-    (item) => item.category === "IT" && item.price * item.quantity > minTotal
+// [ตัวอย่าง] 1. ใช้ .filter() คัดเฉพาะการบวกที่ผลลัพธ์มากกว่า 100
+export function getLargeSums(history, minResult = 100) {
+  return history.filter(
+    (item) => item.operator === "+" && item.result > minResult
   );
 }
 
-// TODO 1: ใช้ .map() แปลงเป็นข้อความ "ชื่อสินค้า (จำนวน ชิ้น): ยอดรวม บาท"
-export function formatSalesReport(sales) {
-  return sales.map((item) => {
-    const lineTotal = item.price * item.quantity;
-    return \`\${item.name} (\${item.quantity} ชิ้น): \${lineTotal} บาท\`;
-  });
-}
-
-// TODO 2: ใช้ .reduce() หายอดรวมก่อน VAT, VAT 7% และยอดสุทธิ
-export function calculateTotalWithVat(sales, vatRate = 0.07) {
-  const subtotal = sales.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
+// TODO 1: ใช้ .map() แปลงเป็นข้อความ "120 + 80 = 200"
+export function formatHistory(history) {
+  return history.map(
+    (item) => \`\${item.a} \${item.operator} \${item.b} = \${item.result}\`
   );
-  const vat = Number((subtotal * vatRate).toFixed(2));
-  const grandTotal = Number((subtotal + vat).toFixed(2));
-  return { subtotal, vat, grandTotal };
 }
 
-// ทดสอบรันผลลัพธ์บน Terminal: node salesAnalytics.js
+// TODO 2: ใช้ .reduce() หาผลรวม แล้วคำนวณค่าเฉลี่ย
+export function summarizeResults(history) {
+  const total = history.reduce((sum, item) => sum + item.result, 0);
+  const count = history.length;
+  const average = count === 0 ? 0 : Number((total / count).toFixed(2));
+  return { count, total, average };
+}
+
+// ทดสอบรันผลลัพธ์บน Terminal: node historyAnalytics.js
 if (!process.env.VITEST) {
-  const highValueIT = getHighValueITSales(salesData, 1000);
-  console.log("=== รายงานสินค้า IT ยอดขายเกิน 1,000 บาท ===");
-  console.log(formatSalesReport(highValueIT));
-  console.log("=== สรุปยอดขายรวม VAT 7% ===");
-  console.log(calculateTotalWithVat(highValueIT));
-  // ผลลัพธ์ที่คาดหวัง: { subtotal: 12000, vat: 840, grandTotal: 12840 }
+  const largeSums = getLargeSums(historyData, 100);
+  console.log("=== การบวกที่ได้ผลลัพธ์มากกว่า 100 ===");
+  console.log(formatHistory(largeSums));
+  console.log("=== สรุปผล ===");
+  console.log(summarizeResults(largeSums));
+  // ผลลัพธ์ที่คาดหวัง: { count: 2, total: 500, average: 250 }
 }`,
-    starterCodeTs: `// salesAnalytics.ts (TypeScript ต่อยอด)
-export type ProductCategory = "IT" | "FOOD" | "OFFICE";
+    starterCodeTs: `// historyAnalytics.ts (TypeScript ต่อยอด)
+export type Operator = "+" | "-" | "*" | "/" | "%";
 
-export interface ProductSale {
-  id: string;
-  name: string;
-  category: ProductCategory;
-  price: number;
-  quantity: number;
+export interface Calculation {
+  id: number;
+  a: number;
+  operator: Operator;
+  b: number;
+  result: number;
 }
 
-export interface SalesSummary {
-  subtotal: number;
-  vat: number;
-  grandTotal: number;
+export interface HistorySummary {
+  count: number;
+  total: number;
+  average: number;
 }
 
-export const salesData: ProductSale[] = [
-  { id: "S1", name: "จอมอนิเตอร์ 27 นิ้ว", category: "IT", price: 4500, quantity: 2 },
-  { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, quantity: 50 },
-  { id: "S3", name: "เมาส์ไร้สาย", category: "IT", price: 650, quantity: 2 },
-  { id: "S4", name: "สายชาร์จ USB-C", category: "IT", price: 250, quantity: 3 },
-  { id: "S5", name: "สมุดโน้ต", category: "OFFICE", price: 45, quantity: 10 },
-  { id: "S6", name: "คีย์บอร์ดเกมมิ่ง", category: "IT", price: 1700, quantity: 1 },
-  { id: "S7", name: "ขนมปังโฮลวีต", category: "FOOD", price: 40, quantity: 30 },
-  { id: "S8", name: "กระดาษ A4 (รีม)", category: "OFFICE", price: 120, quantity: 10 }
+export const historyData: Calculation[] = [
+  { id: 1, a: 10, operator: "+", b: 5, result: 15 },
+  { id: 2, a: 120, operator: "+", b: 80, result: 200 },
+  { id: 3, a: 6, operator: "*", b: 7, result: 42 },
+  { id: 4, a: 50, operator: "-", b: 20, result: 30 },
+  { id: 5, a: 250, operator: "+", b: 50, result: 300 },
+  { id: 6, a: 20, operator: "/", b: 4, result: 5 },
+  { id: 7, a: 60, operator: "+", b: 40, result: 100 },
+  { id: 8, a: 30, operator: "*", b: 10, result: 300 }
 ];
 
-// [ตัวอย่าง] 1. ใช้ .filter() คัดกรองหมวด IT ที่ยอดขายเกิน 1,000 บาท
-export function getHighValueITSales(
-  sales: ProductSale[],
-  minTotal: number = 1000
-): ProductSale[] {
-  return sales.filter(
-    (item: ProductSale): boolean =>
-      item.category === "IT" && item.price * item.quantity > minTotal
+// [ตัวอย่าง] 1. ใช้ .filter() คัดเฉพาะการบวกที่ผลลัพธ์มากกว่า 100
+export function getLargeSums(
+  history: Calculation[],
+  minResult: number = 100
+): Calculation[] {
+  return history.filter(
+    (item: Calculation): boolean =>
+      item.operator === "+" && item.result > minResult
   );
 }
 
-// TODO 1: ใช้ .map() แปลงเป็นข้อความ "ชื่อสินค้า (จำนวน ชิ้น): ยอดรวม บาท"
-export function formatSalesReport(sales: ProductSale[]): string[] {
-  return sales.map((item: ProductSale): string => {
-    const lineTotal = item.price * item.quantity;
-    return \`\${item.name} (\${item.quantity} ชิ้น): \${lineTotal} บาท\`;
-  });
+// TODO 1: ใช้ .map() แปลงเป็นข้อความ "120 + 80 = 200"
+export function formatHistory(history: Calculation[]): string[] {
+  return history.map(
+    (item: Calculation): string =>
+      \`\${item.a} \${item.operator} \${item.b} = \${item.result}\`
+  );
 }
 
-// TODO 2: ใช้ .reduce() หายอดรวมก่อน VAT, VAT 7% และยอดสุทธิ
-export function calculateTotalWithVat(
-  sales: ProductSale[],
-  vatRate: number = 0.07
-): SalesSummary {
-  const subtotal = sales.reduce(
-    (sum: number, item: ProductSale): number => sum + item.price * item.quantity,
+// TODO 2: ใช้ .reduce() หาผลรวม แล้วคำนวณค่าเฉลี่ย
+export function summarizeResults(history: Calculation[]): HistorySummary {
+  const total = history.reduce(
+    (sum: number, item: Calculation): number => sum + item.result,
     0
   );
-  const vat = Number((subtotal * vatRate).toFixed(2));
-  const grandTotal = Number((subtotal + vat).toFixed(2));
-  return { subtotal, vat, grandTotal };
+  const count = history.length;
+  const average = count === 0 ? 0 : Number((total / count).toFixed(2));
+  return { count, total, average };
 }
 
-// ทดสอบรันผลลัพธ์บน Terminal: npx tsx salesAnalytics.ts
+// ทดสอบรันผลลัพธ์บน Terminal: npx tsx historyAnalytics.ts
 if (!process.env.VITEST) {
-  const highValueIT = getHighValueITSales(salesData, 1000);
-  console.log("=== รายงานสินค้า IT ยอดขายเกิน 1,000 บาท ===");
-  console.log(formatSalesReport(highValueIT));
-  console.log("=== สรุปยอดขายรวม VAT 7% ===");
-  console.log(calculateTotalWithVat(highValueIT));
-  // ผลลัพธ์ที่คาดหวัง: { subtotal: 12000, vat: 840, grandTotal: 12840 }
+  const largeSums = getLargeSums(historyData, 100);
+  console.log("=== การบวกที่ได้ผลลัพธ์มากกว่า 100 ===");
+  console.log(formatHistory(largeSums));
+  console.log("=== สรุปผล ===");
+  console.log(summarizeResults(largeSums));
 }`,
-    vitestTestCode: `// salesAnalytics.test.js (รันด้วยคำสั่ง: npx vitest run)
+    vitestTestCode: `// historyAnalytics.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect } from "vitest";
 import {
-  getHighValueITSales,
-  formatSalesReport,
-  calculateTotalWithVat
-} from "./salesAnalytics.js";
+  getLargeSums,
+  formatHistory,
+  summarizeResults
+} from "./historyAnalytics.js";
 
-describe("Lab 3: Sales Analytics Tests", () => {
-  const mockSales = [
-    { id: "S1", name: "จอมอนิเตอร์", category: "IT", price: 4000, quantity: 2 },
-    { id: "S2", name: "ขนมปัง", category: "FOOD", price: 50, quantity: 30 },
-    { id: "S3", name: "แฟลชไดรฟ์", category: "IT", price: 500, quantity: 2 },
-    { id: "S4", name: "คีย์บอร์ด", category: "IT", price: 2000, quantity: 1 }
+describe("Lab 3: Calculation History Analytics Tests", () => {
+  const mockHistory = [
+    { id: 1, a: 90, operator: "+", b: 60, result: 150 },
+    { id: 2, a: 50, operator: "*", b: 6, result: 300 },
+    { id: 3, a: 70, operator: "+", b: 30, result: 100 },
+    { id: 4, a: 200, operator: "+", b: 50, result: 250 }
   ];
 
-  it("1. ควรกรองเฉพาะสินค้าหมวด IT ที่ยอดขายเกิน 1,000 บาท (> 1000)", () => {
-    const filtered = getHighValueITSales(mockSales, 1000);
+  it("1. ควรกรองเฉพาะการบวกที่ผลลัพธ์มากกว่า 100 (> 100)", () => {
+    const filtered = getLargeSums(mockHistory, 100);
     expect(filtered).toHaveLength(2);
-    expect(filtered.map((item) => item.id)).toEqual(["S1", "S4"]);
+    expect(filtered.map((item) => item.id)).toEqual([1, 4]);
   });
 
-  it("2. ควรจัดรูปแบบข้อความรายงานด้วย .map() ได้ถูกต้อง", () => {
-    const filtered = getHighValueITSales(mockSales, 1000);
-    expect(formatSalesReport(filtered)).toEqual([
-      "จอมอนิเตอร์ (2 ชิ้น): 8000 บาท",
-      "คีย์บอร์ด (1 ชิ้น): 2000 บาท"
+  it("2. ควรแปลงประวัติเป็นข้อความด้วย .map() ได้ถูกต้อง", () => {
+    expect(formatHistory(mockHistory)).toEqual([
+      "90 + 60 = 150",
+      "50 * 6 = 300",
+      "70 + 30 = 100",
+      "200 + 50 = 250"
     ]);
   });
 
-  it("3. ควรคำนวณยอดรวมและ VAT 7% ด้วย .reduce() ได้ถูกต้อง", () => {
-    const filtered = getHighValueITSales(mockSales, 1000);
-    expect(calculateTotalWithVat(filtered)).toEqual({
-      subtotal: 10000,
-      vat: 700,
-      grandTotal: 10700
+  it("3. ควรคำนวณผลรวมและค่าเฉลี่ยด้วย .reduce() ได้ถูกต้อง", () => {
+    expect(summarizeResults(getLargeSums(mockHistory, 100))).toEqual({
+      count: 2,
+      total: 400,
+      average: 200
     });
   });
 
-  it("4. กรณีส่งอาร์เรย์ว่าง ต้องคืนค่า subtotal, vat, grandTotal เป็น 0", () => {
-    expect(calculateTotalWithVat([])).toEqual({
-      subtotal: 0,
-      vat: 0,
-      grandTotal: 0
-    });
+  it("4. กรณีส่งอาร์เรย์ว่าง ต้องคืนค่า 0 ทั้งหมด (ไม่ใช่ NaN)", () => {
+    expect(summarizeResults([])).toEqual({ count: 0, total: 0, average: 0 });
   });
 
-  it("5. Immutability: ต้องไม่แก้ไขอาร์เรย์ mockSales ต้นฉบับ", () => {
-    const beforeSnapshot = JSON.stringify(mockSales);
-    const filtered = getHighValueITSales(mockSales, 1000);
-    formatSalesReport(filtered);
-    calculateTotalWithVat(filtered);
-    expect(JSON.stringify(mockSales)).toBe(beforeSnapshot);
+  it("5. Immutability: ต้องไม่แก้ไขอาร์เรย์ mockHistory ต้นฉบับ", () => {
+    const beforeSnapshot = JSON.stringify(mockHistory);
+    const filtered = getLargeSums(mockHistory, 100);
+    formatHistory(filtered);
+    summarizeResults(filtered);
+    expect(JSON.stringify(mockHistory)).toBe(beforeSnapshot);
   });
 });`,
     aiPromptChallenge: "ให้นักศึกษาเขียนโค้ดชุดเดียวกันนี้ด้วย for-loop แบบดั้งเดิม แล้วป้อนให้ AI ช่วยแปลงเป็น .filter().map().reduce() จากนั้นเปรียบเทียบความแตกต่างเรื่อง Immutability, ความยาวโค้ด และความอ่านง่าย",
     submissionRequirements: [
-      "ไฟล์ `salesAnalytics.js` (และต่อยอด `salesAnalytics.ts` ได้) ที่มีข้อมูลครบ 8 รายการและฟังก์ชันทั้ง 3 ตัวครบถ้วน",
-      "ไฟล์ `salesAnalytics.test.js` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 5 เคส",
+      "ไฟล์ `historyAnalytics.js` (และต่อยอด `historyAnalytics.ts` ได้) ที่มีข้อมูลครบ 8 รายการและฟังก์ชันทั้ง 3 ตัวครบถ้วน",
+      "ไฟล์ `historyAnalytics.test.js` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 5 เคส",
       "ตาราง AI Disclosure Log ในไฟล์ `README.md`"
     ],
     rubrics: [
-      { criterion: "การใช้งาน Higher-Order Functions (.filter, .map, .reduce)", points: 4, description: "กรองหมวด IT > 1,000, สร้างรายงาน และคิด VAT 7% ถูกต้อง" },
+      { criterion: "การใช้งาน Higher-Order Functions (.filter, .map, .reduce)", points: 4, description: "กรองการบวกที่เกิน 100, แปลงเป็นข้อความ และหาผลรวมกับค่าเฉลี่ยถูกต้อง" },
       { criterion: "การรักษา Immutability และโครงสร้างข้อมูล", points: 3, description: "ไม่แก้ไขอาร์เรย์ต้นฉบับ และข้อมูลครบตามโครงสร้าง" },
       { criterion: "ชุดทดสอบ Vitest ครบทั้ง 5 กรณี", points: 2, description: "รัน `npx vitest run` ผ่านทุกเคส รวมถึงเคส Immutability" },
       { criterion: "การบันทึกการใช้ AI (AI Disclosure Log)", points: 1, description: "บันทึก Prompt และการตรวจสอบด้วยตนเองอย่างโปร่งใส" }
@@ -1288,226 +1267,217 @@ describe("Lab 6: Calculator Inheritance (extends, super, override)", () => {
   {
     labNumber: 7,
     chapterNumber: 7,
-    titleTh: "ใบงานที่ 7: การพัฒนาระบบชำระเงินด้วย Polymorphism และ Interface",
-    titleEn: "Lab 7: Polymorphism, Base Contracts & Payment Gateways",
+    titleTh: "ใบงานที่ 7: เครื่องคิดเลขเสียบปุ่มเพิ่มได้ ด้วย Polymorphism และ Interface",
+    titleEn: "Lab 7: Polymorphism, Button Contracts & Pluggable SmartCalculator",
     week: "สัปดาห์ที่ 10 - 11",
     durationHours: 2,
     clos: ["CLO1", "CLO2", "CLO3", "CLO4"],
     objective: [
-      "สามารถออกแบบคลาสฐาน/สัญญาเมธอดกลาง (`pay`, `getReceipt`) และทำ Polymorphism ใน Modern JavaScript โดยไม่ต้องใช้ `if-else` ได้",
+      "สามารถออกแบบสัญญาเมธอดกลาง (`press`, `getSymbol`) และทำ Polymorphism ใน Modern JavaScript โดยไม่ต้องใช้ `if-else` ได้",
       "สามารถต่อยอดการกำหนดสัญญาด้วย `interface` และ `implements` ใน TypeScript ได้",
-      "เข้าใจแนวคิด Loose Coupling / Dependency Injection ผ่านคลาส `CheckoutManager`"
+      "เข้าใจแนวคิด Loose Coupling / Dependency Injection ผ่านคลาส `SmartCalculator`"
     ],
-    scenario: "ระบบ E-Commerce ต้องการรองรับการชำระเงิน 3 ช่องทาง (`PromptPay`, `CreditCard`, `TrueMoney`) โดยคลาส `CheckoutManager` ต้องสามารถรับช่องทางชำระเงินใดก็ได้ที่มีเมธอด `pay(amount)` และ `getReceipt()` เข้ามาทำงานแทนกันได้ทันทีโดยไม่ต้องแก้โค้ดภายใน",
+    scenario: "เครื่องคิดเลขในใบงานที่ 6 มีปุ่มตายตัว อยากเพิ่มปุ่มต้องแก้คลาสทุกครั้ง ใบงานนี้ให้แยกปุ่มแต่ละปุ่มเป็นคลาสของตัวเอง (`AddButton`, `MultiplyButton`, `DivideButton`) แล้วสร้าง `SmartCalculator` ที่เสียบปุ่มใดก็ได้ ขอแค่ปุ่มนั้นมีเมธอด `press(a, b)` และ `getSymbol()`",
     instructions: [
       "1. เตรียมโฟลเดอร์ `mkdir oop-lab-07 && cd oop-lab-07` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest`",
-      "2. สร้างไฟล์ `PaymentGateway.js` (เป็นหลัก — หรือต่อยอด `PaymentGateway.ts` ที่ใช้ `interface IPaymentGateway`)",
-      "3. สร้างคลาสช่องทางชำระเงินทั้ง 3 แบบ ได้แก่ `PromptPayPayment`, `CreditCardPayment` และ `TrueMoneyPayment` ให้ทุกคลาสมีเมธอด `pay(amount)` (คืน `false` ถ้า `amount <= 0`) และ `getReceipt()`",
-      "4. สร้างคลาส `CheckoutManager` ที่รับ Gateway ผ่าน Constructor (`constructor(gateway)`) และมีเมธอด `processOrder(totalAmount)`",
-      "5. รันทดสอบด้วย `node PaymentGateway.js` และเขียนไฟล์ `PaymentGateway.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
-      "6. สัปดาห์ที่ 12: เตรียมตัวสอบย่อย Quiz 3 (ห้ามใช้ AI)"
+      "2. สร้างไฟล์ `calculatorButtons.js` (เป็นหลัก — หรือต่อยอด `calculatorButtons.ts` ที่ใช้ `interface ICalculatorButton`)",
+      "3. สร้างคลาสปุ่มทั้ง 3 แบบ ได้แก่ `AddButton` (`+`), `MultiplyButton` (`*`) และ `DivideButton` (`/`) ให้ทุกคลาสมีเมธอด `press(a, b)` และ `getSymbol()` โดย `DivideButton` ต้องดักตัวหารเป็น 0",
+      "4. สร้างคลาส `SmartCalculator` ที่รับรายการปุ่มผ่าน Constructor (`constructor(buttons)`) และมีเมธอด `calculate(a, symbol, b)` ที่หาปุ่มจากเครื่องหมาย ห้ามเขียน `if (symbol === \"+\")`",
+      "5. รันทดสอบด้วย `node calculatorButtons.js` และเขียนไฟล์ `calculatorButtons.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
+      "6. ลองสร้างปุ่มใหม่ของตัวเอง 1 ปุ่ม (เช่น ลบ หรือ MOD) แล้วเสียบเข้าเครื่องโดยไม่แก้ `SmartCalculator` แม้แต่บรรทัดเดียว",
+      "7. สัปดาห์ที่ 12: เตรียมตัวสอบย่อย Quiz 3 (ห้ามใช้ AI)"
     ],
-    starterCodeJs: `// PaymentGateway.js (Modern JavaScript Polymorphism / Duck Typing)
-export class PromptPayPayment {
-  constructor(phoneNumber) {
-    this.phoneNumber = phoneNumber;
+    starterCodeJs: `// calculatorButtons.js (Modern JavaScript Polymorphism / Duck Typing)
+// สัญญา: ทุกปุ่มต้องมี press(a, b) และ getSymbol()
+export class AddButton {
+  press(a, b) {
+    return a + b;
   }
 
-  pay(amount) {
-    if (amount <= 0) return false;
-    return true;
-  }
-
-  getReceipt() {
-    return \`สลิป PromptPay เบอร์ \${this.phoneNumber} โอนสำเร็จ\`;
+  getSymbol() {
+    return "+";
   }
 }
 
-export class CreditCardPayment {
-  constructor(cardNumber) {
-    this.cardNumber = cardNumber;
+export class MultiplyButton {
+  press(a, b) {
+    return a * b;
   }
 
-  pay(amount) {
-    if (amount <= 0) return false;
-    return true;
-  }
-
-  getReceipt() {
-    return \`ใบเสร็จบัตรเครดิตเลขที่ลงท้าย \${this.cardNumber.slice(-4)} อนุมัติแล้ว\`;
+  getSymbol() {
+    return "*";
   }
 }
 
-export class TrueMoneyPayment {
-  constructor(walletId) {
-    this.walletId = walletId;
+export class DivideButton {
+  press(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
   }
 
-  pay(amount) {
-    if (amount <= 0) return false;
-    return true;
-  }
-
-  getReceipt() {
-    return \`สลิป TrueMoney Wallet (\${this.walletId}) ชำระสำเร็จ\`;
+  getSymbol() {
+    return "/";
   }
 }
 
-export class CheckoutManager {
-  #gateway;
+// ตัวเครื่อง: เสียบปุ่มใดก็ได้ที่ทำตามสัญญา
+export class SmartCalculator {
+  #buttons;
 
-  constructor(gateway) {
-    if (typeof gateway?.pay !== "function" || typeof gateway?.getReceipt !== "function") {
-      throw new Error("Gateway ต้องมีเมธอด pay() และ getReceipt()");
+  constructor(buttons) {
+    const allValid = buttons.every(
+      (button) =>
+        typeof button?.press === "function" &&
+        typeof button?.getSymbol === "function"
+    );
+    if (!allValid) {
+      throw new Error("ปุ่มต้องมีเมธอด press() และ getSymbol()");
     }
-    this.#gateway = gateway;
+    this.#buttons = buttons;
   }
 
-  processOrder(totalAmount) {
-    const isPaid = this.#gateway.pay(totalAmount);
-    if (!isPaid) return { success: false };
-    return { success: true, receipt: this.#gateway.getReceipt() };
+  calculate(a, symbol, b) {
+    const button = this.#buttons.find((item) => item.getSymbol() === symbol);
+    if (!button) throw new Error(\`เครื่องนี้ไม่มีปุ่ม \${symbol}\`);
+    return button.press(a, b); // ไม่ต้องรู้ว่าเป็นปุ่มอะไร
   }
 }
 
-// ทดสอบรันบน Terminal: node PaymentGateway.js
+// ทดสอบรันบน Terminal: node calculatorButtons.js
 if (!process.env.VITEST) {
-  const gateways = [
-    new PromptPayPayment("081-897-2515"),
-    new CreditCardPayment("4111-2222-3333-4444"),
-    new TrueMoneyPayment("TMN-9988")
-  ];
-  console.log("=== ทดสอบชำระเงินแบบ Polymorphism (JS) ===");
-  gateways.forEach((gw) => {
-    const manager = new CheckoutManager(gw);
-    console.log(manager.processOrder(1250));
+  const buttons = [new AddButton(), new MultiplyButton(), new DivideButton()];
+  const calc = new SmartCalculator(buttons);
+  console.log("=== ทดสอบปุ่มแบบ Polymorphism (JS) ===");
+  buttons.forEach((button) => {
+    const symbol = button.getSymbol();
+    console.log(\`20 \${symbol} 4 =\`, calc.calculate(20, symbol, 4));
   });
+  // ผลลัพธ์ที่คาดหวัง: 24, 80, 5
 }`,
-    starterCodeTs: `// PaymentGateway.ts (TypeScript ต่อยอด Interface Contract)
-export interface IPaymentGateway {
-  pay(amount: number): boolean;
-  getReceipt(): string;
+    starterCodeTs: `// calculatorButtons.ts (TypeScript ต่อยอด Interface Contract)
+export interface ICalculatorButton {
+  press(a: number, b: number): number;
+  getSymbol(): string;
 }
 
-export class PromptPayPayment implements IPaymentGateway {
-  constructor(public readonly phoneNumber: string) {}
-
-  public pay(amount: number): boolean {
-    if (amount <= 0) return false;
-    return true;
+export class AddButton implements ICalculatorButton {
+  public press(a: number, b: number): number {
+    return a + b;
   }
 
-  public getReceipt(): string {
-    return \`สลิป PromptPay เบอร์ \${this.phoneNumber} โอนสำเร็จ\`;
+  public getSymbol(): string {
+    return "+";
   }
 }
 
-export class CreditCardPayment implements IPaymentGateway {
-  constructor(public readonly cardNumber: string) {}
-
-  public pay(amount: number): boolean {
-    if (amount <= 0) return false;
-    return true;
+export class MultiplyButton implements ICalculatorButton {
+  public press(a: number, b: number): number {
+    return a * b;
   }
 
-  public getReceipt(): string {
-    return \`ใบเสร็จบัตรเครดิตเลขที่ลงท้าย \${this.cardNumber.slice(-4)} อนุมัติแล้ว\`;
+  public getSymbol(): string {
+    return "*";
   }
 }
 
-export class TrueMoneyPayment implements IPaymentGateway {
-  constructor(public readonly walletId: string) {}
-
-  public pay(amount: number): boolean {
-    if (amount <= 0) return false;
-    return true;
+export class DivideButton implements ICalculatorButton {
+  public press(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return a / b;
   }
 
-  public getReceipt(): string {
-    return \`สลิป TrueMoney Wallet (\${this.walletId}) ชำระสำเร็จ\`;
+  public getSymbol(): string {
+    return "/";
   }
 }
 
-export class CheckoutManager {
-  constructor(private gateway: IPaymentGateway) {}
+// ตัวเครื่อง: TS ตรวจสัญญาของปุ่มให้ตั้งแต่ก่อนรัน
+export class SmartCalculator {
+  constructor(private buttons: ICalculatorButton[]) {}
 
-  public processOrder(totalAmount: number): { success: boolean; receipt?: string } {
-    const isPaid = this.gateway.pay(totalAmount);
-    if (!isPaid) return { success: false };
-    return { success: true, receipt: this.gateway.getReceipt() };
+  public calculate(a: number, symbol: string, b: number): number {
+    const button = this.buttons.find((item) => item.getSymbol() === symbol);
+    if (!button) throw new Error(\`เครื่องนี้ไม่มีปุ่ม \${symbol}\`);
+    return button.press(a, b); // ไม่ต้องรู้ว่าเป็นปุ่มอะไร
   }
 }
 
-// ทดสอบรันบน Terminal: npx tsx PaymentGateway.ts
+// ทดสอบรันบน Terminal: npx tsx calculatorButtons.ts
 if (!process.env.VITEST) {
-  const checkout = new CheckoutManager(new TrueMoneyPayment("TMN-9988"));
-  console.log(checkout.processOrder(590));
+  const calc = new SmartCalculator([new AddButton(), new DivideButton()]);
+  console.log("20 / 4 =", calc.calculate(20, "/", 4));
 }`,
-    vitestTestCode: `// PaymentGateway.test.js (รันด้วยคำสั่ง: npx vitest run)
+    vitestTestCode: `// calculatorButtons.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect } from "vitest";
 import {
-  PromptPayPayment,
-  CreditCardPayment,
-  TrueMoneyPayment,
-  CheckoutManager
-} from "./PaymentGateway.js";
+  AddButton,
+  MultiplyButton,
+  DivideButton,
+  SmartCalculator
+} from "./calculatorButtons.js";
 
-describe("Lab 7: Polymorphism & Payment Gateway Tests", () => {
-  it("1. CheckoutManager ควรทำงานกับ PromptPayPayment ได้สำเร็จ", () => {
-    const checkout = new CheckoutManager(new PromptPayPayment("081-897-2515"));
-    const result = checkout.processOrder(1250);
-    expect(result.success).toBe(true);
-    expect(result.receipt).toContain("PromptPay");
+describe("Lab 7: Polymorphism & Pluggable Buttons Tests", () => {
+  it("1. SmartCalculator ควรคำนวณผ่านปุ่มทั้ง 3 ชนิดได้ถูกต้อง", () => {
+    const calc = new SmartCalculator([
+      new AddButton(),
+      new MultiplyButton(),
+      new DivideButton()
+    ]);
+    expect(calc.calculate(20, "+", 4)).toBe(24);
+    expect(calc.calculate(20, "*", 4)).toBe(80);
+    expect(calc.calculate(20, "/", 4)).toBe(5);
   });
 
-  it("2. CheckoutManager ควรสลับมาทำงานกับ CreditCardPayment ได้โดยไม่ต้องแก้โค้ดภายใน", () => {
-    const checkout = new CheckoutManager(new CreditCardPayment("4111-2222-3333-4444"));
-    const result = checkout.processOrder(3500);
-    expect(result.success).toBe(true);
-    expect(result.receipt).toContain("4444");
+  it("2. ควรเสียบปุ่มใหม่ (ยกกำลัง) ได้โดยไม่ต้องแก้โค้ด SmartCalculator", () => {
+    class PowerButton {
+      press(a, b) { return a ** b; }
+      getSymbol() { return "^"; }
+    }
+    const calc = new SmartCalculator([new AddButton(), new PowerButton()]);
+    expect(calc.calculate(2, "^", 3)).toBe(8);
   });
 
-  it("3. CheckoutManager ควรรองรับ TrueMoneyPayment ได้ทันที", () => {
-    const checkout = new CheckoutManager(new TrueMoneyPayment("TMN-9988"));
-    const result = checkout.processOrder(490);
-    expect(result.success).toBe(true);
-    expect(result.receipt).toContain("TrueMoney");
+  it("3. ควรโยน Error เมื่อหารด้วย 0 หรือกดปุ่มที่ไม่มีในเครื่อง", () => {
+    const calc = new SmartCalculator([new DivideButton()]);
+    expect(() => calc.calculate(10, "/", 0)).toThrowError("ห้ามหารด้วย 0");
+    expect(() => calc.calculate(10, "+", 5)).toThrowError("เครื่องนี้ไม่มีปุ่ม +");
   });
 
-  it("4. กรณียอดเงินน้อยกว่าหรือเท่ากับ 0 ควรคืนค่า success: false", () => {
-    const checkout = new CheckoutManager(new PromptPayPayment("081-897-2515"));
-    expect(checkout.processOrder(0)).toEqual({ success: false });
-    expect(checkout.processOrder(-100)).toEqual({ success: false });
+  it("4. ควรปฏิเสธปุ่มที่ไม่ทำตามสัญญา (ไม่มี press หรือ getSymbol)", () => {
+    const brokenButton = { getSymbol: () => "?" };
+    expect(() => new SmartCalculator([brokenButton])).toThrowError(
+      "ปุ่มต้องมีเมธอด press() และ getSymbol()"
+    );
   });
 });`,
-    aiPromptChallenge: "ให้นักศึกษาใช้ AI ถามว่า 'Duck Typing ใน JavaScript แตกต่างจากการบังคับสัญญาด้วย Interface ใน TypeScript อย่างไรในกรณีของ Payment Gateway?' แล้วบันทึกเหตุผลลงใน AI Disclosure Log",
+    aiPromptChallenge: "ให้นักศึกษาใช้ AI ถามว่า 'Duck Typing ใน JavaScript แตกต่างจากการบังคับสัญญาด้วย Interface ใน TypeScript อย่างไรในกรณีของปุ่มเครื่องคิดเลข?' แล้วบันทึกเหตุผลลงใน AI Disclosure Log",
     submissionRequirements: [
-      "ไฟล์ `PaymentGateway.js` และ `PaymentGateway.test.js` (สามารถต่อยอด `PaymentGateway.ts` ได้)",
+      "ไฟล์ `calculatorButtons.js` ที่มีปุ่มใหม่ของตัวเอง 1 ปุ่ม และ `calculatorButtons.test.js` (สามารถต่อยอด `calculatorButtons.ts` ได้)",
       "ผลการรัน `npx vitest run` ผ่านทั้ง 4 เคสบน GitHub",
       "แบบฟอร์ม AI Disclosure Log"
     ],
     rubrics: [
-      { criterion: "การออกแบบสัญญาเมธอดกลางและครบทั้ง 3 ช่องทาง", points: 4, description: "PromptPay, CreditCard, TrueMoney มี pay/getReceipt ครบ" },
-      { criterion: "การประยุกต์ใช้ Polymorphism และ Loose Coupling", points: 3, description: "CheckoutManager สลับ Gateway ได้อิสระ" },
-      { criterion: "ชุดทดสอบ Vitest รันผ่านครบทั้ง 4 เคส", points: 2, description: "ครอบคลุมทุกช่องทางและยอดเงิน <= 0" },
+      { criterion: "การออกแบบสัญญาเมธอดกลางและครบทั้ง 3 ปุ่ม", points: 4, description: "AddButton, MultiplyButton, DivideButton มี press/getSymbol ครบ และมีปุ่มใหม่ของตัวเอง 1 ปุ่ม" },
+      { criterion: "การประยุกต์ใช้ Polymorphism และ Loose Coupling", points: 3, description: "SmartCalculator เสียบปุ่มใหม่ได้โดยไม่ต้องแก้โค้ด และไม่มี if-else แยกชนิดปุ่ม" },
+      { criterion: "ชุดทดสอบ Vitest รันผ่านครบทั้ง 4 เคส", points: 2, description: "ครอบคลุมปุ่มทุกชนิด ปุ่มใหม่ และกรณี Error" },
       { criterion: "การจัดทำ AI Disclosure Log", points: 1, description: "บันทึกโปร่งใส" }
     ]
   },
   {
     labNumber: 8,
     chapterNumber: 8,
-    titleTh: "ใบงานที่ 8: คลังข้อมูล Repository และ Custom Business Exceptions",
-    titleEn: "Lab 8: In-Memory Repository (Map), Custom Exceptions & Generic <T>",
+    titleTh: "ใบงานที่ 8: คลังประวัติเครื่องคิดเลข (Repository) และ Custom Exceptions",
+    titleEn: "Lab 8: Calculation History Repository (Map), Custom Exceptions & Generic <T>",
     week: "สัปดาห์ที่ 12 - 13",
     durationHours: 2,
     clos: ["CLO3", "CLO4", "CLO5"],
     objective: [
-      "สามารถสร้างคลังจัดเก็บข้อมูลด้วย `Map` และดักจับข้อผิดพลาดทางธุรกิจด้วย Custom Exception Class ที่สืบทอดจาก `Error` ได้",
+      "สามารถสร้างคลังจัดเก็บข้อมูลด้วย `Map` และดักจับข้อผิดพลาดด้วย Custom Exception Class ที่สืบทอดจาก `Error` ได้",
       "สามารถพัฒนาเมธอด `add(item)`, `findById(id)`, `delete(id)` และ `getAll()` ได้อย่างครบถ้วน",
       "สามารถต่อยอดเป็น Generic Class `<T extends Identifiable>` ใน TypeScript เพื่อนำคลาสเดียวไปใช้เก็บข้อมูลหลาย Entity ได้",
       "ส่งมอบความก้าวหน้าโครงงานครั้งที่ 2 (Core Classes + Unit Tests) ในสัปดาห์ที่ 13"
     ],
-    scenario: "ระบบคลังสินค้าต้องการคลาสจัดเก็บข้อมูลกลาง (`InMemoryRepository`) ภายในไฟล์ `GenericRepository.js` เพื่อเก็บข้อมูล Entity ที่มีรหัส `id` พร้อมระบบโยนข้อผิดพลาดเฉพาะทางธุรกิจ ได้แก่ `ItemNotFoundError` และ `DuplicateItemError`",
+    scenario: "ประวัติของเครื่องคิดเลขมีมากขึ้นจนต้องมีที่เก็บเป็นเรื่องเป็นราว ใบงานนี้ให้สร้างคลังเก็บประวัติ (`InMemoryRepository`) ในไฟล์ `GenericRepository.js` แต่ละรายการมีรหัส `id` เช่น `C01` เพิ่ม ค้นหา และลบได้ พร้อมโยนข้อผิดพลาดเฉพาะทาง ได้แก่ `ItemNotFoundError` และ `DuplicateItemError`",
     instructions: [
       "1. เตรียมโฟลเดอร์ `mkdir oop-lab-08 && cd oop-lab-08` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest`",
       "2. สร้างไฟล์เดียวชื่อ `GenericRepository.js` (เป็นหลัก — หรือต่อยอด `GenericRepository.ts` ที่ใช้ Generics `<T extends Identifiable>`)",
@@ -1569,10 +1539,10 @@ export class InMemoryRepository {
 // ทดสอบรันบน Terminal: node GenericRepository.js
 if (!process.env.VITEST) {
   const repo = new InMemoryRepository();
-  repo.add({ id: "P01", name: "เมาส์ไร้สาย", price: 450 });
-  console.log("=== สินค้าในคลัง (JS) ===", repo.getAll());
+  repo.add({ id: "C01", text: "10 + 5 = 15", result: 15 });
+  console.log("=== ประวัติในคลัง (JS) ===", repo.getAll());
   try {
-    repo.findById("P999");
+    repo.findById("C99");
   } catch (err) {
     console.error(\`[\${err.name}] \${err.message}\`);
   }
@@ -1630,9 +1600,9 @@ export class InMemoryRepository<T extends Identifiable> {
 
 // ทดสอบรันบน Terminal: npx tsx GenericRepository.ts
 if (!process.env.VITEST) {
-  const repo = new InMemoryRepository<{ id: string; name: string }>();
-  repo.add({ id: "P01", name: "เมาส์ไร้สาย" });
-  console.log("ค้นหา P01 (TS):", repo.findById("P01"));
+  const repo = new InMemoryRepository<{ id: string; text: string }>();
+  repo.add({ id: "C01", text: "10 + 5 = 15" });
+  console.log("ค้นหา C01 (TS):", repo.findById("P01"));
 }`,
     vitestTestCode: `// GenericRepository.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect } from "vitest";
@@ -1643,36 +1613,36 @@ import {
 } from "./GenericRepository.js";
 
 describe("Lab 8: Repository & Custom Exceptions Tests", () => {
-  it("1. ควรเพิ่มและค้นหาสินค้าตาม id ได้ถูกต้อง", () => {
+  it("1. ควรเพิ่มและค้นหาประวัติตาม id ได้ถูกต้อง", () => {
     const repo = new InMemoryRepository();
-    repo.add({ id: "P01", name: "เมาส์", price: 450 });
-    expect(repo.findById("P01").name).toBe("เมาส์");
+    repo.add({ id: "C01", text: "10 + 5 = 15", result: 15 });
+    expect(repo.findById("C01").result).toBe(15);
     expect(repo.getAll()).toHaveLength(1);
   });
 
   it("2. ควรโยน ItemNotFoundError เมื่อค้นหารหัสที่ไม่มีอยู่", () => {
     const repo = new InMemoryRepository();
-    expect(() => repo.findById("P999")).toThrowError(ItemNotFoundError);
+    expect(() => repo.findById("C99")).toThrowError(ItemNotFoundError);
   });
 
   it("3. ควรโยน DuplicateItemError เมื่อเพิ่มรหัสซ้ำ", () => {
     const repo = new InMemoryRepository();
-    repo.add({ id: "P01", name: "เมาส์", price: 450 });
-    expect(() => repo.add({ id: "P01", name: "คีย์บอร์ด", price: 1200 })).toThrowError(
+    repo.add({ id: "C01", text: "10 + 5 = 15", result: 15 });
+    expect(() => repo.add({ id: "C01", text: "6 * 7 = 42", result: 42 })).toThrowError(
       DuplicateItemError
     );
   });
 
-  it("4. ควรลบสินค้าตาม id ได้ถูกต้องเมื่อมีข้อมูลอยู่", () => {
+  it("4. ควรลบประวัติตาม id ได้ถูกต้องเมื่อมีข้อมูลอยู่", () => {
     const repo = new InMemoryRepository();
-    repo.add({ id: "P01", name: "เมาส์", price: 450 });
-    repo.delete("P01");
+    repo.add({ id: "C01", text: "10 + 5 = 15", result: 15 });
+    repo.delete("C01");
     expect(repo.getAll()).toHaveLength(0);
   });
 
   it("5. ควรโยน ItemNotFoundError เมื่อสั่งลบ id ที่ไม่มีอยู่ในระบบ", () => {
     const repo = new InMemoryRepository();
-    expect(() => repo.delete("P999")).toThrowError(ItemNotFoundError);
+    expect(() => repo.delete("C99")).toThrowError(ItemNotFoundError);
   });
 });`,
     aiPromptChallenge: "ให้ AI ช่วยเสนอเมธอด `update(item)` สำหรับ InMemoryRepository โดยมีเงื่อนไขว่าถ้าไม่มี id ให้โยน ItemNotFoundError และเขียนทดสอบเพิ่มเติมด้วย Vitest",
@@ -1683,7 +1653,7 @@ describe("Lab 8: Repository & Custom Exceptions Tests", () => {
     ],
     rubrics: [
       { criterion: "โครงสร้าง Repository ด้วย Map และครบ 4 เมธอด", points: 4, description: "add, findById, delete, getAll ทำงานถูกต้อง" },
-      { criterion: "การสร้างและจัดการ Custom Business Exceptions", points: 3, description: "โยน ItemNotFoundError และ DuplicateItemError ถูกชนิด" },
+      { criterion: "การสร้างและจัดการ Custom Exceptions", points: 3, description: "โยน ItemNotFoundError และ DuplicateItemError ถูกชนิด" },
       { criterion: "ชุดทดสอบ Vitest รันผ่านครบ 5 เคส", points: 2, description: "ทดสอบทั้ง Happy Path, delete และ Exception Path" },
       { criterion: "การส่งมอบความก้าวหน้าโครงงานครั้งที่ 2 และ AI Log", points: 1, description: "ส่งงานตรงเวลา" }
     ]
@@ -1691,180 +1661,206 @@ describe("Lab 8: Repository & Custom Exceptions Tests", () => {
   {
     labNumber: 9,
     chapterNumber: 9,
-    titleTh: "ใบงานที่ 9: การเชื่อมต่อสถาปัตยกรรม OOP สู่หน้าเว็บ Mini POS Dashboard",
-    titleEn: "Lab 9: Layered Architecture, Web UI Integration & Service Layer",
+    titleTh: "ใบงานที่ 9: เครื่องคิดเลขบนหน้าเว็บ และการแยก Service Layer",
+    titleEn: "Lab 9: Web Calculator, Layered Architecture & Service Layer",
     week: "สัปดาห์ที่ 14",
     durationHours: 2,
     clos: ["CLO2", "CLO3", "CLO4"],
     objective: [
       "เข้าใจการแบ่งแยกสถาปัตยกรรม 3 ชั้น (Presentation / UI, Service Layer, Data)",
-      "สามารถนำคลาส JavaScript (`PosService`) ไปเชื่อมต่อกับหน้าเว็บจริง (`index.html` + DOM) ได้",
+      "สามารถนำคลาส JavaScript (`CalculatorService`) ไปเชื่อมต่อกับหน้าเว็บจริง (`index.html` + DOM) ได้",
       "สามารถเขียน Vitest ทดสอบ Service Layer แยกขาดจากหน้าเว็บ (UI Independent Testing) ได้",
       "เตรียมพร้อมต่อยอดสู่ React Components และ Hono API ในชั้นปีที่ 3"
     ],
-    scenario: "ร้านสะดวกซื้อต้องการหน้าเว็บจุดขายหน้าร้าน (Mini POS Web Dashboard) เพื่อให้แคชเชียร์เพิ่ม/ลบสินค้าในตะกร้า คำนวณยอดเงินรวมและภาษี 7% โดยแยกตรรกะคำนวณทั้งหมดไว้ในคลาส `PosService` ที่ทดสอบได้โดยไม่ต้องเปิดเบราว์เซอร์",
+    scenario: "ถึงเวลานำเครื่องคิดเลขที่ทำมาทั้งเทอมขึ้นหน้าเว็บจริง ผู้ใช้กรอกตัวเลข 2 ช่อง กดปุ่มเครื่องหมาย แล้วเห็นคำตอบพร้อมประวัติทันที โดยแยกการคำนวณทั้งหมดไว้ในคลาส `CalculatorService` ที่ทดสอบได้โดยไม่ต้องเปิดเบราว์เซอร์",
     instructions: [
       "1. เตรียมโฟลเดอร์ `mkdir oop-lab-09 && cd oop-lab-09` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest`",
-      "2. สร้างไฟล์ `posService.js` (เป็นหลัก — หรือต่อยอด `posService.ts`) สร้างคลาส `PosService` ที่มีเมธอด `addItem(item)`, `removeItem(id)`, `getCartItems()`, `calculateTotal()`, และ `clearCart()`",
-      "3. รันทดสอบตรรกะ Service ผ่าน Terminal ด้วย `node posService.js` และเขียนไฟล์ `posService.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
-      "4. สร้างไฟล์ `index.html` และ `app.js` ใช้ `<script type=\"module\" src=\"./app.js\"></script>` เพื่อดึง DOM Elements (`document.getElementById`) ผูกกับ `new PosService()`",
-      "5. ทดลองเปิดหน้าเว็บผ่าน Live Server หรือ `npx vite` แล้วกดเพิ่ม/ลบสินค้า และคำนวณยอดเงินสุทธิบนเบราว์เซอร์จริง"
+      "2. สร้างไฟล์ `calculatorService.js` (เป็นหลัก — หรือต่อยอด `calculatorService.ts`) สร้างคลาส `CalculatorService` ที่มีเมธอด `calculate(a, operator, b)`, `getHistory()`, `removeHistory(id)`, `getSummary()`, และ `clearHistory()`",
+      "3. รันทดสอบ Service ผ่าน Terminal ด้วย `node calculatorService.js` และเขียนไฟล์ `calculatorService.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
+      "4. สร้างไฟล์ `index.html` (ช่องกรอก 2 ช่อง ปุ่มเครื่องหมาย จอแสดงผล และรายการประวัติ) และ `app.js` ใช้ `<script type=\"module\" src=\"./app.js\"></script>` เพื่อดึง DOM Elements (`document.getElementById`) ผูกกับ `new CalculatorService()`",
+      "5. เปิดหน้าเว็บผ่าน Live Server หรือ `npx vite` แล้วลองกดคำนวณ ลบประวัติ และหารด้วย 0 เพื่อดูข้อความเตือนบนเบราว์เซอร์จริง"
     ],
-    starterCodeJs: `// posService.js (Modern JavaScript Service Layer - แยกจาก UI 100%)
-export class PosService {
-  #cart = new Map();
+    starterCodeJs: `// calculatorService.js (Modern JavaScript Service Layer - แยกจาก UI 100%)
+export class CalculatorService {
+  #history = [];
+  #nextId = 1;
 
-  addItem(item) {
-    if (!item || item.price <= 0) {
-      throw new Error("ข้อมูลสินค้าและราคาต้องมากกว่า 0");
+  calculate(a, operator, b) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+      throw new Error("กรุณากรอกตัวเลขทั้งสองช่อง");
     }
-    const existing = this.#cart.get(item.id);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      this.#cart.set(item.id, { ...item, qty: 1 });
+
+    let result;
+    switch (operator) {
+      case "+": result = a + b; break;
+      case "-": result = a - b; break;
+      case "*": result = a * b; break;
+      case "/":
+        if (b === 0) throw new Error("ห้ามหารด้วย 0");
+        result = a / b;
+        break;
+      default: throw new Error("เครื่องหมายไม่ถูกต้อง");
     }
+
+    this.#history.push({
+      id: this.#nextId,
+      text: \`\${a} \${operator} \${b} = \${result}\`,
+      result
+    });
+    this.#nextId += 1;
+    return result;
   }
 
-  removeItem(id) {
-    this.#cart.delete(id);
+  getHistory() {
+    return [...this.#history]; // คืนสำเนา ไม่ให้หน้าเว็บแก้ของจริง
   }
 
-  getCartItems() {
-    return Array.from(this.#cart.values());
+  removeHistory(id) {
+    this.#history = this.#history.filter((item) => item.id !== id);
   }
 
-  calculateTotal() {
-    const subtotal = this.getCartItems().reduce(
-      (sum, item) => sum + item.price * item.qty,
-      0
-    );
-    const vat = Number((subtotal * 0.07).toFixed(2));
-    const grandTotal = Number((subtotal + vat).toFixed(2));
-    return { subtotal, vat, grandTotal };
+  getSummary() {
+    const total = this.#history.reduce((sum, item) => sum + item.result, 0);
+    return { count: this.#history.length, total };
   }
 
-  clearCart() {
-    this.#cart.clear();
+  clearHistory() {
+    this.#history = [];
   }
 }
 
-// ทดสอบรันบน Terminal: node posService.js
-if (!process.env.VITEST) {
-  const pos = new PosService();
-  pos.addItem({ id: "P1", name: "กาแฟเย็น", price: 50 });
-  pos.addItem({ id: "P1", name: "กาแฟเย็น", price: 50 });
-  console.log("=== รายการในตะกร้า (JS) ===", pos.getCartItems());
-  console.log("=== สรุปยอด (JS) ===", pos.calculateTotal());
-  // ผลลัพธ์ที่คาดหวัง: { subtotal: 100, vat: 7, grandTotal: 107 }
+// ทดสอบรันบน Terminal: node calculatorService.js
+// (typeof process ช่วยให้ไฟล์นี้เปิดบนเบราว์เซอร์ได้ เพราะเบราว์เซอร์ไม่มี process)
+if (typeof process !== "undefined" && !process.env.VITEST) {
+  const service = new CalculatorService();
+  service.calculate(10, "+", 5);
+  service.calculate(6, "*", 7);
+  console.log("=== ประวัติการคำนวณ (JS) ===");
+  service.getHistory().forEach((item) => console.log(item.text));
+  console.log("=== สรุป (JS) ===", service.getSummary());
+  // ผลลัพธ์ที่คาดหวัง: { count: 2, total: 57 }
 }`,
-    starterCodeTs: `// posService.ts (TypeScript ต่อยอด Service Layer)
-export interface PosProduct {
-  id: string;
-  name: string;
-  price: number;
+    starterCodeTs: `// calculatorService.ts (TypeScript ต่อยอด Service Layer)
+export type Operator = "+" | "-" | "*" | "/";
+
+export interface HistoryItem {
+  id: number;
+  text: string;
+  result: number;
 }
 
-export interface CartItem extends PosProduct {
-  qty: number;
+export interface HistorySummary {
+  count: number;
+  total: number;
 }
 
-export interface PosTotalSummary {
-  subtotal: number;
-  vat: number;
-  grandTotal: number;
-}
+export class CalculatorService {
+  private history: HistoryItem[] = [];
+  private nextId: number = 1;
 
-export class PosService {
-  private cart: Map<string, CartItem> = new Map();
-
-  public addItem(item: PosProduct): void {
-    if (item.price <= 0) {
-      throw new Error("ข้อมูลสินค้าและราคาต้องมากกว่า 0");
+  public calculate(a: number, operator: Operator, b: number): number {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+      throw new Error("กรุณากรอกตัวเลขทั้งสองช่อง");
     }
-    const existing = this.cart.get(item.id);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      this.cart.set(item.id, { ...item, qty: 1 });
+
+    let result: number;
+    switch (operator) {
+      case "+": result = a + b; break;
+      case "-": result = a - b; break;
+      case "*": result = a * b; break;
+      case "/":
+        if (b === 0) throw new Error("ห้ามหารด้วย 0");
+        result = a / b;
+        break;
+      default: throw new Error("เครื่องหมายไม่ถูกต้อง");
     }
+
+    this.history.push({
+      id: this.nextId,
+      text: \`\${a} \${operator} \${b} = \${result}\`,
+      result
+    });
+    this.nextId += 1;
+    return result;
   }
 
-  public removeItem(id: string): void {
-    this.cart.delete(id);
+  public getHistory(): HistoryItem[] {
+    return [...this.history]; // คืนสำเนา ไม่ให้หน้าเว็บแก้ของจริง
   }
 
-  public getCartItems(): CartItem[] {
-    return Array.from(this.cart.values());
+  public removeHistory(id: number): void {
+    this.history = this.history.filter((item) => item.id !== id);
   }
 
-  public calculateTotal(): PosTotalSummary {
-    const subtotal = this.getCartItems().reduce(
-      (sum, item) => sum + item.price * item.qty,
-      0
-    );
-    const vat = Number((subtotal * 0.07).toFixed(2));
-    const grandTotal = Number((subtotal + vat).toFixed(2));
-    return { subtotal, vat, grandTotal };
+  public getSummary(): HistorySummary {
+    const total = this.history.reduce((sum, item) => sum + item.result, 0);
+    return { count: this.history.length, total };
   }
 
-  public clearCart(): void {
-    this.cart.clear();
+  public clearHistory(): void {
+    this.history = [];
   }
 }
 
-// ทดสอบรันบน Terminal: npx tsx posService.ts
-if (!process.env.VITEST) {
-  const pos = new PosService();
-  pos.addItem({ id: "P1", name: "กาแฟเย็น", price: 50 });
-  console.log(pos.calculateTotal());
+// ทดสอบรันบน Terminal: npx tsx calculatorService.ts
+if (typeof process !== "undefined" && !process.env.VITEST) {
+  const service = new CalculatorService();
+  service.calculate(10, "+", 5);
+  console.log(service.getSummary());
 }`,
-    vitestTestCode: `// posService.test.js (รันด้วยคำสั่ง: npx vitest run)
+    vitestTestCode: `// calculatorService.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect, beforeEach } from "vitest";
-import { PosService } from "./posService.js";
+import { CalculatorService } from "./calculatorService.js";
 
-describe("Lab 9: POS Service Logic Tests (Isolated from UI)", () => {
-  let pos;
+describe("Lab 9: Calculator Service Logic Tests (Isolated from UI)", () => {
+  let service;
 
   beforeEach(() => {
-    pos = new PosService();
+    service = new CalculatorService();
   });
 
-  it("1. ควรเพิ่มสินค้าซ้ำแล้วเพิ่มจำนวน qty โดยไม่เพิ่มแถวใหม่", () => {
-    pos.addItem({ id: "P1", name: "น้ำดื่ม", price: 10 });
-    pos.addItem({ id: "P1", name: "น้ำดื่ม", price: 10 });
-    expect(pos.getCartItems()).toHaveLength(1);
-    expect(pos.getCartItems()[0].qty).toBe(2);
+  it("1. ควรคำนวณถูกต้องและบันทึกประวัติทุกครั้ง", () => {
+    expect(service.calculate(10, "+", 5)).toBe(15);
+    expect(service.calculate(20, "/", 4)).toBe(5);
+    expect(service.getHistory().map((item) => item.text)).toEqual([
+      "10 + 5 = 15",
+      "20 / 4 = 5"
+    ]);
   });
 
-  it("2. ควรลบสินค้าออกจากตะกร้าด้วย removeItem ได้", () => {
-    pos.addItem({ id: "P1", name: "น้ำดื่ม", price: 10 });
-    pos.removeItem("P1");
-    expect(pos.getCartItems()).toHaveLength(0);
+  it("2. ควรลบประวัติทีละรายการด้วย removeHistory ได้", () => {
+    service.calculate(10, "+", 5);
+    service.calculate(6, "*", 7);
+    const firstId = service.getHistory()[0].id;
+    service.removeHistory(firstId);
+    expect(service.getHistory()).toHaveLength(1);
+    expect(service.getHistory()[0].text).toBe("6 * 7 = 42");
   });
 
-  it("3. ควรคำนวณยอดเงินรวมและภาษี 7% ได้ถูกต้อง", () => {
-    pos.addItem({ id: "P2", name: "ขนม", price: 100 });
-    const totals = pos.calculateTotal();
-    expect(totals).toEqual({ subtotal: 100, vat: 7, grandTotal: 107 });
+  it("3. ข้อมูลผิดต้องโยน Error และไม่บันทึกลงประวัติ", () => {
+    expect(() => service.calculate(10, "/", 0)).toThrowError("ห้ามหารด้วย 0");
+    expect(() => service.calculate(NaN, "+", 5)).toThrowError("กรุณากรอกตัวเลขทั้งสองช่อง");
+    expect(() => service.calculate(10, "?", 5)).toThrowError("เครื่องหมายไม่ถูกต้อง");
+    expect(service.getHistory()).toHaveLength(0);
   });
 
-  it("4. ควรล้างตะกร้าเมื่อเรียก clearCart() ได้", () => {
-    pos.addItem({ id: "P2", name: "ขนม", price: 100 });
-    pos.clearCart();
-    expect(pos.getCartItems()).toHaveLength(0);
-    expect(pos.calculateTotal().grandTotal).toBe(0);
+  it("4. ควรสรุปผลรวม และล้างประวัติด้วย clearHistory() ได้", () => {
+    service.calculate(10, "+", 5);
+    service.calculate(6, "*", 7);
+    expect(service.getSummary()).toEqual({ count: 2, total: 57 });
+    service.clearHistory();
+    expect(service.getSummary()).toEqual({ count: 0, total: 0 });
   });
 });`,
-    aiPromptChallenge: "ให้ AI ช่วยแนะนำโค้ด HTML และ Tailwind CSS สำหรับหน้าจอ Mini POS โดยส่งคลาส PosService (`addItem`, `removeItem`, `calculateTotal`) ให้ AI ดู เพื่อให้ AI สร้าง UI ที่เชื่อมต่อกับ Service Layer ได้สะอาด",
+    aiPromptChallenge: "ให้ AI ช่วยแนะนำโค้ด HTML และ Tailwind CSS สำหรับหน้าจอเครื่องคิดเลข โดยส่งคลาส CalculatorService (`calculate`, `getHistory`, `removeHistory`) ให้ AI ดู เพื่อให้ AI สร้าง UI ที่เชื่อมต่อกับ Service Layer ได้สะอาด",
     submissionRequirements: [
-      "ไฟล์ `posService.js`, `posService.test.js`, `app.js` และ `index.html` (สามารถต่อยอด `.ts` ได้)",
-      "ภาพหน้าจอหรือวิดีโอสั้น ๆ บันทึกการใช้งาน Mini POS บนเบราว์เซอร์",
+      "ไฟล์ `calculatorService.js`, `calculatorService.test.js`, `app.js` และ `index.html` (สามารถต่อยอด `.ts` ได้)",
+      "ภาพหน้าจอหรือวิดีโอสั้น ๆ บันทึกการใช้งานเครื่องคิดเลขบนเบราว์เซอร์",
       "แบบฟอร์ม AI Disclosure Log"
     ],
     rubrics: [
-      { criterion: "การแบ่งแยกชั้น Presentation และ Service Layer", points: 4, description: "ไม่มีตรรกะคำนวณเงินในส่วน UI" },
-      { criterion: "ความถูกต้องของการทำงานบนหน้าเว็บจริง", points: 3, description: "กดเพิ่ม/ลบสินค้าและคิดเงินได้จริง" },
+      { criterion: "การแบ่งแยกชั้น Presentation และ Service Layer", points: 4, description: "ไม่มีสูตรคำนวณในส่วน UI" },
+      { criterion: "ความถูกต้องของการทำงานบนหน้าเว็บจริง", points: 3, description: "กดคำนวณ แสดงประวัติ ลบประวัติ และเตือนเมื่อหารด้วย 0 ได้จริง" },
       { criterion: "การทดสอบ Service ด้วย Vitest แบบแยกส่วน (4 เคส)", points: 2, description: "รันผ่านทุกเคสทดสอบ" },
       { criterion: "การบันทึกการใช้ AI (AI Disclosure Log)", points: 1, description: "ครบถ้วนและโปร่งใส" }
     ]

@@ -32,39 +32,40 @@ export const SYLLABUS_WEEKS: WeekData[] = [
       "การติดตั้ง Node.js, VS Code, Vitest (และ tsx สำหรับรัน TS)",
       "จริยธรรมและข้อตกลงการใช้ AI (AI Disclosure Log) ในการเรียน"
     ],
-    labWorksheet: "ใบงานที่ 1 (profile.js): ติดตั้ง Node.js รันคลาส StudentProfile ด้วย node profile.js ทดสอบด้วย Vitest (profile.test.js) สร้าง Repository บน GitHub และแนบ AI Disclosure Log ฉบับแรก",
+    labWorksheet: "ใบงานที่ 1 (myCalculator.js): ติดตั้ง Node.js สร้างเครื่องคิดเลขเครื่องแรกเป็นออบเจกต์ รันด้วย node myCalculator.js ทดสอบด้วย Vitest (myCalculator.test.js) สร้าง Repository บน GitHub และแนบ AI Disclosure Log ฉบับแรก",
     aiPromptTask: "คัดลอกคำถามไปถาม AI แชทฟรีบนเว็บ (เช่น Gemini/ChatGPT) ให้อธิบายความแตกต่างระหว่าง Procedural Programming กับ OOP ในบริบท Modern JavaScript แล้วบันทึกและตรวจความถูกต้อง",
     jsCode: `// === Modern JavaScript ===
-// บทที่ 1: ออบเจกต์พื้นฐานใน JS
-const product = {
-  id: "P001",
-  name: "คีย์บอร์ดบลูทูธ",
-  price: 990,
-  getInfo: function() {
-    return \`\${this.name} (\${this.price} บาท)\`;
+// บทที่ 1: เครื่องคิดเลขเครื่องแรกเป็นออบเจกต์ธรรมดา
+const calculator = {
+  ownerName: "สมหญิง",
+  result: 0,
+  add: function(a, b) {
+    this.result = a + b;
+    return this.result;
   }
 };
 
-console.log("ข้อมูลสินค้า:", product.getInfo());`,
+console.log("10 + 5 =", calculator.add(10, 5)); // 15
+console.log("ผลลัพธ์ล่าสุดของ", calculator.ownerName, "คือ", calculator.result);`,
     tsCode: `// === TypeScript (TS) ===
 // บทที่ 1: กำหนด Type สัญญาระบบให้ Object
-interface ProductInfo {
-  id: string;
-  name: string;
-  price: number;
-  getInfo(): string;
+interface CalculatorInfo {
+  ownerName: string;
+  result: number;
+  add(a: number, b: number): number;
 }
 
-const product: ProductInfo = {
-  id: "P001",
-  name: "คีย์บอร์ดบลูทูธ",
-  price: 990,
-  getInfo(): string {
-    return \`\${this.name} (\${this.price} บาท)\`;
+const calculator: CalculatorInfo = {
+  ownerName: "สมหญิง",
+  result: 0,
+  add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
   }
 };
 
-console.log("ข้อมูลสินค้า:", product.getInfo());`
+console.log("10 + 5 =", calculator.add(10, 5)); // 15
+console.log("ผลลัพธ์ล่าสุดของ", calculator.ownerName, "คือ", calculator.result);`
   },
   {
     week: 2,
@@ -75,39 +76,36 @@ console.log("ข้อมูลสินค้า:", product.getInfo());`
     clos: ["CLO1", "CLO3"],
     theoryHours: 2,
     labHours: 2,
-    summary: "การตรวจสอบชนิดข้อมูลขณะรัน (Runtime Validation) ใน Modern JavaScript เป็นหลัก และเปรียบเทียบกับ Static Typing ใน TypeScript พร้อมการเขียนฟังก์ชันคำนวณราคาสินค้าทางธุรกิจ",
+    summary: "การตรวจสอบชนิดข้อมูลขณะรัน (Runtime Validation) ใน Modern JavaScript เป็นหลัก และเปรียบเทียบกับ Static Typing ใน TypeScript พร้อมการเขียนฟังก์ชันของเครื่องคิดเลข",
     topics: [
       "Dynamic Types & Runtime Validation (JS) เทียบกับ Static Types (TS)",
       "ชนิดข้อมูลพื้นฐาน (string, number, boolean) และการตรวจด้วย typeof / Number.isFinite",
       "Type Inference และ Type Annotations (ส่วนเสริม TypeScript)",
       "Function Parameters, Default Parameters และ Return Values"
     ],
-    labWorksheet: "ใบงานที่ 2 ส่วนที่ 1 (orderCalculator.js): พัฒนาฟังก์ชัน calculateOrderSummary คำนวณราคาสินค้า ส่วนลด และ VAT 7% พร้อมตรวจสอบชนิดข้อมูลใน JS และทดสอบด้วย orderCalculator.test.js",
+    labWorksheet: "ใบงานที่ 2 ส่วนที่ 1 (safeCalculator.js): พัฒนาฟังก์ชัน calculate คำนวณ 5 เครื่องหมาย (+, -, *, /, %) พร้อมกำหนดจำนวนทศนิยมเริ่มต้น และทดสอบด้วย safeCalculator.test.js",
     aiPromptTask: "คัดลอกฟังก์ชันคำนวณ Modern JavaScript ไปถาม AI แชทฟรีว่าหากส่ง string เข้ามาแทน number จะเกิดอะไรขึ้นและควรดักด้วย typeof/Number.isFinite อย่างไร (ต่อยอดเปรียบเทียบ TypeScript)",
     jsCode: `// === Modern JavaScript ===
-function calculateTotal(price, quantity, discountRate = 0) {
-  const subtotal = price * quantity;
-  const discount = subtotal * (discountRate / 100);
-  const vat = (subtotal - discount) * 0.07;
-  return (subtotal - discount) + vat;
+function divide(a, b, decimals = 2) {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    throw new Error("a และ b ต้องเป็นตัวเลข");
+  }
+  if (b === 0) throw new Error("ห้ามหารด้วย 0");
+  return Number((a / b).toFixed(decimals));
 }
 
-console.log("ยอดรวม:", calculateTotal(500, 2, 10)); // 963
-console.log("ผลลัพธ์ถ้าลืมส่งตัวเลข:", calculateTotal("500", "2")); // อาจเกิดข้อผิดพลาดเงียบ`,
+console.log("10 / 3 =", divide(10, 3)); // 3.33
+console.log("10 / 3 =", divide(10, 3, 4)); // 3.3333
+console.log("ถ้าลืมตรวจชนิด:", "10" + 5); // "105" ผิดแบบเงียบ ๆ`,
     tsCode: `// === TypeScript (TS) ===
-function calculateTotal(
-  price: number,
-  quantity: number,
-  discountRate: number = 0
-): number {
-  const subtotal: number = price * quantity;
-  const discount: number = subtotal * (discountRate / 100);
-  const vat: number = (subtotal - discount) * 0.07;
-  return (subtotal - discount) + vat;
+function divide(a: number, b: number, decimals: number = 2): number {
+  if (b === 0) throw new Error("ห้ามหารด้วย 0");
+  return Number((a / b).toFixed(decimals));
 }
 
-console.log("ยอดรวม:", calculateTotal(500, 2, 10)); // 963
-// calculateTotal("500", "2"); // Editor จะขีดเส้นใต้แดงเตือนทันที!`
+console.log("10 / 3 =", divide(10, 3)); // 3.33
+console.log("10 / 3 =", divide(10, 3, 4)); // 3.3333
+// divide("10", 3); // Editor จะขีดเส้นใต้แดงเตือนทันที!`
   },
   {
     week: 3,
@@ -120,46 +118,54 @@ console.log("ยอดรวม:", calculateTotal(500, 2, 10)); // 963
     labHours: 2,
     summary: "การเขียนโครงสร้างควบคุม if-else, switch-case, loops, การตรวจสอบความถูกต้องของข้อมูลนำเข้า (Data Validation) และการจัดสอบย่อยครั้งที่ 1 แบบไม่ใช้ AI",
     topics: [
-      "การตรวจสอบเงื่อนไขทางธุรกิจและ Type Narrowing",
+      "การตรวจสอบเงื่อนไขก่อนคำนวณและ Type Narrowing",
       "การป้องกันค่า null / undefined (Optional Chaining & Nullish Coalescing)",
-      "การเขียนคำสั่งวนซ้ำและการประมวลผลรายการสินค้า",
+      "การเขียนคำสั่งวนซ้ำและการคำนวณหลายรายการ",
       "ทดสอบย่อยครั้งที่ 1: วัดความรู้พื้นฐาน Type & Logic (ปิดการใช้ AI)"
     ],
-    labWorksheet: "ใบงานที่ 2 ส่วนที่ 2 (orderCalculator.js): เขียนฟังก์ชัน validateAndProcessOrder() คัดกรองข้อมูลคำสั่งซื้อที่ผิดพลาด ป้องกันยอดติดลบ และทำแบบทดสอบย่อย 1 (15 นาที)",
-    aiPromptTask: "วางโค้ด calculateOrder (Modern JS) ใน AI แชทฟรี ขอให้ช่วยแนะนำ Edge Cases (ราคาติดลบ, จำนวน 0, ข้อความว่าง) แล้วนำมาเขียน Test ด้วยตนเองใน Vitest",
+    labWorksheet: "ใบงานที่ 2 ส่วนที่ 2 (safeCalculator.js): เพิ่ม Defensive Validation ดักค่าที่ไม่ใช่ตัวเลข เครื่องหมายผิด ตัวหารเป็น 0 และจำนวนทศนิยมเกินขอบเขต และทำแบบทดสอบย่อย 1 (15 นาที)",
+    aiPromptTask: "วางโค้ด calculate (Modern JS) ใน AI แชทฟรี ขอให้ช่วยแนะนำ Edge Cases (ตัวเลขติดลบ, ตัวหารเป็น 0, ข้อความว่าง) แล้วนำมาเขียน Test ด้วยตนเองใน Vitest",
     jsCode: `// === Modern JavaScript ===
-function validateAndProcessOrder(order) {
-  if (!order || typeof order.price !== "number" || order.price <= 0) {
-    return { success: false, message: "ราคาสินค้าไม่ถูกต้อง" };
+const VALID_OPERATORS = ["+", "-", "*", "/", "%"];
+
+function checkInput(input) {
+  if (!Number.isFinite(input?.a) || !Number.isFinite(input?.b)) {
+    return { ok: false, message: "a และ b ต้องเป็นตัวเลข" };
   }
-  if (!order.qty || order.qty <= 0) {
-    return { success: false, message: "จำนวนสินค้าต้องมากกว่า 0" };
+  if (!VALID_OPERATORS.includes(input.operator)) {
+    return { ok: false, message: "เครื่องหมายไม่ถูกต้อง" };
   }
-  return { success: true, total: order.price * order.qty };
-}`,
+  return { ok: true, message: "พร้อมคำนวณ" };
+}
+
+console.log(checkInput({ a: 10, b: 5, operator: "+" }).message); // พร้อมคำนวณ
+console.log(checkInput({ a: 10, operator: "+" }).message); // a และ b ต้องเป็นตัวเลข
+console.log(checkInput({ a: 10, b: 5, operator: "บวก" }).message); // เครื่องหมายไม่ถูกต้อง`,
     tsCode: `// === TypeScript (TS) ===
-interface OrderInput {
-  orderId: string;
-  price: number;
-  qty: number;
-  customerNote?: string; // Optional property
+type Operator = "+" | "-" | "*" | "/" | "%";
+
+interface CalculationInput {
+  a: number;
+  b: number;
+  operator: Operator;
+  note?: string; // Optional property
 }
 
-interface OrderResult {
-  success: boolean;
-  total?: number;
-  message?: string;
+interface CheckResult {
+  ok: boolean;
+  message: string;
 }
 
-function validateAndProcessOrder(order: OrderInput): OrderResult {
-  if (order.price <= 0) {
-    return { success: false, message: "ราคาสินค้าต้องมากกว่า 0" };
+function checkInput(input: CalculationInput): CheckResult {
+  if (!Number.isFinite(input.a) || !Number.isFinite(input.b)) {
+    return { ok: false, message: "a และ b ต้องเป็นตัวเลข" };
   }
-  if (order.qty <= 0) {
-    return { success: false, message: "จำนวนสินค้าต้องมากกว่า 0" };
-  }
-  return { success: true, total: order.price * order.qty };
-}`
+  return { ok: true, message: "พร้อมคำนวณ" };
+}
+
+console.log(checkInput({ a: 10, b: 5, operator: "+" }).message); // พร้อมคำนวณ
+console.log(checkInput({ a: NaN, b: 5, operator: "+" }).message); // a และ b ต้องเป็นตัวเลข
+// checkInput({ a: 10, b: 5, operator: "บวก" }); // Editor เตือนทันที!`
   },
   {
     week: 4,
@@ -172,44 +178,45 @@ function validateAndProcessOrder(order: OrderInput): OrderResult {
     labHours: 2,
     summary: "การจัดการ Array 1D และ 2D, Higher-order Functions (map, filter, reduce), String manipulation, และการเปรียบเทียบค่าแบบ Primitive vs Reference",
     topics: [
-      "การจัดการ Array ใน Modern JavaScript และ Typed Arrays ใน TS (เช่น ProductSale[])",
-      "การใช้งาน map, filter, find, reduce เพื่อวิเคราะห์ยอดขาย",
+      "การจัดการ Array ใน Modern JavaScript และ Typed Arrays ใน TS (เช่น Calculation[])",
+      "การใช้งาน map, filter, find, reduce เพื่อวิเคราะห์ประวัติการคำนวณ",
       "String formatting, Template literals, และการค้นหาข้อความ",
       "ความแตกต่างระหว่าง Value Equality กับ Reference Equality"
     ],
-    labWorksheet: "ใบงานที่ 3 (salesAnalytics.js): สร้างชุดข้อมูล ProductSale 8 รายการ ใช้ .filter() กรองหมวด IT ที่ยอดขายเกิน 1,000 บาท ใช้ .map() สร้างรายงาน และใช้ .reduce() คำนวณยอดรวมพร้อม VAT 7% โดยทดสอบ Immutability ใน salesAnalytics.test.js",
+    labWorksheet: "ใบงานที่ 3 (historyAnalytics.js): ใช้ประวัติเครื่องคิดเลข 8 รายการ ใช้ .filter() กรองการบวกที่ผลลัพธ์มากกว่า 100 ใช้ .map() แปลงเป็นข้อความ และใช้ .reduce() หาผลรวมกับค่าเฉลี่ย โดยทดสอบ Immutability ใน historyAnalytics.test.js",
     aiPromptTask: "คัดลอกโค้ด for loop (Modern JS) ไปวางใน AI แชทฟรีให้แนะนำวิธีแปลงเป็น .filter(), .map(), .reduce() แล้วนำกลับมาเปรียบเทียบ Immutability และผลรันจริง",
     jsCode: `// === Modern JavaScript ===
-const products = [
-  { id: "A1", category: "IT", price: 1500 },
-  { id: "A2", category: "Stationery", price: 50 },
-  { id: "A3", category: "IT", price: 3200 }
+const history = [
+  { a: 10, operator: "+", b: 5, result: 15 },
+  { a: 6, operator: "*", b: 7, result: 42 },
+  { a: 120, operator: "+", b: 80, result: 200 }
 ];
 
-// กรองเฉพาะหมวด IT และรวมราคา
-const totalIT = products
-  .filter(p => p.category === "IT")
-  .reduce((sum, p) => sum + p.price, 0);
+// คัดเฉพาะการบวก แล้วรวมผลลัพธ์
+const totalSum = history
+  .filter((item) => item.operator === "+")
+  .reduce((sum, item) => sum + item.result, 0);
 
-console.log("ยอดรวมหมวด IT:", totalIT);`,
+console.log("ผลรวมของการบวก:", totalSum); // 215`,
     tsCode: `// === TypeScript (TS) ===
-interface Item {
-  id: string;
-  category: "IT" | "Stationery" | "General"; // Literal Union Type
-  price: number;
+interface Calculation {
+  a: number;
+  operator: "+" | "-" | "*" | "/" | "%"; // Literal Union Type
+  b: number;
+  result: number;
 }
 
-const products: Item[] = [
-  { id: "A1", category: "IT", price: 1500 },
-  { id: "A2", category: "Stationery", price: 50 },
-  { id: "A3", category: "IT", price: 3200 }
+const history: Calculation[] = [
+  { a: 10, operator: "+", b: 5, result: 15 },
+  { a: 6, operator: "*", b: 7, result: 42 },
+  { a: 120, operator: "+", b: 80, result: 200 }
 ];
 
-const totalIT: number = products
-  .filter((p: Item) => p.category === "IT")
-  .reduce((sum: number, p: Item) => sum + p.price, 0);
+const totalSum: number = history
+  .filter((item: Calculation) => item.operator === "+")
+  .reduce((sum: number, item: Calculation) => sum + item.result, 0);
 
-console.log("ยอดรวมหมวด IT:", totalIT);`
+console.log("ผลรวมของการบวก:", totalSum); // 215`
   },
   {
     week: 5,
@@ -298,7 +305,7 @@ describe("เครื่องคิดเลขอย่างง่าย (Ty
     clos: ["CLO1", "CLO2", "CLO3"],
     theoryHours: 2,
     labHours: 2,
-    summary: "ก้าวเข้าสู่ OOP อย่างเป็นทางการ: การสร้าง Class, Constructor, Instance Properties/Methods, สมาชิกแบบ Static, และการแปลงโจทย์ธุรกิจเป็น UML Class Diagram",
+    summary: "ก้าวเข้าสู่ OOP อย่างเป็นทางการ: การสร้าง Class, Constructor, Instance Properties/Methods, สมาชิกแบบ Static, และการแปลงโจทย์เครื่องคิดเลขเป็น UML Class Diagram",
     topics: [
       "แม่พิมพ์ (Class) และการ instantiate สร้างวัตถุจริง (Object)",
       "หน้าที่ของ Constructor และการใช้คีย์เวิร์ด this",
@@ -306,53 +313,61 @@ describe("เครื่องคิดเลขอย่างง่าย (Ty
       "การอ่านและเขียนสัญลักษณ์ UML Class Diagram เบื้องต้น"
     ],
     labWorksheet: "ใบงานที่ 5 ส่วนที่ 1 (calculator.js): ต่อยอดเครื่องคิดเลขจากใบงานที่ 4 วาด Class Diagram ของคลาส Calculator แล้วแปลงเป็นโค้ด Modern JavaScript พร้อม constructor, เมธอด +, -, *, /, % (MOD) และ static นับจำนวนเครื่อง",
-    aiPromptTask: "พิมพ์คำอธิบายโจทย์ร้านกาแฟใน AI แชทฟรี ให้เสนอ Class Diagram แบบ Mermaid.js สำหรับนำไปเขียนเป็นคลาส Modern JavaScript แล้วตรวจทานความถูกต้องด้วยตนเอง",
+    aiPromptTask: "วาด Class Diagram ของ Calculator ด้วยตนเองก่อน แล้ววางโค้ด Mermaid ใน AI แชทฟรี ให้ช่วยตรวจว่า + / - และ static ถูกต้องไหม จากนั้นตัดสินใจเองว่าจะแก้ตามหรือไม่ พร้อมเหตุผล",
     jsCode: `// === Modern JavaScript ===
-class CoffeeCup {
-  static totalCupsSold = 0; // สมาชิกแบบ Static
+class Calculator {
+  static totalCalculators = 0; // สมาชิกแบบ Static (ของคลาส)
 
-  constructor(name, size, basePrice) {
-    this.name = name;
-    this.size = size; // S, M, L
-    this.basePrice = basePrice;
-    CoffeeCup.totalCupsSold += 1;
+  constructor(ownerName) {
+    this.ownerName = ownerName;
+    this.result = 0; // ผลลัพธ์ล่าสุดของเครื่องนี้
+    Calculator.totalCalculators += 1;
   }
 
-  getPrice() {
-    const multiplier = this.size === "L" ? 1.5 : (this.size === "M" ? 1.2 : 1.0);
-    return this.basePrice * multiplier;
+  add(a, b) {
+    this.result = a + b;
+    return this.result;
+  }
+
+  multiply(a, b) {
+    this.result = a * b;
+    return this.result;
   }
 }
 
-const order1 = new CoffeeCup("ลาเต้", "L", 60);
-console.log(order1.getPrice()); // 90
-console.log("ยอดแก้วสะสม:", CoffeeCup.totalCupsSold);`,
+const calc1 = new Calculator("สมหญิง");
+const calc2 = new Calculator("สมชาย");
+console.log(calc1.add(10, 5)); // 15
+console.log(calc2.multiply(6, 7)); // 42
+console.log("จำนวนเครื่องคิดเลข:", Calculator.totalCalculators); // 2`,
     tsCode: `// === TypeScript (TS) ===
-type CupSize = "S" | "M" | "L";
+class Calculator {
+  public static totalCalculators: number = 0; // สมาชิกแบบ Static (ของคลาส)
 
-class CoffeeCup {
-  public static totalCupsSold: number = 0; // สมาชิกแบบ Static
+  public ownerName: string;
+  public result: number = 0; // ผลลัพธ์ล่าสุดของเครื่องนี้
 
-  public name: string;
-  public size: CupSize;
-  public basePrice: number;
-
-  constructor(name: string, size: CupSize, basePrice: number) {
-    this.name = name;
-    this.size = size;
-    this.basePrice = basePrice;
-    CoffeeCup.totalCupsSold += 1;
+  constructor(ownerName: string) {
+    this.ownerName = ownerName;
+    Calculator.totalCalculators += 1;
   }
 
-  public getPrice(): number {
-    const multiplier: number = this.size === "L" ? 1.5 : (this.size === "M" ? 1.2 : 1.0);
-    return this.basePrice * multiplier;
+  public add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
+  }
+
+  public multiply(a: number, b: number): number {
+    this.result = a * b;
+    return this.result;
   }
 }
 
-const order1 = new CoffeeCup("ลาเต้", "L", 60);
-console.log(order1.getPrice()); // 90
-console.log("ยอดแก้วสะสม:", CoffeeCup.totalCupsSold);`
+const calc1 = new Calculator("สมหญิง");
+const calc2 = new Calculator("สมชาย");
+console.log(calc1.add(10, 5)); // 15
+console.log(calc2.multiply(6, 7)); // 42
+console.log("จำนวนเครื่องคิดเลข:", Calculator.totalCalculators); // 2`
   },
   {
     week: 7,
@@ -372,48 +387,67 @@ console.log("ยอดแก้วสะสม:", CoffeeCup.totalCupsSold);`
       "ทดสอบย่อยครั้งที่ 2: การออกแบบคลาสและการห่อหุ้มข้อมูล (ห้ามใช้ AI)"
     ],
     labWorksheet: "ใบงานที่ 5 ส่วนที่ 2 (calculator.js): เก็บผลลัพธ์ล่าสุดใน #result แบบ Private ป้องกันการแก้ไขโดยตรง เขียน Getter/Setter ตรวจสอบข้อมูล ทดสอบด้วย calculator.test.js (7 เคส) และส่งโครงงานร่าง 1",
-    aiPromptTask: "คัดลอกคลาส Modern JS ไปถาม AI แชทฟรีว่ามีช่องโหว่ด้าน Data Integrity ตรงไหน (เช่น ตัวแปรใดยังถูกแก้จากภายนอกได้แทนการใช้ #private field)",
+    aiPromptTask: "คัดลอกคลาส Calculator ไปถาม AI แชทฟรีว่ามีช่องโหว่ด้าน Data Integrity ตรงไหน (เช่น ตัวแปรใดยังถูกแก้จากภายนอกได้แทนการใช้ #private field)",
     jsCode: `// === Modern JavaScript (ES2022) ===
-class UserProfile {
-  #passwordHash; // private field ใน JS
+class Calculator {
+  #result = 0;     // private field: ภายนอกแก้ไม่ได้
+  #ownerName = "";
 
-  constructor(username, email, password) {
-    this.username = username;
-    this.email = email;
-    this.#setPassword(password);
+  constructor(ownerName) {
+    this.ownerName = ownerName; // เรียกผ่าน Setter เพื่อตรวจชื่อ
   }
 
-  #setPassword(rawPassword) {
-    if (rawPassword.length < 6) throw new Error("รหัสผ่านสั้นเกินไป");
-    this.#passwordHash = "hash_" + rawPassword; // จำลองการ hash
+  add(a, b) {
+    this.#result = a + b;
+    return this.#result;
   }
 
-  verifyPassword(inputPassword) {
-    return this.#passwordHash === "hash_" + inputPassword;
+  // Getter อย่างเดียว = อ่านได้ แก้ไม่ได้
+  get result() { return this.#result; }
+
+  get ownerName() { return this.#ownerName; }
+
+  set ownerName(newName) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
+    }
+    this.#ownerName = newName.trim();
   }
-}`,
+}
+
+const calc = new Calculator("สมหญิง");
+calc.add(10, 5);
+console.log(calc.ownerName, calc.result); // สมหญิง 15`,
     tsCode: `// === TypeScript (TS) ===
-class UserProfile {
-  public readonly username: string; // ห้ามแก้ไข username หลังสร้าง
-  public email: string;
-  private passwordHash: string;      // เข้าถึงได้เฉพาะภายในคลาสนี้เท่านั้น
+class Calculator {
+  private _result: number = 0;     // เข้าถึงได้เฉพาะภายในคลาสนี้เท่านั้น
+  private _ownerName: string = "";
 
-  constructor(username: string, email: string, password: string) {
-    this.username = username;
-    this.email = email;
-    this.passwordHash = "";
-    this.setPassword(password);
+  constructor(ownerName: string) {
+    this.ownerName = ownerName; // เรียกผ่าน Setter เพื่อตรวจชื่อ
   }
 
-  private setPassword(rawPassword: string): void {
-    if (rawPassword.length < 6) throw new Error("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
-    this.passwordHash = "hash_" + rawPassword;
+  public add(a: number, b: number): number {
+    this._result = a + b;
+    return this._result;
   }
 
-  public verifyPassword(inputPassword: string): boolean {
-    return this.passwordHash === "hash_" + inputPassword;
+  // Getter อย่างเดียว = อ่านได้ แก้ไม่ได้
+  public get result(): number { return this._result; }
+
+  public get ownerName(): string { return this._ownerName; }
+
+  public set ownerName(newName: string) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
+    }
+    this._ownerName = newName.trim();
   }
-}`
+}
+
+const calc = new Calculator("สมหญิง");
+calc.add(10, 5);
+console.log(calc.ownerName, calc.result); // สมหญิง 15`
   },
   {
     week: 8,
@@ -538,56 +572,49 @@ console.log(money.addVat(200)); // 220 (ของลูกเอง)`
       "การจำลอง Abstract Method (JS) และ Abstract Class (TS)",
       "Dynamic Dispatch: การเรียกเมธอดผ่านออบเจกต์หลายชนิดในคอลเลกชันเดียว"
     ],
-    labWorksheet: "ใบงานที่ 7 ส่วนที่ 1 (PaymentGateway.js): สร้างคลาสฐาน PaymentGateway และคลาสลูก PromptPayPayment, CreditCardPayment, TrueMoneyPayment ที่คำนวณค่าธรรมเนียมและชำระเงินต่างกัน",
+    labWorksheet: "ใบงานที่ 7 ส่วนที่ 1 (calculatorButtons.js): สร้างปุ่ม AddButton, MultiplyButton, DivideButton ที่มีเมธอด press(a, b) และ getSymbol() เหมือนกัน แต่คำนวณต่างกัน",
     aiPromptTask: "คัดลอกโค้ด Polymorphism (Modern JS) ไปถาม AI แชทฟรีให้ช่วยตรวจหลัก OOP และการ Override เมธอด (ต่อยอดถามข้อควรระวังเมื่อใช้ TypeScript)",
     jsCode: `// === Modern JavaScript ===
-class NotificationSender {
-  send(message) {
-    throw new Error("ต้อง override เมธอด send()");
+class CalculatorButton {
+  press(a, b) {
+    throw new Error("ต้อง override เมธอด press()");
   }
 }
 
-class EmailSender extends NotificationSender {
-  send(message) {
-    console.log(\`ส่ง Email: \${message}\`);
+class AddButton extends CalculatorButton {
+  press(a, b) {
+    return a + b;
   }
 }
 
-class LineSender extends NotificationSender {
-  send(message) {
-    console.log(\`ส่ง Line Notify: \${message}\`);
+class MultiplyButton extends CalculatorButton {
+  press(a, b) {
+    return a * b;
   }
 }
 
-const senders = [new EmailSender(), new LineSender()];
-senders.forEach(s => s.send("ยินดีต้อนรับ!"));`,
+const buttons = [new AddButton(), new MultiplyButton()];
+buttons.forEach((button) => console.log(button.press(6, 7))); // 13 แล้ว 42`,
     tsCode: `// === TypeScript (TS) ===
-abstract class NotificationSender {
+abstract class CalculatorButton {
   // เมธอด Abstract: บังคับคลาสลูกต้อง implement
-  abstract send(message: string): void;
+  public abstract press(a: number, b: number): number;
+}
 
-  public logTimestamp(): void {
-    console.log(\`บันทึกเวลา: \${new Date().toISOString()}\`);
+class AddButton extends CalculatorButton {
+  public override press(a: number, b: number): number {
+    return a + b;
   }
 }
 
-class EmailSender extends NotificationSender {
-  public override send(message: string): void {
-    console.log(\`ส่ง Email: \${message}\`);
+class MultiplyButton extends CalculatorButton {
+  public override press(a: number, b: number): number {
+    return a * b;
   }
 }
 
-class LineSender extends NotificationSender {
-  public override send(message: string): void {
-    console.log(\`ส่ง Line Notify: \${message}\`);
-  }
-}
-
-const senders: NotificationSender[] = [new EmailSender(), new LineSender()];
-senders.forEach(s => {
-  s.logTimestamp();
-  s.send("ยินดีต้อนรับสู่ระบบ!");
-});`
+const buttons: CalculatorButton[] = [new AddButton(), new MultiplyButton()];
+buttons.forEach((button) => console.log(button.press(6, 7))); // 13 แล้ว 42`
   },
   {
     week: 11,
@@ -605,37 +632,51 @@ senders.forEach(s => {
       "Dependency Inversion เบื้องต้น: ขึ้นกับ Abstraction ไม่ขึ้นกับ Concrete Class",
       "การนำ Contract/Interface ไปใช้กำหนด Data Models และ API Response สู่ Web/Mobile"
     ],
-    labWorksheet: "ใบงานที่ 7 ส่วนที่ 2 (PaymentGateway.js): พัฒนา CheckoutManager รับช่องทางชำระเงินแบบ Loose Coupling และทดสอบด้วย PaymentGateway.test.js (4 เคส)",
-    aiPromptTask: "พิมพ์ข้อกำหนดระบบคลังสินค้าใน AI แชทฟรีให้ช่วยออกแบบ Contract เมธอดสำหรับ Duck Typing ใน Modern JavaScript และต่อยอดเทียบกับ Interface ใน TypeScript",
+    labWorksheet: "ใบงานที่ 7 ส่วนที่ 2 (calculatorButtons.js): พัฒนา SmartCalculator ที่เสียบปุ่มใดก็ได้แบบ Loose Coupling และทดสอบด้วย calculatorButtons.test.js (4 เคส)",
+    aiPromptTask: "ให้ AI แชทฟรีช่วยออกแบบ Contract เมธอดของจอแสดงผลเครื่องคิดเลขแบบ Duck Typing ใน Modern JavaScript และต่อยอดเทียบกับ Interface ใน TypeScript",
     jsCode: `// === Modern JavaScript ===
 // JS ไม่มี interface จึงต้องอาศัย Duck Typing
-class DatabaseService {
-  constructor(logger) {
-    this.logger = logger; // คาดหวังว่า logger จะมีเมธอด .log()
+class ScreenDisplay {
+  show(value) {
+    return \`หน้าจอแสดง: \${value}\`;
   }
-  saveData(data) {
-    this.logger.log("กำลังบันทึกข้อมูล...");
+}
+
+class Calculator {
+  constructor(display) {
+    this.display = display; // คาดหวังว่า display จะมีเมธอด .show()
   }
-}`,
+  add(a, b) {
+    return this.display.show(a + b);
+  }
+}
+
+const calc = new Calculator(new ScreenDisplay());
+console.log(calc.add(10, 5)); // หน้าจอแสดง: 15`,
     tsCode: `// === TypeScript (TS) ===
-interface ILogger {
-  log(message: string): void;
-  error(message: string): void;
+interface ResultDisplay {
+  show(value: number): string;
 }
 
-class ConsoleLogger implements ILogger {
-  public log(msg: string): void { console.log(\`[INFO] \${msg}\`); }
-  public error(msg: string): void { console.error(\`[ERR] \${msg}\`); }
+class ScreenDisplay implements ResultDisplay {
+  public show(value: number): string { return \`หน้าจอแสดง: \${value}\`; }
 }
 
-class DatabaseService {
-  // ผูกกับ Interface ILogger แทนที่จะผูกกับคลาสใดคลาสหนึ่งโดยเฉพาะ (Decoupling)
-  constructor(private logger: ILogger) {}
+class VoiceDisplay implements ResultDisplay {
+  public show(value: number): string { return \`เสียงพูด: \${value}\`; }
+}
 
-  public saveData(data: any): void {
-    this.logger.log("กำลังบันทึกข้อมูล...");
+class Calculator {
+  // ผูกกับ Interface แทนที่จะผูกกับจอชนิดใดชนิดหนึ่ง (Decoupling)
+  constructor(private display: ResultDisplay) {}
+
+  public add(a: number, b: number): string {
+    return this.display.show(a + b);
   }
-}`
+}
+
+console.log(new Calculator(new ScreenDisplay()).add(10, 5)); // หน้าจอแสดง: 15
+console.log(new Calculator(new VoiceDisplay()).add(10, 5)); // เสียงพูด: 15`
   },
   {
     week: 12,
@@ -653,20 +694,23 @@ class DatabaseService {
       "การสร้าง InMemoryRepository สำหรับจัดการข้อมูล Entity ใดๆ ก็ได้",
       "ทดสอบย่อยครั้งที่ 3: Inheritance, Polymorphism และ Contract/Interface (ห้ามใช้ AI)"
     ],
-    labWorksheet: "ใบงานที่ 8 ส่วนที่ 1 (GenericRepository.js): สร้างคลาส InMemoryRepository ด้วย Map (#items) รองรับ add, getById, getAll, delete(id) และทำ Quiz 3",
+    labWorksheet: "ใบงานที่ 8 ส่วนที่ 1 (GenericRepository.js): สร้างคลังประวัติเครื่องคิดเลขด้วยคลาส InMemoryRepository และ Map (#items) รองรับ add, findById, getAll, delete(id) และทำ Quiz 3",
     aiPromptTask: "ถาม AI แชทฟรีให้อธิบายการใช้ Map/Set ใน Modern JavaScript และแนวคิด Generics <T> (ส่วนต่อยอด TS) โดยเปรียบเทียบกับกล่องพัสดุที่ระบุประเภทของข้างในได้",
     jsCode: `// === Modern JavaScript ===
-class DataStore {
-  constructor() {
-    this.items = new Map();
-  }
-  add(id, item) {
-    this.items.set(id, item);
+class HistoryStore {
+  #items = new Map();
+
+  add(id, text) {
+    this.#items.set(id, text);
   }
   get(id) {
-    return this.items.get(id);
+    return this.#items.get(id);
   }
-}`,
+}
+
+const history = new HistoryStore();
+history.add("C01", "10 + 5 = 15");
+console.log(history.get("C01")); // 10 + 5 = 15`,
     tsCode: `// === TypeScript (TS) ===
 interface Identifiable {
   id: string;
@@ -683,11 +727,11 @@ class DataStore<T extends Identifiable> {
   public get(id: string): T | undefined {
     return this.items.get(id);
   }
+}
 
-  public getAll(): T[] {
-    return Array.from(this.items.values());
-  }
-}`
+const history = new DataStore<{ id: string; text: string }>();
+history.add({ id: "C01", text: "10 + 5 = 15" });
+console.log(history.get("C01")?.text); // 10 + 5 = 15`
   },
   {
     week: 13,
@@ -708,25 +752,42 @@ class DataStore<T extends Identifiable> {
     labWorksheet: "ใบงานที่ 8 ส่วนที่ 2 (GenericRepository.js): สร้าง Custom Error Classes (ItemNotFoundError, DuplicateItemError) และเขียน Unit Test ดักจับใน GenericRepository.test.js (5 เคส) พร้อมส่งความก้าวหน้า 2",
     aiPromptTask: "คัดลอกฟังก์ชัน Modern JavaScript ที่มี if-else ซ้อนกันหลายชั้นไปถาม AI แชทฟรีให้ช่วยแนะนำการ Refactor ตามหลัก Clean Code แล้วรัน Vitest ตรวจว่าผลลัพธ์เหมือนเดิม",
     jsCode: `// === Modern JavaScript ===
-class InsufficientFundsError extends Error {
-  constructor(message, currentBalance, requestedAmount) {
-    super(message);
-    this.name = "InsufficientFundsError";
-    this.currentBalance = currentBalance;
-    this.requestedAmount = requestedAmount;
+class DivideByZeroError extends Error {
+  constructor(dividend) {
+    super(\`หาร \${dividend} ด้วย 0 ไม่ได้\`);
+    this.name = "DivideByZeroError";
+    this.dividend = dividend;
   }
+}
+
+function divide(a, b) {
+  if (b === 0) throw new DivideByZeroError(a);
+  return a / b;
+}
+
+try {
+  divide(20, 0);
+} catch (err) {
+  console.log(\`[\${err.name}] \${err.message}\`); // [DivideByZeroError] หาร 20 ด้วย 0 ไม่ได้
 }`,
     tsCode: `// === TypeScript (TS) ===
-export class InsufficientFundsError extends Error {
-  public readonly currentBalance: number;
-  public readonly requestedAmount: number;
+class DivideByZeroError extends Error {
+  constructor(public readonly dividend: number) {
+    super(\`หาร \${dividend} ด้วย 0 ไม่ได้\`);
+    this.name = "DivideByZeroError";
+  }
+}
 
-  constructor(currentBalance: number, requestedAmount: number) {
-    super(\`ยอดเงินไม่พอ: มีอยู่ \${currentBalance} แต่ต้องการถอน \${requestedAmount}\`);
-    this.name = "InsufficientFundsError";
-    this.currentBalance = currentBalance;
-    this.requestedAmount = requestedAmount;
-    Object.setPrototypeOf(this, InsufficientFundsError.prototype);
+function divide(a: number, b: number): number {
+  if (b === 0) throw new DivideByZeroError(a);
+  return a / b;
+}
+
+try {
+  divide(20, 0);
+} catch (err) {
+  if (err instanceof DivideByZeroError) {
+    console.log(\`[\${err.name}] \${err.message}\`); // [DivideByZeroError] หาร 20 ด้วย 0 ไม่ได้
   }
 }`
   },
@@ -746,35 +807,51 @@ export class InsufficientFundsError extends Error {
       "การจำลอง Service Layer สำหรับสร้าง API Endpoint แบบเบื้องต้น",
       "เตรียมพร้อมข้อมูลและสถาปัตยกรรมเพื่อเชื่อมต่อกับ Database (Supabase)"
     ],
-    labWorksheet: "ใบงานที่ 9 (posService.js): สร้าง Service Class PosService (#cart, addItem, removeItem, getCartItems, calculateTotal, clearCart) เชื่อมต่อหน้าเว็บ index.html/app.js และทดสอบ posService.test.js (4 เคส)",
+    labWorksheet: "ใบงานที่ 9 (calculatorService.js): สร้าง Service Class CalculatorService (#history, calculate, getHistory, removeHistory, getSummary, clearHistory) เชื่อมต่อหน้าเว็บ index.html/app.js และทดสอบ calculatorService.test.js (4 เคส)",
     aiPromptTask: "ถาม AI แชทฟรีในเบราว์เซอร์ให้แนะนำวิธีเขียน Service Class (Modern JS) เชื่อมต่อระหว่าง DOM/UI กับ DataStore โดยไม่ผูกมัดสูตรคำนวณไว้ในไฟล์ HTML",
     jsCode: `// === Modern JavaScript ===
-// Service Layer ที่เรียกใช้ Model
-class CartService {
-  constructor(cart) {
-    this.cart = cart;
+// Service Layer: คำนวณและเก็บประวัติ ไม่ยุ่งกับหน้าเว็บ
+class CalculatorService {
+  #history = [];
+
+  add(a, b) {
+    const result = a + b;
+    this.#history.push(\`\${a} + \${b} = \${result}\`);
+    return result;
   }
-  checkout() {
-    const total = this.cart.calculateTotal();
-    console.log(\`ชำระเงินเรียบร้อย: \${total} บาท\`);
-    return { success: true, total };
+
+  getHistory() {
+    return [...this.#history];
   }
-}`,
-    tsCode: `// === TypeScript (TS) ===
-// สะพานเชื่อมสู่ React / Hono: Service Model ชัดเจน
-export interface ICartService {
-  checkout(): { success: boolean; total: number };
 }
 
-export class CartService implements ICartService {
-  constructor(private cart: ShoppingCart) {}
+const service = new CalculatorService();
+service.add(10, 5);
+console.log(service.getHistory().join(", ")); // 10 + 5 = 15`,
+    tsCode: `// === TypeScript (TS) ===
+// สะพานเชื่อมสู่ React / Hono: Service Model ชัดเจน
+interface ICalculatorService {
+  add(a: number, b: number): number;
+  getHistory(): string[];
+}
 
-  public checkout(): { success: boolean; total: number } {
-    const total: number = this.cart.calculateTotal();
-    console.log(\`ชำระเงินเรียบร้อย: \${total} บาท\`);
-    return { success: true, total };
+class CalculatorService implements ICalculatorService {
+  private history: string[] = [];
+
+  public add(a: number, b: number): number {
+    const result: number = a + b;
+    this.history.push(\`\${a} + \${b} = \${result}\`);
+    return result;
   }
-}`
+
+  public getHistory(): string[] {
+    return [...this.history];
+  }
+}
+
+const service: ICalculatorService = new CalculatorService();
+service.add(10, 5);
+console.log(service.getHistory().join(", ")); // 10 + 5 = 15`
   },
   {
     week: 15,

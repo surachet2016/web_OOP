@@ -25,44 +25,82 @@ export const CH1_SLIDES: ChapterSlides = {
       id: 2,
       title: "การเปลี่ยนผ่านกระบวนทัศน์ (Programming Paradigms)",
       bullets: [
-        "ปี 1: Procedural Programming (ภาษา Python): เน้นขั้นตอนการทำงาน (Step-by-step logic), Flowchart, และฟังก์ชันอิสระ",
-        "ปัญหาของ Procedural เมื่อระบบโตขึ้น: ข้อมูล (Data) กับฟังก์ชันแยกจากกัน ฟังก์ชันใดๆ ก็แก้ไขข้อมูลได้ ทำให้เกิดบั๊กและควบคุมยาก",
-        "ปี 2: Object-Oriented Programming (เชิงวัตถุ): รวม 'ข้อมูล (State)' และ 'ฟังก์ชันที่ทำงานกับข้อมูลนั้น (Behavior)' เข้าเป็นก้อนเดียวกัน เรียกว่า 'ออบเจกต์ (Object)'",
-        "ประโยชน์: มีขอบเขตชัดเจน ป้องกันข้อมูลถูกแก้ไขมั่ว และแบ่งงานกันทำในทีมได้ง่าย"
+        "ปี 1: Procedural Programming (Python): เน้นขั้นตอนการทำงานและฟังก์ชันอิสระ",
+        "ปัญหาเมื่อระบบโตขึ้น: ข้อมูลกับฟังก์ชันอยู่แยกกัน ใครก็แก้ข้อมูลได้ เช่น ผลลัพธ์กลายเป็น 999 ทั้งที่ไม่มีใครคำนวณ",
+        "ปี 2: Object-Oriented Programming: รวม 'ข้อมูล (State)' กับ 'สิ่งที่ทำได้ (Behavior)' ไว้ใน 'ออบเจกต์ (Object)' เดียวกัน",
+        "ตลอดเทอมนี้เราจะใช้เครื่องคิดเลขเครื่องเดียว แล้วทำให้เก่งขึ้นทีละบท"
       ],
-      diagramMermaid: `flowchart LR
-        subgraph Procedural["Procedural (Python เดิม)"]
-          D["Global Data"] --> F1["calculatePrice()"]
-          D --> F2["applyDiscount()"]
-          D --> F3["updateInventory()"]
-        end
-        subgraph OOP["Object-Oriented (เชิงวัตถุ)"]
-          Obj["📦 Object (Product)<br/>-------------------------<br/>State: id, name, price, stock<br/>Behavior: buy(), restock(), getPrice()"]
-        end`
+      hasCode: true,
+      jsCode: `// แบบ Procedural: ข้อมูลกับฟังก์ชันอยู่แยกกัน
+let result = 0;
+function add(a, b) { result = a + b; }
+add(10, 5);
+result = 999; // ใครก็แก้ได้ โดยไม่ต้องคำนวณ
+console.log(result); // 999
+
+// แบบ OOP: ข้อมูลกับปุ่มอยู่ในเครื่องเดียวกัน
+const calculator = {
+  result: 0,
+  add(a, b) {
+    this.result = a + b;
+    return this.result;
+  }
+};
+console.log(calculator.add(10, 5)); // 15`,
+      tsCode: `// แบบ Procedural: ข้อมูลกับฟังก์ชันอยู่แยกกัน
+let result: number = 0;
+function add(a: number, b: number): void { result = a + b; }
+add(10, 5);
+result = 999; // ใครก็แก้ได้ โดยไม่ต้องคำนวณ
+console.log(result); // 999
+
+// แบบ OOP: ข้อมูลกับปุ่มอยู่ในเครื่องเดียวกัน
+const calculator = {
+  result: 0,
+  add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
+  }
+};
+console.log(calculator.add(10, 5)); // 15`,
+      instructorNote: "ถามนักศึกษาว่า ถ้าผลลัพธ์ผิดเป็น 999 แบบไหนหาตัวคนแก้ง่ายกว่ากัน ส่วนการป้องกันไม่ให้แก้ได้จริงจะเรียนในบทที่ 5"
     },
     {
       id: 3,
       title: "กายวิภาคของออบเจกต์ (Anatomy of an Object)",
       bullets: [
-        "1. สถานะหรือคุณลักษณะ (State / Attributes / Properties): ข้อมูลที่ออบเจกต์ครอบครอง เช่น รหัสสินค้า, ชื่อ, ราคา, จำนวนคงเหลือ",
-        "2. พฤติกรรมหรือการทำงาน (Behavior / Methods): สิ่งที่ออบเจกต์นั้นสามารถทำได้ เช่น คำนวณภาษี, ตรวจสอบสต็อก, สั่งซื้อ",
-        "3. เอกลักษณ์เฉพาะ (Identity): แม้ออบเจกต์สองชิ้นจะมีข้อมูลเหมือนกันทุกอย่าง แต่ถือว่าเป็นคนละก้อนในหน่วยความจำ (Memory Address)"
+        "นึกถึงเครื่องคิดเลข 1 เครื่องบนโต๊ะ:",
+        "1. สถานะหรือคุณลักษณะ (State / Properties): สิ่งที่เครื่องจำไว้ เช่น ชื่อเจ้าของและผลลัพธ์ล่าสุด",
+        "2. พฤติกรรม (Behavior / Methods): ปุ่มที่กดได้ เช่น บวก ลบ คูณ หาร และล้างค่า",
+        "3. เอกลักษณ์เฉพาะ (Identity): เครื่องคิดเลขรุ่นเดียวกัน 2 เครื่อง แม้หน้าจอแสดงเลขเดียวกัน ก็ยังเป็นคนละเครื่อง (คนละตำแหน่งในหน่วยความจำ)"
       ]
     },
     {
       id: 4,
       title: "4 เสาหลักของ OOP (The Four Pillars of OOP)",
-      bullets: [
-        "1. Encapsulation (การห่อหุ้ม): ซ่อนข้อมูลสำคัญไว้ข้างใน อนุญาตให้แก้ไขผ่านเมธอดที่ตรวจสอบความถูกต้องแล้วเท่านั้น",
-        "2. Inheritance (การสืบทอด): คลาสลูกสามารถรับทอดคุณสมบัติจากคลาสแม่ได้โดยไม่ต้องเขียนใหม่ซ้ำซ้อน",
-        "3. Polymorphism (การพ้องรูป): เรียกใช้คำสั่งเดียวกัน แต่ออบเจกต์ต่างชนิดกันสามารถตอบสนองด้วยพฤติกรรมเฉพาะของตนเอง",
-        "4. Abstraction (การแยกส่วนนามธรรม): ซ่อนความซับซ้อนของการทำงานภายใน แสดงเฉพาะส่วนที่ผู้ใช้งานภายนอกจำเป็นต้องรู้"
-      ],
-      diagramMermaid: `flowchart TD
-        OOP["OOP 4 Pillars"] --> Enc["🛡️ Encapsulation<br/>ซ่อนและปกป้องข้อมูล"]
-        OOP --> Inh["🧬 Inheritance<br/>สืบทอดและต่อยอด"]
-        OOP --> Poly["🎭 Polymorphism<br/>หลากรูปแบบในคำสั่งเดียว"]
-        OOP --> Abs["🔌 Abstraction<br/>กำหนดสัญญาระบบ"]`
+      bullets: [],
+      keyPoints: [
+        {
+          title: "Encapsulation (การห่อหุ้ม) - บทที่ 5",
+          description: "ซ่อนผลลัพธ์ไว้ในเครื่อง เปลี่ยนได้ด้วยการกดปุ่มเท่านั้น",
+          example: "#result"
+        },
+        {
+          title: "Inheritance (การสืบทอด) - บทที่ 6",
+          description: "เครื่องคิดเลขวิทยาศาสตร์ได้ปุ่มพื้นฐานมาครบ แล้วเพิ่มปุ่มของตัวเอง",
+          example: "class ScientificCalculator extends Calculator { }"
+        },
+        {
+          title: "Polymorphism (การพ้องรูป) - บทที่ 7",
+          description: "สั่ง 'กดปุ่ม' เหมือนกัน แต่ปุ่มบวกกับปุ่มคูณให้คำตอบคนละแบบ",
+          example: "button.press(6, 7);"
+        },
+        {
+          title: "Abstraction (นามธรรม) - บทที่ 7",
+          description: "ผู้ใช้รู้แค่ว่ากดปุ่มอะไร ไม่ต้องรู้ว่าวงจรข้างในทำงานอย่างไร",
+          example: "calc.add(10, 5);"
+        }
+      ]
     },
     {
       id: 5,
@@ -89,44 +127,42 @@ export const CH1_SLIDES: ChapterSlides = {
       title: "การเปรียบเทียบโค้ดแรก: Object ใน Modern JavaScript vs TypeScript (ต่อยอด)",
       bullets: [
         "ใน Modern JavaScript เราสร้าง Object Literal และ Method ได้กระชับ รันได้ทันทีบน Node.js หรือเบราว์เซอร์",
-        "ข้อควรระวังใน JS: หากเผลอพิมพ์ชื่อ Property ผิด (เช่น `product.prce`) จะไม่ถูกเตือนล่วงหน้า",
+        "ข้อควรระวังใน JS: หากเผลอพิมพ์ชื่อ Property ผิด (เช่น `calculator.reslt`) จะไม่ถูกเตือนล่วงหน้า",
         "ต่อยอดใน TypeScript: เพิ่ม 'Interface' เพื่อล็อกโครงสร้างข้อมูล ให้ VS Code แจ้งเตือนจุดพิมพ์ผิดตั้งแต่ก่อนรัน"
       ],
       hasCode: true,
       jsCode: `// === Modern JavaScript ===
 // สร้าง Object ได้เร็ว แต่ไม่มี Type ตรวจสอบ
-const product = {
-  id: "P001",
-  name: "คีย์บอร์ดกลไก",
-  price: 1590,
-  getDetails() {
-    return \`\${this.name} (\${this.price} บาท)\`;
+const calculator = {
+  ownerName: "สมหญิง",
+  result: 0,
+  add(a, b) {
+    this.result = a + b;
+    return this.result;
   }
 };
 
-console.log(product.getDetails());
-// หากเผลอพิมพ์ product.prce = 999; JS จะไม่เตือนเลย!`,
+console.log(calculator.add(10, 5)); // 15
+// หากเผลอพิมพ์ calculator.reslt = 0; JS จะไม่เตือนเลย!`,
       tsCode: `// === TypeScript (TS) ===
 // กำหนด Interface เพื่อเป็นสัญญาควบคุมโครงสร้าง
-interface ProductInfo {
-  id: string;
-  name: string;
-  price: number;
-  getDetails(): string;
+interface CalculatorInfo {
+  ownerName: string;
+  result: number;
+  add(a: number, b: number): number;
 }
 
-const product: ProductInfo = {
-  id: "P001",
-  name: "คีย์บอร์ดกลไก",
-  price: 1590,
-  getDetails(): string {
-    return \`\${this.name} (\${this.price} บาท)\`;
+const calculator: CalculatorInfo = {
+  ownerName: "สมหญิง",
+  result: 0,
+  add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
   }
 };
 
-console.log(product.getDetails());
-// product.prce = 999; // TS ขีดเส้นแดงแจ้ง Error ทันที!`,
-      codeExplanation: "TypeScript ช่วยดักจับ Human Error ได้ตั้งแต่ขั้นตอนการพิมพ์โค้ด ช่วยประหยัดเวลา Debug ในห้องแล็บ"
+console.log(calculator.add(10, 5)); // 15
+// calculator.reslt = 0; // TS ขีดเส้นแดงแจ้ง Error ทันที!`
     },
     {
       id: 8,
@@ -148,22 +184,25 @@ console.log(product.getDetails());
         "เปิด Terminal ใน VS Code (Ctrl + ` หรือ Cmd + `)",
         "ตรวจสอบเวอร์ชันของ Node.js: `node -v` และตั้งค่า ES Module: `npm pkg set type=module`",
         "รันไฟล์ JavaScript (หลัก): `node main.js` (หรือรันไฟล์ต่อยอด TS: `npx tsx main.ts`)",
-        "ทดสอบเขียนโปรแกรมแสดงข้อมูลโปรไฟล์นักศึกษาเพื่อยืนยันความพร้อมของสภาพแวดล้อม"
+        "ทดสอบเขียนโปรแกรมคำนวณสั้น ๆ เพื่อยืนยันความพร้อมของสภาพแวดล้อม"
       ],
       hasCode: true,
       jsCode: `// main.js (Modern JavaScript หลัก)
-const courseCode = "07-034-206";
-const courseName = "การเขียนโปรแกรมเชิงวัตถุ (Modern JS)";
-const studentName = "สมชาย ใจดี";
+const ownerName = "สมชาย ใจดี";
+const a = 10;
+const b = 5;
 
-console.log(\`กำลังเรียนวิชา: \${courseCode} - \${courseName}\`);
-console.log(\`สวัสดีคุณ \${studentName} — รันสำเร็จด้วย node main.js!\`);`,
+console.log(\`สวัสดีคุณ \${ownerName}\`);
+console.log(\`\${a} + \${b} = \${a + b}\`); // 10 + 5 = 15
+console.log("รันสำเร็จด้วย node main.js!");`,
       tsCode: `// main.ts (TypeScript ต่อยอด)
-const courseCode: string = "07-034-206";
-const courseName: string = "การเขียนโปรแกรมเชิงวัตถุ";
+const ownerName: string = "สมชาย ใจดี";
+const a: number = 10;
+const b: number = 5;
 
-console.log(\`กำลังเรียนวิชา: \${courseCode} - \${courseName}\`);
-console.log("รันสำเร็จด้วย npx tsx!");`
+console.log(\`สวัสดีคุณ \${ownerName}\`);
+console.log(\`\${a} + \${b} = \${a + b}\`); // 10 + 5 = 15
+console.log("รันสำเร็จด้วย npx tsx main.ts!");`
     },
     {
       id: 10,
@@ -195,7 +234,7 @@ console.log("รันสำเร็จด้วย npx tsx!");`
       bullets: [
         "สรุป: OOP มุ่งเน้นการรวมข้อมูลและการทำงานไว้ใน Object เดียวกัน โดยใช้ Modern JavaScript เป็นหลัก และต่อยอด TypeScript เพื่อความปลอดภัย",
         "งานในชั่วโมงปฏิบัติการ (ใบงานที่ 1):",
-        "1. ติดตั้ง Node.js (v24+), VS Code ตั้งค่า ES Module และทดสอบรัน `node profile.js` พร้อม `npx vitest run`",
+        "1. ติดตั้ง Node.js (v24+), VS Code ตั้งค่า ES Module และสร้างเครื่องคิดเลขเครื่องแรกด้วย `node myCalculator.js` พร้อม `npx vitest run`",
         "2. สร้าง GitHub Repository สำหรับเก็บใบงานวิชา OOP ตลอดทั้งเทอม",
         "3. ทดลองตั้งคำถามกับ AI เรื่อง Node.js ES Module / TypeScript แล้วบันทึกลงใน AI Disclosure Log ฉบับแรก",
         "สัปดาห์หน้า: บทที่ 2 ชนิดข้อมูล ฟังก์ชัน และ Data Validation"

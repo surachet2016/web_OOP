@@ -37,7 +37,7 @@ export const CH4_SLIDES: ChapterSlides = {
         "• `modulo(a, b)` (% MOD): คืนค่าเศษจากการหาร `a % b` (ต้องดัก Error ถ้า `b === 0`)"
       ],
       hasCode: true,
-      jsCode: `// Calculator.js (Modern JavaScript)
+      jsCode: `// calculator.js (Modern JavaScript)
 class Calculator {
   add(a, b) {
     return a + b;
@@ -65,7 +65,7 @@ class Calculator {
 const calc = new Calculator();
 console.log("10 + 5 =", calc.add(10, 5));       // 15
 console.log("10 % 3 (MOD) =", calc.modulo(10, 3)); // 1`,
-      tsCode: `// Calculator.ts (TypeScript)
+      tsCode: `// calculator.ts (TypeScript)
 export class Calculator {
   public add(a: number, b: number): number {
     return a + b;
@@ -128,7 +128,7 @@ export class PureCalculator {
       bullets: [
         "ในรายวิชา Java เดิมใช้ JUnit แต่ในโลกของ JavaScript/TypeScript ยุคใหม่ เครื่องมือมาตรฐานสากลคือ 'Vitest'",
         "1. รวดเร็วระดับเสี้ยววินาที: พัฒนาบน Vite รันชุดทดสอบเครื่องคิดเลขได้ทันทีไม่ต้องรอบิลด์",
-        "2. Zero Config สำหรับ JS/TS: ทดสอบไฟล์ `Calculator.js` (และ `Calculator.ts`) ได้ทันทีไม่ต้องตั้งค่าซับซ้อน",
+        "2. Zero Config สำหรับ JS/TS: ทดสอบไฟล์ `calculator.js` (และ `calculator.ts`) ได้ทันทีไม่ต้องตั้งค่าซับซ้อน",
         "3. Watch Mode อัจฉริยะ: ทุกครั้งที่กด Save โค้ด Vitest จะรันเฉพาะไฟล์ที่เกี่ยวข้องให้อัตโนมัติ",
         "4. ใช้ไวยากรณ์สากล (`describe`, `it`, `expect`) อ่านเข้าใจง่ายเหมือนประโยคภาษาอังกฤษ"
       ]
@@ -143,11 +143,35 @@ export class PureCalculator {
         "• `it('สิ่งที่ควรเกิดขึ้น')`: ระบุกรณีทดสอบย่อย 1 เคส (เช่น ทดสอบ `+`, `-`, `*`, `/`, `%`)",
         "• `expect(ค่าจริง).toBe(ค่าที่คาดหวัง)`: ตรวจยืนยันคำตอบอัตโนมัติ (Assertion)"
       ],
-      diagramMermaid: `flowchart TD
-        D["describe('Calculator (+, -, *, /, % MOD)')"]
-        D --> T1["it('บวก/ลบ/คูณ') -> expect(calc.add(10, 5)).toBe(15)"]
-        D --> T2["it('หาร / และ MOD %') -> expect(calc.modulo(10, 3)).toBe(1)"]
-        D --> T3["it('หารหรือ MOD ด้วย 0') -> expect(() => calc.modulo(10, 0)).toThrowError()"]`
+      hasCode: true,
+      jsCode: `// calculator.test.js
+import { describe, it, expect } from "vitest";
+import { Calculator } from "./calculator.js";
+
+// describe = ชื่อชุดทดสอบ
+describe("Calculator", () => {
+  const calc = new Calculator();
+
+  // it = สิ่งที่ควรเกิดขึ้น 1 เรื่อง
+  it("ควรบวกได้ถูกต้อง", () => {
+    // expect(ค่าจริง).toBe(ค่าที่คาดหวัง)
+    expect(calc.add(10, 5)).toBe(15);
+  });
+});`,
+      tsCode: `// calculator.test.ts
+import { describe, it, expect } from "vitest";
+import { Calculator } from "./calculator";
+
+// describe = ชื่อชุดทดสอบ
+describe("Calculator", () => {
+  const calc = new Calculator();
+
+  // it = สิ่งที่ควรเกิดขึ้น 1 เรื่อง
+  it("ควรบวกได้ถูกต้อง", () => {
+    // expect(ค่าจริง).toBe(ค่าที่คาดหวัง)
+    expect(calc.add(10, 5)).toBe(15);
+  });
+});`
     },
     {
       id: 6,
@@ -168,7 +192,7 @@ export class PureCalculator {
       hasCode: true,
       jsCode: `// calculator.test.js (JavaScript + Vitest)
 import { describe, it, expect } from "vitest";
-import { Calculator } from "./Calculator.js";
+import { Calculator } from "./calculator.js";
 
 describe("Calculator (JavaScript)", () => {
   const calc = new Calculator();
@@ -187,7 +211,7 @@ describe("Calculator (JavaScript)", () => {
 });`,
       tsCode: `// calculator.test.ts (TypeScript + Vitest)
 import { describe, it, expect } from "vitest";
-import { Calculator } from "./Calculator";
+import { Calculator } from "./calculator";
 
 describe("Calculator (TypeScript)", () => {
   const calc = new Calculator();
@@ -249,7 +273,7 @@ modulo(a, b) {
 // expect(calc.modulo(10, 3)).toBe(1);
 // expect(() => calc.modulo(10, 0)).toThrowError("ห้ามหารเอาเศษ (MOD) ด้วย 0");
 
-// 2) เขียนเมธอดจริงใน Calculator.ts
+// 2) เขียนเมธอดจริงใน calculator.ts
 public modulo(a: number, b: number): number {
   if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
   return a % b;
@@ -266,7 +290,7 @@ public modulo(a: number, b: number): number {
       hasCode: true,
       jsCode: `// ใช้ beforeEach ใน JavaScript
 import { describe, it, expect, beforeEach } from "vitest";
-import { Calculator } from "./Calculator.js";
+import { Calculator } from "./calculator.js";
 
 describe("Calculator with beforeEach", () => {
   let calc;
@@ -282,7 +306,7 @@ describe("Calculator with beforeEach", () => {
 });`,
       tsCode: `// ใช้ beforeEach ใน TypeScript
 import { describe, it, expect, beforeEach } from "vitest";
-import { Calculator } from "./Calculator";
+import { Calculator } from "./calculator";
 
 describe("Calculator with beforeEach", () => {
   let calc: Calculator;

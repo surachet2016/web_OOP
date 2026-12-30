@@ -16,141 +16,137 @@ const PRACTICAL_EXERCISES: PracticalExercise[] = [
   {
     id: "ex1",
     labNumber: 2,
-    title: "แล็บ 2: ระบบคำนวณและตรวจสอบราคาสินค้า",
-    description: "ทดลองสร้างฟังก์ชันคำนวณราคาสินค้าสุทธิ พร้อมดักจับเงื่อนไขราคาติดลบ",
+    title: "แล็บ 2: เครื่องคิดเลขที่ตรวจข้อมูลก่อนคำนวณ",
+    description: "ทดลองฟังก์ชันคำนวณที่ดักค่าที่ไม่ใช่ตัวเลข เครื่องหมายผิด และการหารด้วย 0",
     defaultJsCode: `// ทดสอบภาคปฏิบัติ: Data Validation & Calculation
-function calculateNetPrice(price, qty, discountPercent = 0) {
-  if (price <= 0 || qty <= 0) {
-    throw new Error("ราคาและจำนวนสินค้าต้องมากกว่า 0");
+const VALID_OPERATORS = ["+", "-", "*", "/", "%"];
+
+function calculate(a, operator, b) {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    throw new Error("a และ b ต้องเป็นตัวเลข");
   }
-  const subtotal = price * qty;
-  const discount = subtotal * (discountPercent / 100);
-  const vat = (subtotal - discount) * 0.07;
-  return (subtotal - discount) + vat;
+  if (!VALID_OPERATORS.includes(operator)) {
+    throw new Error("เครื่องหมายไม่ถูกต้อง");
+  }
+  if ((operator === "/" || operator === "%") && b === 0) {
+    throw new Error("ห้ามหารด้วย 0");
+  }
+  if (operator === "+") return a + b;
+  if (operator === "-") return a - b;
+  if (operator === "*") return a * b;
+  if (operator === "/") return a / b;
+  return a % b;
 }
 
 try {
-  console.log("ซื้อสินค้า 500 บาท จำนวน 2 ชิ้น ลด 10%:");
-  const net = calculateNetPrice(500, 2, 10);
-  console.log("ยอดสุทธิรวม VAT 7% =", net.toFixed(2), "บาท");
+  console.log("10 + 5 =", calculate(10, "+", 5));
+  console.log("20 / 4 =", calculate(20, "/", 4));
+  console.log("10 / 0 =", calculate(10, "/", 0));
 } catch (err) {
-  console.error("ข้อผิดพลาด:", err.message);
+  console.log("ข้อผิดพลาด:", err.message);
 }`,
     defaultTsCode: `// TypeScript Equivalent Syntax
-interface OrderItem {
-  price: number;
-  qty: number;
-  discountPercent?: number;
-}
+type Operator = "+" | "-" | "*" | "/" | "%";
 
-function calculateNetPrice(item: OrderItem): number {
-  if (item.price <= 0 || item.qty <= 0) {
-    throw new Error("ราคาและจำนวนสินค้าต้องมากกว่า 0");
+function calculate(a: number, operator: Operator, b: number): number {
+  if ((operator === "/" || operator === "%") && b === 0) {
+    throw new Error("ห้ามหารด้วย 0");
   }
-  const subtotal = item.price * item.qty;
-  const discount = subtotal * ((item.discountPercent ?? 0) / 100);
-  const vat = (subtotal - discount) * 0.07;
-  return (subtotal - discount) + vat;
+  if (operator === "+") return a + b;
+  if (operator === "-") return a - b;
+  if (operator === "*") return a * b;
+  if (operator === "/") return a / b;
+  return a % b;
 }
 
-const net = calculateNetPrice({ price: 500, qty: 2, discountPercent: 10 });
-console.log("ยอดสุทธิรวม VAT (TS) =", net.toFixed(2), "บาท");`,
-    expectedOutput: `ซื้อสินค้า 500 บาท จำนวน 2 ชิ้น ลด 10%:
-ยอดสุทธิรวม VAT 7% = 963.00 บาท`,
-    hint: "ลองแก้ไขราคาเป็น -100 เพื่อดูว่าระบบโยน Error ออกมาอย่างถูกต้องหรือไม่"
+console.log("10 + 5 =", calculate(10, "+", 5));
+// calculate("10", "+", 5); // TS เตือน: ต้องเป็น number`,
+    expectedOutput: `10 + 5 = 15
+20 / 4 = 5
+ข้อผิดพลาด: ห้ามหารด้วย 0`,
+    hint: "ลองเปลี่ยน calculate(10, \"+\", 5) เป็น calculate(\"10\", \"+\", 5) เพื่อดูว่าระบบโยน Error แทนที่จะได้ \"105\""
   },
   {
     id: "ex-lab3",
     labNumber: 3,
-    title: "แล็บ 3: วิเคราะห์ยอดขายด้วย filter, map & reduce",
-    description: "กรองสินค้าหมวด IT ที่มียอดขายต่อรายการเกิน 1,000 บาท สร้างรายงานสรุปด้วย map และคำนวณยอดสุทธิรวม VAT 7% ด้วย reduce",
+    title: "แล็บ 3: วิเคราะห์ประวัติเครื่องคิดเลขด้วย filter, map & reduce",
+    description: "กรองการบวกที่ผลลัพธ์มากกว่า 100 แปลงเป็นข้อความด้วย map และหาผลรวมกับค่าเฉลี่ยด้วย reduce",
     defaultJsCode: `// ทดสอบภาคปฏิบัติ แล็บ 3: Higher-Order Functions & Immutability
-const salesData = [
-  { id: "S1", name: "จอมอนิเตอร์ 27 นิ้ว", category: "IT", price: 4500, quantity: 2 },
-  { id: "S2", name: "กาแฟกระป๋อง", category: "FOOD", price: 20, quantity: 50 },
-  { id: "S3", name: "เมาส์ไร้สาย", category: "IT", price: 650, quantity: 2 },
-  { id: "S4", name: "สายชาร์จ USB-C", category: "IT", price: 250, quantity: 3 },
-  { id: "S5", name: "สมุดโน้ต", category: "OFFICE", price: 45, quantity: 10 },
-  { id: "S6", name: "คีย์บอร์ดเกมมิ่ง", category: "IT", price: 1700, quantity: 1 },
-  { id: "S7", name: "ขนมปังโฮลวีต", category: "FOOD", price: 40, quantity: 30 },
-  { id: "S8", name: "กระดาษ A4 (รีม)", category: "OFFICE", price: 120, quantity: 10 }
+const historyData = [
+  { a: 10, operator: "+", b: 5, result: 15 },
+  { a: 120, operator: "+", b: 80, result: 200 },
+  { a: 6, operator: "*", b: 7, result: 42 },
+  { a: 50, operator: "-", b: 20, result: 30 },
+  { a: 250, operator: "+", b: 50, result: 300 },
+  { a: 20, operator: "/", b: 4, result: 5 },
+  { a: 60, operator: "+", b: 40, result: 100 },
+  { a: 30, operator: "*", b: 10, result: 300 }
 ];
 
-function getHighValueITSales(sales, minTotal = 1000) {
-  return sales.filter(
-    (item) => item.category === "IT" && item.price * item.quantity > minTotal
+function getLargeSums(history, minResult = 100) {
+  return history.filter(
+    (item) => item.operator === "+" && item.result > minResult
   );
 }
 
-function formatSalesReport(sales) {
-  return sales.map(
-    (item) => \`\${item.name} (\${item.quantity} ชิ้น): \${item.price * item.quantity} บาท\`
+function formatHistory(history) {
+  return history.map(
+    (item) => \`\${item.a} \${item.operator} \${item.b} = \${item.result}\`
   );
 }
 
-function calculateTotalWithVat(sales, vatRate = 0.07) {
-  const subtotal = sales.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const vat = Number((subtotal * vatRate).toFixed(2));
-  const grandTotal = Number((subtotal + vat).toFixed(2));
-  return { subtotal, vat, grandTotal };
+function summarizeResults(history) {
+  const total = history.reduce((sum, item) => sum + item.result, 0);
+  const count = history.length;
+  const average = count === 0 ? 0 : Number((total / count).toFixed(2));
+  return { count, total, average };
 }
 
-const highValueIT = getHighValueITSales(salesData, 1000);
-console.log("=== รายการสินค้า IT ยอดขายเกิน 1,000 บาท ===");
-formatSalesReport(highValueIT).forEach((line) => console.log("-", line));
+const largeSums = getLargeSums(historyData, 100);
+console.log("=== การบวกที่ได้ผลลัพธ์มากกว่า 100 ===");
+formatHistory(largeSums).forEach((line) => console.log("-", line));
 
-const summary = calculateTotalWithVat(highValueIT);
-console.log("ยอดรวมก่อน VAT:", summary.subtotal, "บาท");
-console.log("VAT 7%:", summary.vat, "บาท");
-console.log("ยอดสุทธิ:", summary.grandTotal, "บาท");`,
-    defaultTsCode: `// TypeScript Equivalent (salesAnalytics.ts)
-type ProductCategory = "IT" | "FOOD" | "OFFICE";
-
-interface ProductSale {
-  id: string;
-  name: string;
-  category: ProductCategory;
-  price: number;
-  quantity: number;
+const summary = summarizeResults(largeSums);
+console.log("จำนวน:", summary.count, "รายการ");
+console.log("ผลรวม:", summary.total);
+console.log("ค่าเฉลี่ย:", summary.average);
+console.log("ประวัติเดิมยังอยู่ครบ:", historyData.length, "รายการ");`,
+    defaultTsCode: `// TypeScript Equivalent (historyAnalytics.ts)
+interface Calculation {
+  a: number;
+  operator: "+" | "-" | "*" | "/" | "%";
+  b: number;
+  result: number;
 }
 
-interface SalesSummary {
-  subtotal: number;
-  vat: number;
-  grandTotal: number;
-}
-
-function getHighValueITSales(sales: ProductSale[], minTotal = 1000): ProductSale[] {
-  return sales.filter(
-    (item: ProductSale): boolean =>
-      item.category === "IT" && item.price * item.quantity > minTotal
+function getLargeSums(history: Calculation[], minResult = 100): Calculation[] {
+  return history.filter(
+    (item: Calculation): boolean =>
+      item.operator === "+" && item.result > minResult
   );
 }
 
-function formatSalesReport(sales: ProductSale[]): string[] {
-  return sales.map(
-    (item: ProductSale): string =>
-      \`\${item.name} (\${item.quantity} ชิ้น): \${item.price * item.quantity} บาท\`
+function formatHistory(history: Calculation[]): string[] {
+  return history.map(
+    (item: Calculation): string =>
+      \`\${item.a} \${item.operator} \${item.b} = \${item.result}\`
   );
 }
 
-function calculateTotalWithVat(sales: ProductSale[], vatRate = 0.07): SalesSummary {
-  const subtotal = sales.reduce(
-    (sum: number, item: ProductSale): number => sum + item.price * item.quantity,
+function sumResults(history: Calculation[]): number {
+  return history.reduce(
+    (sum: number, item: Calculation): number => sum + item.result,
     0
   );
-  const vat = Number((subtotal * vatRate).toFixed(2));
-  const grandTotal = Number((subtotal + vat).toFixed(2));
-  return { subtotal, vat, grandTotal };
 }`,
-    expectedOutput: `=== รายการสินค้า IT ยอดขายเกิน 1,000 บาท ===
-- จอมอนิเตอร์ 27 นิ้ว (2 ชิ้น): 9000 บาท
-- เมาส์ไร้สาย (2 ชิ้น): 1300 บาท
-- คีย์บอร์ดเกมมิ่ง (1 ชิ้น): 1700 บาท
-ยอดรวมก่อน VAT: 12000 บาท
-VAT 7%: 840 บาท
-ยอดสุทธิ: 12840 บาท`,
-    hint: "ลองเปลี่ยน minTotal จาก 1000 เป็น 500 ใน getHighValueITSales(salesData, 500) เพื่อดูรายการ 'สายชาร์จ USB-C (750 บาท)' เพิ่มเข้ามาในรายงาน"
+    expectedOutput: `=== การบวกที่ได้ผลลัพธ์มากกว่า 100 ===
+- 120 + 80 = 200
+- 250 + 50 = 300
+จำนวน: 2 รายการ
+ผลรวม: 500
+ค่าเฉลี่ย: 250
+ประวัติเดิมยังอยู่ครบ: 8 รายการ`,
+    hint: "ลองเปลี่ยน minResult จาก 100 เป็น 50 ใน getLargeSums(historyData, 50) จะเห็นรายการ '60 + 40 = 100' เพิ่มเข้ามา"
   },
   {
     id: "ex-lab4",
@@ -202,7 +198,7 @@ try {
 } catch (err) {
   console.error("จับ Error ได้:", err.message);
 }`,
-    defaultTsCode: `// TypeScript Equivalent (Calculator.ts)
+    defaultTsCode: `// TypeScript Equivalent (calculator.ts)
 class Calculator {
   public add(a: number, b: number): number {
     return a + b;
@@ -659,49 +655,64 @@ class MoneyCalculator extends Calculator {
   {
     id: "ex4",
     labNumber: 7,
-    title: "แล็บ 7: การพ้องรูป (Polymorphism) ในระบบชำระเงิน",
-    description: "ทดสอบการเรียกใช้เมธอด pay() แบบ Polymorphic ผ่านอาร์เรย์ของช่องทางชำระเงินต่างๆ",
+    title: "แล็บ 7: เสียบปุ่มใหม่ให้เครื่องคิดเลข (Polymorphism)",
+    description: "ทดสอบการสั่ง press() คำสั่งเดียวกับปุ่มหลายชนิด โดยตัวเครื่องไม่ต้องมี if-else",
     defaultJsCode: `// ทดสอบภาคปฏิบัติ: Polymorphism
-class PromptPay {
-  constructor(phone) { this.phone = phone; }
-  pay(amount) {
-    console.log(\`[PromptPay \${this.phone}] ชำระสำเร็จ: \${amount} บาท\`);
-    return true;
+class AddButton {
+  press(a, b) { return a + b; }
+  getSymbol() { return "+"; }
+}
+
+class MultiplyButton {
+  press(a, b) { return a * b; }
+  getSymbol() { return "*"; }
+}
+
+class PowerButton {
+  press(a, b) { return a ** b; }
+  getSymbol() { return "^"; }
+}
+
+// ตัวเครื่องไม่ต้องรู้ว่าเป็นปุ่มชนิดใด แค่ทำตามสัญญาเดียวกัน
+class SmartCalculator {
+  #buttons;
+  constructor(buttons) { this.#buttons = buttons; }
+
+  calculate(a, symbol, b) {
+    const button = this.#buttons.find((item) => item.getSymbol() === symbol);
+    if (!button) throw new Error(\`เครื่องนี้ไม่มีปุ่ม \${symbol}\`);
+    return button.press(a, b);
   }
 }
 
-class CreditCard {
-  constructor(cardNo) { this.cardNo = cardNo; }
-  pay(amount) {
-    console.log(\`[บัตรเครดิต \${this.cardNo}] ชำระสำเร็จ: \${amount} บาท\`);
-    return true;
-  }
-}
+const calc = new SmartCalculator([
+  new AddButton(),
+  new MultiplyButton(),
+  new PowerButton()
+]);
 
-// ฟังก์ชัน Checkout ไม่ต้องสนว่าช่องทางใด ทำตามสัญญาเดียวกัน
-function processCheckout(paymentGateway, total) {
-  paymentGateway.pay(total);
-}
-
-const pp = new PromptPay("081-897-2515");
-const cc = new CreditCard("4111-xxxx-xxxx-1234");
-
-console.log("=== จำลองการจ่ายเงินผ่าน Polymorphism ===");
-processCheckout(pp, 500);
-processCheckout(cc, 1250);`,
+console.log("=== กดปุ่มผ่าน Polymorphism ===");
+console.log("2 + 3 =", calc.calculate(2, "+", 3));
+console.log("2 * 3 =", calc.calculate(2, "*", 3));
+console.log("2 ^ 3 =", calc.calculate(2, "^", 3));`,
     defaultTsCode: `// TypeScript Interface Contract
-interface PaymentGateway {
-  pay(amount: number): boolean;
+interface ICalculatorButton {
+  press(a: number, b: number): number;
+  getSymbol(): string;
 }
 
-class PromptPay implements PaymentGateway {
-  constructor(public phone: string) {}
-  public pay(amount: number): boolean { return true; }
-}`,
-    expectedOutput: `=== จำลองการจ่ายเงินผ่าน Polymorphism ===
-[PromptPay 081-897-2515] ชำระสำเร็จ: 500 บาท
-[บัตรเครดิต 4111-xxxx-xxxx-1234] ชำระสำเร็จ: 1250 บาท`,
-    hint: "กระบวนการ Checkout ไม่ต้องมีคำสั่ง if-else ดักประเภท gateway เลยแม้แต่น้อย"
+class AddButton implements ICalculatorButton {
+  public press(a: number, b: number): number { return a + b; }
+  public getSymbol(): string { return "+"; }
+}
+
+const button: ICalculatorButton = new AddButton();
+console.log("2 + 3 =", button.press(2, 3));`,
+    expectedOutput: `=== กดปุ่มผ่าน Polymorphism ===
+2 + 3 = 5
+2 * 3 = 6
+2 ^ 3 = 8`,
+    hint: "ลองสร้างคลาส SubtractButton ที่มี press และ getSymbol แล้วใส่เพิ่มในรายการปุ่ม จะใช้ได้ทันทีโดยไม่ต้องแก้ SmartCalculator"
   }
 ];
 

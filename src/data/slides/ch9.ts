@@ -16,35 +16,39 @@ export const CH9_SLIDES: ChapterSlides = {
       bullets: [
         "ในบทที่ 1–8 เราได้พัฒนาคลาสและทดสอบผลลัพธ์ผ่าน Terminal และ Vitest",
         "ในอดีต วิชา OOP มักใช้ JavaFX หรือ Swing ในการสร้างหน้าต่างเดสก์ท็อป ซึ่งปัจจุบันแทบไม่มีการใช้งานในตลาดงานแล้ว",
-        "ในหลักสูตรปรับปรุงปี 2569 เรานำคลาส Modern JavaScript และ TypeScript ที่เขียนไว้ไปเชื่อมต่อกับ **Modern Web Interface (HTML/CSS/JS)** ทันที",
+        "ในหลักสูตรปรับปรุงปี 2569 เรานำคลาส Modern JavaScript และ TypeScript ที่เขียนไว้ไปเชื่อมต่อกับ Modern Web Interface (HTML/CSS/JS) ทันที",
         "นี่คือสะพานเชื่อมที่ส่งตรงสู่วิชา 'การพัฒนาเว็บแอปพลิเคชัน (React/Vue + Hono)' ในเทอมถัดไปอย่างไร้รอยต่อ!"
       ]
     },
     {
       id: 2,
       title: "สถาปัตยกรรม 3 ชั้น (3-Tier Layered Architecture)",
-      bullets: [
-        "ระบบซอฟต์แวร์ระดับองค์กรจะแบ่งโค้ดออกเป็นชั้นๆ ตามความรับผิดชอบ (Separation of Concerns):",
-        "1. Presentation Layer (UI): ส่วนติดต่อผู้ใช้งาน (ปุ่มกด, ตาราง, ฟอร์มกรอกข้อมูล)",
-        "2. Service / Business Logic Layer: ส่วนประมวลผลกฎทางธุรกิจ คำนวณเงิน ตรวจสอบสิทธิ์",
-        "3. Domain Model & Data Layer: ออบเจกต์ข้อมูล (Entity) และคลังจัดเก็บข้อมูล (Repository)"
-      ],
-      diagramMermaid: `flowchart TD
-        UI["🖥️ Presentation Layer<br/>(Web UI / DOM Events / Form)"]
-        Svc["⚙️ Service Layer<br/>(CartService, PaymentService)"]
-        Model["📦 Domain Models<br/>(Product, Order, Customer)"]
-        DB["💾 Data Persistence<br/>(Repository / Supabase)"]
-
-        UI <--> Svc
-        Svc <--> Model
-        Svc <--> DB`
+      subtitle: "แบ่งโค้ดเป็นชั้นตามหน้าที่ เหมือนเครื่องคิดเลขจริงที่แยกปุ่ม วงจร และหน่วยความจำ",
+      bullets: [],
+      keyPoints: [
+        {
+          title: "Presentation Layer = หน้าจอและปุ่ม",
+          description: "ส่วนที่ผู้ใช้เห็นและกด มีหน้าที่รับค่าและแสดงผลเท่านั้น",
+          example: "index.html + app.js"
+        },
+        {
+          title: "Service Layer = วงจรคำนวณ",
+          description: "ตรวจข้อมูล คำนวณ และบันทึกประวัติ ไม่รู้จักหน้าจอเลย",
+          example: "calculatorService.js"
+        },
+        {
+          title: "Data Layer = หน่วยความจำ",
+          description: "เก็บประวัติการคำนวณ วันนี้เก็บในแรม วันหน้าเปลี่ยนเป็นฐานข้อมูล Supabase ได้",
+          example: "#history"
+        }
+      ]
     },
     {
       id: 3,
       title: "หลักการแบ่งแยกหน้าที่ (Separation of Concerns - SoC)",
       bullets: [
         "กฎเหล็กของการออกแบบซอฟต์แวร์:",
-        "• หน้าจอ (UI) ห้ามมีสูตรคำนวณภาษีหรือคำนวณส่วนลดเด็ดขาด! หน้าที่มีแค่รับค่าและวาดหน้าจอ",
+        "• หน้าจอ (UI) ห้ามมีสูตรคำนวณเด็ดขาด! หน้าที่มีแค่รับค่าจากช่องกรอกและแสดงคำตอบ",
         "• กฎธุรกิจ (Business Rules) ต้องอยู่ข้างใน Service Class หรือ Domain Class เท่านั้น",
         "ประโยชน์: หากวันหนึ่งเปลี่ยนหน้าจอจาก Web เป็น Mobile App (React Native) เราสามารถยกก้อน Service และ Model ไปใช้ต่อได้ทันที 100%!"
       ]
@@ -53,74 +57,81 @@ export const CH9_SLIDES: ChapterSlides = {
       id: 4,
       title: "การสร้างโมเดลบริการ (Service Layer) ใน JS และ TS",
       bullets: [
-        "แยก Business Logic ออกจาก UI ด้วย Service Class (ใน JS เขียนคลาสตรงๆ และเพิ่ม Interface `CheckoutResult` ได้ใน TS)"
+        "แยกการคำนวณออกจาก UI ด้วย Service Class",
+        "สังเกต: ในคลาสนี้ไม่มีคำว่า `document` หรือ HTML เลย จึงทดสอบได้โดยไม่ต้องเปิดเว็บ",
+        "ต่อยอดใน TS: เพิ่ม Interface กำกับรูปแบบประวัติ"
       ],
       hasCode: true,
-      jsCode: `// Modern JS: Service Layer แยกการคำนวณออกจากหน้าเว็บ
-export class CartService {
-  #cart;
+      jsCode: `// calculatorService.js: คำนวณอย่างเดียว ไม่รู้จักหน้าเว็บ
+class CalculatorService {
+  #history = [];
 
-  constructor(cart) {
-    this.#cart = cart;
+  add(a, b) {
+    const result = a + b;
+    this.#history.push({ text: \`\${a} + \${b} = \${result}\`, result });
+    return result;
   }
 
-  checkout() {
-    const total = this.#cart.calculateTotal();
-    return {
-      success: true,
-      total,
-      transactionTime: new Date().toISOString()
-    };
-  }
-}`,
-      tsCode: `// TS: มี Interface ควบคุมผลลัพธ์
-export interface CheckoutResult {
-  success: boolean;
-  total: number;
-  transactionTime: string;
+  getHistory() { return [...this.#history]; }
 }
 
-export class CartService {
-  constructor(private cart: ShoppingCart) {}
+const service = new CalculatorService();
+service.add(10, 5);
+console.log(service.getHistory()[0].text); // 10 + 5 = 15`,
+      tsCode: `// calculatorService.ts: มี Interface กำกับข้อมูล
+interface HistoryItem { text: string; result: number; }
 
-  public checkout(): CheckoutResult {
-    const total = this.cart.calculateTotal();
-    return {
-      success: true,
-      total: total,
-      transactionTime: new Date().toISOString()
-    };
+class CalculatorService {
+  private history: HistoryItem[] = [];
+  public add(a: number, b: number): number {
+    const result = a + b;
+    this.history.push({ text: \`\${a} + \${b} = \${result}\`, result });
+    return result;
   }
-}`
+
+  getHistory(): HistoryItem[] { return [...this.history]; }
+}
+const service = new CalculatorService();
+service.add(10, 5);
+console.log(service.getHistory()[0].text); // 10 + 5 = 15`
     },
     {
       id: 5,
       title: "การเชื่อมต่อกับ DOM (Document Object Model)",
       bullets: [
-        "ใช้ JavaScript ดึง Element จากหน้าเว็บและผูก Event Listener เข้ากับเมธอดของ Service Class:",
-        "• `const btn = document.getElementById('checkout-btn');` (ใน TS ระบุ Type เพิ่มด้วย `as HTMLButtonElement | null`)",
-        "• `const input = document.getElementById('qty-input');`",
-        "ผูก Event Listener เช่น `click` หรือ `submit` เข้ากับเมธอดของ Service Class โดยไม่เขียนสูตรคำนวณปนใน Event Handler"
+        "ดึง Element จากหน้าเว็บด้วย `document.getElementById('...')`",
+        "ค่าจากช่องกรอกเป็นข้อความเสมอ ต้องแปลงด้วย `Number()` ก่อน (บทที่ 2)",
+        "ผูก Event `click` เข้ากับเมธอดของ Service โดยไม่เขียนสูตรคำนวณปนใน Event Handler"
       ],
       hasCode: true,
-      jsCode: `// Modern JS: เชื่อมต่อ DOM เข้ากับ Service Layer
-const checkoutBtn = document.getElementById("checkout-btn");
+      jsCode: `// app.js: เชื่อมปุ่มบนหน้าเว็บเข้ากับ Service
+import { CalculatorService } from "./calculatorService.js";
 
-if (checkoutBtn) {
-  checkoutBtn.addEventListener("click", () => {
-    const result = cartService.checkout();
-    alert(\`ชำระเงินสำเร็จ ยอดรวม \${result.total} บาท\`);
-  });
-}`,
-      tsCode: `// TS
-const checkoutBtn = document.getElementById("checkout-btn") as HTMLButtonElement | null;
+const service = new CalculatorService();
+const inputA = document.getElementById("number-a");
+const inputB = document.getElementById("number-b");
+const screen = document.getElementById("screen");
+const addButton = document.getElementById("add-btn");
 
-if (checkoutBtn) {
-  checkoutBtn.addEventListener("click", (): void => {
-    const result = cartService.checkout();
-    alert(\`ชำระเงินสำเร็จ: \${result.total} บาท\`);
-  });
-}`
+addButton.addEventListener("click", () => {
+  const a = Number(inputA.value);
+  const b = Number(inputB.value);
+  screen.textContent = service.calculate(a, "+", b);
+});`,
+      tsCode: `// app.ts
+import { CalculatorService } from "./calculatorService";
+
+const service = new CalculatorService();
+const inputA = document.getElementById("number-a") as HTMLInputElement;
+const inputB = document.getElementById("number-b") as HTMLInputElement;
+const screen = document.getElementById("screen") as HTMLElement;
+const addButton = document.getElementById("add-btn") as HTMLButtonElement;
+
+addButton.addEventListener("click", (): void => {
+  const a: number = Number(inputA.value);
+  const b: number = Number(inputB.value);
+  screen.textContent = String(service.calculate(a, "+", b));
+});`
     },
     {
       id: 6,
@@ -128,10 +139,10 @@ if (checkoutBtn) {
       bullets: [
         "ในโลกจริง Frontend ไม่ได้คุยกับ Class ตรงๆ เสมอไป แต่คุยผ่าน HTTP API",
         "เราสามารถจำลอง Endpoint พื้นฐานตามมาตรฐาน REST:",
-        "• `GET /api/products`: ดึงรายการสินค้าทั้งหมด",
-        "• `POST /api/orders`: ส่งคำสั่งซื้อใหม่",
-        "• `GET /api/orders/:id`: ดูรายละเอียดคำสั่งซื้อ",
-        "ปูทางสู่วิชาถัดไป: ซึ่งนักศึกษาจะได้เขียน API จริงด้วย Framework **Hono** บน **Cloudflare Workers**!"
+        "• `GET /api/calculations`: ดึงประวัติการคำนวณทั้งหมด",
+        "• `POST /api/calculations`: ส่งโจทย์ใหม่ไปคำนวณ",
+        "• `GET /api/calculations/:id`: ดูประวัติรายการเดียว",
+        "ปูทางสู่วิชาถัดไป: ซึ่งนักศึกษาจะได้เขียน API จริงด้วย Framework Hono บน Cloudflare Workers!"
       ]
     },
     {
@@ -140,7 +151,7 @@ if (checkoutBtn) {
       bullets: [
         "Hono เป็น Web Framework ยุคใหม่ที่เขียนด้วย TypeScript โดยกำเนิดและเร็วที่สุดในโลก",
         "สังเกตว่าเมื่อเราออกแบบ Interface ในวิชานี้ไว้แล้ว ในวิชา Web Application เราเพียงนำ Interface เดิมไปใส่เป็น Schema ของ Hono ได้ทันที:",
-        "`app.post('/api/order', (c) => { const body = await c.req.json<OrderInput>(); ... })`"
+        "`app.post('/api/calculations', async (c) => { const body = await c.req.json<CalculationInput>(); ... })`"
       ]
     },
     {
@@ -158,27 +169,27 @@ if (checkoutBtn) {
       title: "การเก็บรักษาข้อมูล (Data Persistence) สู่ Supabase",
       bullets: [
         "ที่ผ่านมาข้อมูลที่เราสร้างถูกเก็บในแรม (In-Memory) เมื่อปิดโปรแกรม ข้อมูลจะหายไป",
-        "ในระบบจริง เราจะเชื่อมต่อเข้ากับฐานข้อมูลคลาวด์ เช่น **Supabase (PostgreSQL)**",
-        "โครงสร้างคลาสในวิชานี้ (เช่น `Product`, `Customer`, `Order`) จะแปลงไปเป็น Table ในฐานข้อมูลอย่างสมบูรณ์แบบ 1 ต่อ 1"
+        "ในระบบจริง เราจะเชื่อมต่อเข้ากับฐานข้อมูลคลาวด์ เช่น Supabase (PostgreSQL)",
+        "ประวัติการคำนวณของเราแปลงเป็นตาราง `calculations` ได้ตรง ๆ โดย `id`, `text` และ `result` กลายเป็นคอลัมน์"
       ]
     },
     {
       id: 10,
-      title: "กรณีศึกษา: สร้าง Mini POS Dashboard หน้าร้าน",
+      title: "กรณีศึกษา: สร้างเครื่องคิดเลขบนหน้าเว็บ (Web Calculator)",
       bullets: [
-        "ระบบจุดขายหน้าร้าน (Point of Sale):",
-        "1. แสดงการ์ดรายการสินค้าจาก `ProductRepository`",
-        "2. มีปุ่มกดเพิ่มสินค้าเข้าสู่ `ShoppingCart`",
-        "3. อัปเดตยอดรวมและภาษีมูลค่าเพิ่มบนหน้าจอแบบ Real-time",
-        "4. เมื่อกดปุ่ม 'ชำระเงิน' จะเรียก `CartService.checkout()` และแสดงสลิปใบเสร็จ"
+        "นำเครื่องคิดเลขที่ทำมาทั้งเทอมขึ้นหน้าเว็บจริง:",
+        "1. มีช่องกรอกตัวเลข 2 ช่อง และปุ่ม `+` `-` `*` `/`",
+        "2. กดปุ่มแล้วเรียก `service.calculate(a, operator, b)` และแสดงคำตอบบนหน้าจอ",
+        "3. แสดงรายการประวัติด้านล่าง ลบทีละรายการหรือล้างทั้งหมดได้",
+        "4. ถ้าหารด้วย 0 ให้แสดงข้อความเตือนบนหน้าจอ แทนที่จะปล่อยให้เงียบ"
       ]
     },
     {
       id: 11,
       title: "การทดสอบ Service Layer โดยไม่ต้องพึ่งหน้าจอ UI",
       bullets: [
-        "ข้อดีอันทรงพลังของการแยกชั้น SoC: เราสามารถเขียน Unit Test ทดสอบ Logic ทั้งหมดของ `CartService` ได้โดยไม่ต้องเปิดหน้าเว็บเลยแม้แต่วินาทีเดียว",
-        "หน้าเว็บพังหรือปุ่มกดไม่ติด เป็นเรื่องของ UI แต่สมองการคำนวณเงินได้รับการรับรองว่าถูกต้อง 100% ผ่าน Vitest"
+        "ข้อดีอันทรงพลังของการแยกชั้น SoC: เราสามารถเขียน Unit Test ทดสอบ Logic ทั้งหมดของ `CalculatorService` ได้โดยไม่ต้องเปิดหน้าเว็บเลยแม้แต่วินาทีเดียว",
+        "หน้าเว็บพังหรือปุ่มกดไม่ติด เป็นเรื่องของ UI แต่วงจรคำนวณผ่านการตรวจด้วย Vitest แล้ว จึงรู้ทันทีว่าต้องไปแก้ที่หน้าจอ"
       ]
     },
     {
@@ -194,10 +205,10 @@ if (checkoutBtn) {
       title: "สรุปบทที่ 9 และกิจกรรมปฏิบัติการใบงานที่ 9",
       bullets: [
         "สรุป: สถาปัตยกรรม 3 ชั้น (Presentation, Service, Data) ทำให้ซอฟต์แวร์มีความยืดหยุ่นสูง พร้อมเชื่อมต่อกับ Web, Mobile และ Database",
-        "ใบงานที่ 9 ในห้องแล็บ (posService.js):",
-        "• สร้าง Service Class `PosService` (มี `#cart`, `addItem`, `removeItem`, `getCartItems`, `calculateTotal`, `clearCart`)",
+        "ใบงานที่ 9 ในห้องแล็บ (`calculatorService.js`):",
+        "• สร้าง Service Class `CalculatorService` (มี `#history`, `calculate`, `getHistory`, `removeHistory`, `getSummary`, `clearHistory`)",
         "• เชื่อมต่อกับหน้าเว็บ `index.html` และ `app.js` ผ่าน DOM Events",
-        "• เขียนชุดทดสอบ Vitest (`posService.test.js`) 4 กรณีทดสอบโดยไม่ต้องเปิดเบราว์เซอร์",
+        "• เขียนชุดทดสอบ Vitest (`calculatorService.test.js`) 4 กรณีทดสอบโดยไม่ต้องเปิดเบราว์เซอร์",
         "สัปดาห์หน้า: บทที่ 10 การบูรณาการระบบ การตรวจทานโค้ด (Peer Review) และส่งมอบผลงาน"
       ]
     },

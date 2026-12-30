@@ -30,14 +30,14 @@ export const CH5_SLIDES: ChapterSlides = {
     {
       id: 1,
       title: "บทที่ 5: คลาส วัตถุ และการห่อหุ้มข้อมูล (Encapsulation)",
-      subtitle: "การสร้างแม่พิมพ์ทางธุรกิจและการควบคุมความถูกต้องของข้อมูล",
+      subtitle: "เครื่องคิดเลขเครื่องเดิมจากบทที่ 4 ที่จำผลลัพธ์ได้และปลอดภัยขึ้น",
       bullets: [
-        "ในบทที่ 1–4 เราได้เรียนรู้ชนิดข้อมูล ฟังก์ชัน และการเขียน Unit Test ไปแล้ว",
-        "บทที่ 5 คือจุดเริ่มต้นของการสร้างระบบเชิงวัตถุ (OOP) อย่างเป็นทางการ",
+        "บทที่ 4 เรามีเครื่องคิดเลขที่บวก ลบ คูณ หาร และ MOD ได้ พร้อมชุดทดสอบ",
+        "บทนี้ใช้เครื่องคิดเลขเครื่องเดิม แต่ทำให้จำผลลัพธ์ได้ และป้องกันไม่ให้ใครแก้ผลลัพธ์มั่ว ๆ",
         "หัวใจสำคัญ:",
         "1. เข้าใจความสัมพันธ์ระหว่าง 'คลาส (Class)' และ 'ออบเจกต์ (Object)'",
         "2. เรียนรู้เสาหลักที่ 1 ของ OOP: การห่อหุ้มข้อมูล (Encapsulation)",
-        "3. การอ่านและเขียนแผนภาพ UML Class Diagram เพื่อสื่อสารสถาปัตยกรรมระบบ",
+        "3. อ่านและเขียนแผนภาพ UML Class Diagram ก่อนลงมือเขียนโค้ด",
         "เตรียมพร้อมส่งแบบร่างโครงงานครั้งที่ 1 และสอบย่อย Quiz 2 ในสัปดาห์ที่ 7"
       ]
     },
@@ -45,53 +45,93 @@ export const CH5_SLIDES: ChapterSlides = {
       id: 2,
       title: "แม่พิมพ์ (Class) vs วัตถุจริง (Object / Instance)",
       bullets: [
-        "คลาส (Class): เปรียบเสมือน 'พิมพ์เขียว (Blueprint)' ของบ้าน หรือ 'แบบแปลน' ของรถยนต์",
-        "• กำหนดว่าสิ่งนี้จะมีข้อมูลอะไร (Properties) และทำอะไรได้บ้าง (Methods)",
-        "• ตัวคลาสเองไม่ได้กินพื้นที่เก็บข้อมูลในหน่วยความจำจริงสำหรับตัวข้อมูล",
-        "ออบเจกต์ (Object / Instance): คือ 'บ้านจริง' หรือ 'รถยนต์จริง' ที่ถูกสร้างขึ้นจากพิมพ์เขียวนั้น",
-        "• สร้างขึ้นด้วยคำสั่ง `new ClassName()`",
-        "• เราสามารถสร้างออบเจกต์ได้นับพันชิ้นจากคลาสเดียวกัน โดยแต่ละชิ้นมีข้อมูลของตนเองเป็นอิสระ"
+        "คลาส (Class): เหมือน 'แบบแปลน' ของเครื่องคิดเลข บอกว่าเครื่องต้องจำอะไร (Properties) และกดปุ่มอะไรได้บ้าง (Methods)",
+        "ออบเจกต์ (Object / Instance): คือ 'เครื่องคิดเลขจริง' ที่ผลิตจากแบบแปลนนั้น สร้างด้วย `new Calculator()`",
+        "แบบแปลนเดียวผลิตได้หลายเครื่อง และแต่ละเครื่องจำผลลัพธ์ของตัวเอง",
+        "ดูโค้ด: สมหญิงกดบวกเลข แต่ผลลัพธ์ในเครื่องของสมชายยังเป็น 0"
       ],
-      diagramMermaid: `flowchart LR
-        Class["📐 Class Product<br/>(พิมพ์เขียว)"] -->|new Product()| Obj1["📦 Instance 1<br/>id: 'P01'<br/>name: 'เม้าส์'<br/>price: 450"]
-        Class -->|new Product()| Obj2["📦 Instance 2<br/>id: 'P02'<br/>name: 'คีย์บอร์ด'<br/>price: 1200"]`
+      hasCode: true,
+      jsCode: `// คลาส = แบบแปลน 1 ใบ
+class Calculator {
+  result = 0;
+  add(a, b) {
+    this.result = a + b;
+    return this.result;
+  }
+}
+
+// ออบเจกต์ = เครื่องจริง 2 เครื่อง
+const calc1 = new Calculator(); // ของสมหญิง
+const calc2 = new Calculator(); // ของสมชาย
+
+calc1.add(10, 5);
+console.log(calc1.result); // 15
+console.log(calc2.result); // 0 (คนละเครื่องกัน)`,
+      tsCode: `// คลาส = แบบแปลน 1 ใบ
+class Calculator {
+  public result: number = 0;
+  public add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
+  }
+}
+
+// ออบเจกต์ = เครื่องจริง 2 เครื่อง
+const calc1: Calculator = new Calculator(); // ของสมหญิง
+const calc2: Calculator = new Calculator(); // ของสมชาย
+
+calc1.add(10, 5);
+console.log(calc1.result); // 15
+console.log(calc2.result); // 0 (คนละเครื่องกัน)`
     },
     {
       id: 3,
       title: "โครงสร้างภายในของคลาส (Class Anatomy)",
       bullets: [
-        "1. ฟิลด์หรือคุณลักษณะ (Properties / Fields): ตัวแปรประจำออบเจกต์",
-        "2. คอนสตรักเตอร์ (Constructor): เมธอดพิเศษที่ทำงานทันทีที่มีการ `new` เพื่อกำหนดค่าเริ่มต้น",
-        "3. เมธอด (Methods): ฟังก์ชันประจำคลาสที่ทำหน้าที่จัดการหรือประมวลผลข้อมูล",
-        "4. คีย์เวิร์ด `this`: ตัวแทนชี้ไปยังออบเจกต์ตัวปัจจุบันที่กำลังถูกเรียกใช้งาน"
+        "1. ฟิลด์หรือคุณลักษณะ (Properties / Fields): สิ่งที่เครื่องต้องจำ เช่น ชื่อเจ้าของและผลลัพธ์ล่าสุด",
+        "2. คอนสตรักเตอร์ (Constructor): ทำงานทันทีที่สั่ง `new` เพื่อกำหนดค่าเริ่มต้น",
+        "3. เมธอด (Methods): ปุ่มที่กดได้ เช่น `add` และ `clear`",
+        "4. คีย์เวิร์ด `this`: หมายถึง 'เครื่องนี้' คือเครื่องที่กำลังถูกกดอยู่"
       ],
       hasCode: true,
-      jsCode: `// === Modern JavaScript ===
-class Product {
-  constructor(id, name, price) {
-    this.id = id;
-    this.name = name;
-    this.price = price;
+      jsCode: `class Calculator {
+  // 2. Constructor: ทำงานตอน new
+  constructor(ownerName) {
+    this.ownerName = ownerName; // 1. Property
+    this.result = 0;            // 1. Property
   }
-  display() {
-    return \`[\${this.id}] \${this.name} (\${this.price} บาท)\`;
+  // 3. Method: ปุ่มบวก
+  add(a, b) {
+    this.result = a + b; // 4. this = เครื่องนี้
+    return this.result;
   }
-}`,
-      tsCode: `// === TypeScript (TS) ===
-class Product {
-  public id: string;
-  public name: string;
-  public price: number;
+  // 3. Method: ปุ่ม C
+  clear() {
+    this.result = 0;
+  }
+}
+const calc = new Calculator("สมหญิง");
+console.log(calc.add(10, 5)); // 15`,
+      tsCode: `class Calculator {
+  public ownerName: string;  // 1. Property
+  public result: number = 0; // 1. Property
 
-  constructor(id: string, name: string, price: number) {
-    this.id = id;
-    this.name = name;
-    this.price = price;
+  // 2. Constructor: ทำงานตอน new
+  constructor(ownerName: string) {
+    this.ownerName = ownerName;
   }
-  public display(): string {
-    return \`[\${this.id}] \${this.name} (\${this.price} บาท)\`;
+  // 3. Method: ปุ่มบวก
+  public add(a: number, b: number): number {
+    this.result = a + b; // 4. this = เครื่องนี้
+    return this.result;
   }
-}`
+  // 3. Method: ปุ่ม C
+  public clear(): void {
+    this.result = 0;
+  }
+}
+const calc = new Calculator("สมหญิง");
+console.log(calc.add(10, 5)); // 15`
     },
     {
       id: 4,
@@ -103,49 +143,57 @@ class Product {
       ],
       hasCode: true,
       jsCode: `// Modern JavaScript: กำหนดฟิลด์ใน constructor ชัดเจน
-class User {
-  #age;
-  constructor(id, email, age) {
-    this.id = id;
-    this.email = email;
-    this.#age = age;
+class Calculator {
+  #result; // # = ใช้ได้เฉพาะในคลาส (อธิบายหน้า 6-7)
+
+  constructor(ownerName, startValue = 0) {
+    this.ownerName = ownerName;
+    this.#result = startValue;
   }
   getSummary() {
-    return \`\${this.id}: \${this.email} (อายุ \${this.#age})\`;
+    return \`เครื่องของ \${this.ownerName} ผลลัพธ์ \${this.#result}\`;
   }
 }
-const u = new User("U01", "somchai@pnu.ac.th", 20);
-console.log(u.getSummary());`,
+
+const calc = new Calculator("สมหญิง");
+console.log(calc.getSummary()); // เครื่องของ สมหญิง ผลลัพธ์ 0`,
       tsCode: `// TS: สั้น กระชับ ด้วย Parameter Properties
-class User {
-  // บรรทัดเดียวสร้าง Property + กำหนด Type + ผูก this อัตโนมัติ!
+class Calculator {
+  // สร้าง Property + กำหนด Type + ผูก this ให้อัตโนมัติ
   constructor(
-    public readonly id: string,
-    public email: string,
-    private age: number
+    public readonly ownerName: string,
+    private result: number = 0
   ) {}
-}`
+
+  public getSummary(): string {
+    return \`เครื่องของ \${this.ownerName} ผลลัพธ์ \${this.result}\`;
+  }
+}
+
+const calc = new Calculator("สมหญิง");
+console.log(calc.getSummary()); // เครื่องของ สมหญิง ผลลัพธ์ 0`
     },
     {
       id: 5,
       title: "เสาหลักที่ 1: การห่อหุ้มข้อมูล (Encapsulation)",
       bullets: [
-        "ปัญหาใหญ่ของการเขียนโปรแกรมทั่วไป: ถ้าใครๆ ก็เข้าถึงและแก้ไขตัวแปรข้างในออบเจกต์ได้โดยตรง จะทำให้ข้อมูลเสียหาย (Data Corruption)",
-        "ตัวอย่าง: มีคนเขียนคำสั่ง `account.balance = -999999;` หรือ `product.price = -50;`",
+        "ปัญหา: เครื่องคิดเลขในหน้า 3 ใครก็แก้ผลลัพธ์ได้โดยไม่ต้องกดปุ่ม",
+        "ตัวอย่าง: กด 10 + 5 ได้ 15 แต่มีคนเขียน `calc.result = 999;` หน้าจอก็แสดง 999 ทั้งที่ไม่มีใครคำนวณ",
+        "นึกถึงเครื่องจริง: วงจรอยู่ในตัวเครื่อง เรากดได้แค่ปุ่มและอ่านได้แค่หน้าจอ ไม่มีใครแกะเครื่องไปแก้ตัวเลขข้างใน",
         "หลักการ Encapsulation (Information Hiding):",
-        "• ซ่อนข้อมูลสำคัญไว้เป็นความลับภายในคลาส (Information Hiding)",
-        "• อนุญาตให้คนภายนอกเข้าถึงหรือแก้ไขผ่าน 'ช่องทางควบคุม (Public Methods หรือ Getters/Setters)' ที่มีตรรกะตรวจสอบความถูกต้องแล้วเท่านั้น"
+        "• ซ่อนข้อมูลสำคัญไว้ภายในคลาส เช่น `#result`",
+        "• ให้ภายนอกใช้ผ่านช่องทางที่เราเตรียมไว้เท่านั้น คือเมธอด (ปุ่ม) และ Getter/Setter (หน้าจอและช่องกรอกที่ตรวจค่าแล้ว)"
       ]
     },
     {
       id: 6,
       title: "การควบคุมสิทธิ์เข้าถึงข้อมูล: JS (#private) vs TS Access Modifiers",
       bullets: [
-        "ใน JavaScript (ES2022+) ใช้ `#` นำหน้าชื่อฟิลด์ เช่น `#balance` -> บังคับซ่อนจริงในระดับ Runtime (ใครแอบเข้าถึงจะ Error ทันที)",
+        "ใน JavaScript (ES2022+) ใช้ `#` นำหน้าชื่อฟิลด์ เช่น `#result` -> ซ่อนจริงระดับภาษา โค้ดนอกคลาสที่เขียน `calc.#result` จะ Error ทันที",
         "ต่อยอดใน TypeScript ใช้คีย์เวิร์ดตามมาตรฐาน OOP สากล:",
-        "• `public`: เข้าถึงได้จากทุกที่ (ค่า Default)",
-        "• `private`: เข้าถึงได้เฉพาะภายในคลาสตัวเองเท่านั้น",
-        "• `protected`: เข้าถึงได้ในคลาสตัวเองและคลาสลูกที่สืบทอดไป",
+        "• `public`: เข้าถึงได้จากทุกที่ (ค่า Default) เช่น ปุ่ม `add`",
+        "• `private`: เข้าถึงได้เฉพาะภายในคลาสตัวเอง เช่น ผลลัพธ์ `result`",
+        "• `protected`: เข้าถึงได้ในคลาสตัวเองและคลาสลูก (ใช้จริงในบทที่ 6)",
         "• `readonly`: อ่านได้อย่างเดียว ห้ามแก้ไขหลังสร้างออบเจกต์"
       ]
     },
@@ -153,140 +201,159 @@ class User {
       id: 7,
       title: "เปรียบเทียบการทำ Private: JavaScript (#) vs TypeScript (private)",
       bullets: [
-        "ใน JavaScript (ES2022+): ใช้ `#balance = 0;` — ปลอดภัยระดับ Runtime จริง ๆ",
-        "ต่อยอดใน TypeScript: ใช้ `private balance: number = 0;` ให้ VS Code ขีดเส้นใต้สีแดงเตือนตั้งแต่ก่อนรันโปรแกรม"
+        "ใน JavaScript (ES2022+): ใช้ `#result = 0;` ป้องกันได้จริงตอนโปรแกรมทำงาน",
+        "ต่อยอดใน TypeScript: ใช้ `private result: number = 0;` ให้ VS Code ขีดเส้นใต้สีแดงเตือนตั้งแต่ก่อนรันโปรแกรม",
+        "ผลลัพธ์จึงเปลี่ยนได้ทางเดียว คือกดปุ่มคำนวณ"
       ],
       hasCode: true,
       jsCode: `// JavaScript (ใช้เครื่องหมาย #)
-class BankAccount {
-  #balance = 0;
-  deposit(amount) {
-    if (amount <= 0) throw new Error("ยอดเงินต้องมากกว่า 0");
-    this.#balance += amount;
+class Calculator {
+  #result = 0;
+  add(a, b) {
+    this.#result = a + b;
+    return this.#result;
+  }
+  getResult() {
+    return this.#result;
   }
 }
-const acc = new BankAccount();
-// acc.#balance = 500; // SyntaxError ตอนรัน`,
-      tsCode: `// TypeScript (ใช้คีย์เวิร์ด private มาตรฐาน)
-class BankAccount {
-  private balance: number = 0;
 
-  public deposit(amount: number): void {
-    if (amount <= 0) throw new Error("ยอดเงินต้องมากกว่า 0");
-    this.balance += amount;
+const calc = new Calculator();
+calc.add(10, 5);
+console.log(calc.getResult()); // 15
+// calc.#result = 999; // SyntaxError: แก้ไม่ได้`,
+      tsCode: `// TypeScript (ใช้คีย์เวิร์ด private มาตรฐาน)
+class Calculator {
+  private result: number = 0;
+  public add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
+  }
+  public getResult(): number {
+    return this.result;
   }
 }
-const acc = new BankAccount();
-// acc.balance = 500; // TS ขีดเส้นแดงเตือนทันทีตั้งแต่ยังไม่ได้รัน!`
+
+const calc = new Calculator();
+calc.add(10, 5);
+console.log(calc.getResult()); // 15
+// calc.result = 999; // TS ขีดเส้นแดงเตือนก่อนรัน!`
     },
     {
       id: 8,
       title: "เกตเตอร์และเซตเตอร์ (Getters & Setters)",
       bullets: [
-        "Getter (`get`): เมธอดสำหรับอ่านค่าข้อมูล โดยภายนอกเรียกใช้เสมือนเป็น Property ตัวหนึ่ง",
-        "Setter (`set`): เมธอดสำหรับกำหนดค่าข้อมูล โดยเราสามารถเขียนคำสั่ง `if` ตรวจสอบความถูกต้องก่อนบันทึกจริงได้",
-        "ประโยชน์: ป้องกันไม่ให้ข้อมูลที่ไม่สมเหตุสมผลหลุดรอดเข้าไปในระบบ"
+        "Getter (`get`): อ่านค่าเหมือนเป็น Property เช่น `calc.result` เปรียบเหมือนหน้าจอของเครื่อง",
+        "Setter (`set`): กำหนดค่าโดยมี `if` ตรวจความถูกต้องก่อนบันทึก เช่น ชื่อเจ้าของต้องยาวอย่างน้อย 2 ตัวอักษร",
+        "มี Getter แต่ไม่มี Setter = อ่านได้อย่างเดียว ดังนั้น `result` จึงแก้จากภายนอกไม่ได้"
       ],
       hasCode: true,
-      jsCode: `// JavaScript (ES2022+ #salary)
-class Employee {
-  #salary = 15000;
+      jsCode: `class Calculator {
+  #result = 0;
+  #ownerName = "";
 
-  get salary() {
-    return this.#salary;
-  }
+  // Getter อย่างเดียว = อ่านได้ แก้ไม่ได้
+  get result() { return this.#result; }
+  get ownerName() { return this.#ownerName; }
 
-  set salary(newSalary) {
-    if (newSalary < 15000) {
-      throw new Error("เงินเดือนต้องไม่ต่ำกว่าค่าจ้างขั้นต่ำ 15,000 บาท");
+  // Setter: ตรวจก่อนบันทึก
+  set ownerName(newName) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
     }
-    this.#salary = newSalary;
+    this.#ownerName = newName.trim();
   }
 }
+const calc = new Calculator();
+calc.ownerName = "  สมหญิง  "; // ผ่าน Setter ตัดช่องว่างให้
+console.log(calc.ownerName, calc.result); // สมหญิง 0`,
+      tsCode: `class Calculator {
+  private _result: number = 0;
+  private _ownerName: string = "";
 
-const emp = new Employee();
-emp.salary = 18000;
-console.log("เงินเดือนล่าสุด:", emp.salary); // 18000`,
-      tsCode: `// TS
-class Employee {
-  private _salary: number = 15000;
+  // Getter อย่างเดียว = อ่านได้ แก้ไม่ได้
+  public get result(): number { return this._result; }
+  public get ownerName(): string { return this._ownerName; }
 
-  public get salary(): number {
-    return this._salary;
-  }
-
-  public set salary(newSalary: number) {
-    if (newSalary < 15000) {
-      throw new Error("เงินเดือนต้องไม่ต่ำกว่าค่าจ้างขั้นต่ำ 15,000 บาท");
+  // Setter: ตรวจก่อนบันทึก
+  public set ownerName(newName: string) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
     }
-    this._salary = newSalary;
+    this._ownerName = newName.trim();
   }
-}`
+}
+const calc = new Calculator();
+calc.ownerName = "  สมหญิง  "; // ผ่าน Setter ตัดช่องว่างให้
+console.log(calc.ownerName, calc.result); // สมหญิง 0`
     },
     {
       id: 9,
       title: "สมาชิกแบบสแตติก (Static Members)",
       bullets: [
-        "Instance Member: เป็นของออบเจกต์แต่ละตัว แต่ละตัวมีค่าไม่เกี่ยวข้องกัน",
-        "Static Member (`static`): เป็นของ 'ตัวคลาสโดยตรง' มีชุดเดียวในหน่วยความจำตลอดการทำงานของโปรแกรม",
-        "การเรียกใช้งาน: เรียกผ่านชื่อคลาสโดยตรง เช่น `ClassName.staticProperty` หรือ `ClassName.staticMethod()` โดยไม่ต้อง `new`",
-        "ตัวอย่างการใช้งาน: เก็บค่านับจำนวนออบเจกต์ที่ถูกสร้างขึ้นทั้งหมด, หรือสร้าง Factory / Helper Methods"
+        "Instance Member: เป็นของเครื่องแต่ละเครื่อง เช่น ผลลัพธ์และชื่อเจ้าของ",
+        "Static Member (`static`): เป็นของ 'ตัวคลาส' มีชุดเดียวใช้ร่วมกัน เช่น โรงงานผลิตไปแล้วกี่เครื่อง",
+        "เรียกผ่านชื่อคลาสโดยตรง เช่น `Calculator.totalCalculators` ไม่ใช่ `calc.totalCalculators`",
+        "เมธอดก็เป็น static ได้ เช่น `Calculator.getReport()` เรียกได้โดยไม่ต้อง `new`"
       ],
       hasCode: true,
       jsCode: `// Modern JavaScript
-class Order {
-  static totalOrders = 0;
+class Calculator {
+  static totalCalculators = 0; // ของคลาส มีชุดเดียว
 
-  constructor(orderId) {
-    this.orderId = orderId;
-    Order.totalOrders++;
+  constructor(ownerName) {
+    this.ownerName = ownerName; // ของแต่ละเครื่อง
+    Calculator.totalCalculators++;
   }
 
   static getReport() {
-    return \`ยอดคำสั่งซื้อสะสมทั้งหมด: \${Order.totalOrders} รายการ\`;
+    return \`ผลิตเครื่องคิดเลขแล้ว \${Calculator.totalCalculators} เครื่อง\`;
   }
 }
 
-new Order("ORD-01");
-new Order("ORD-02");
-console.log(Order.getReport()); // 2 รายการ`,
+new Calculator("สมหญิง");
+new Calculator("สมชาย");
+console.log(Calculator.getReport()); // ผลิตเครื่องคิดเลขแล้ว 2 เครื่อง`,
       tsCode: `// TS
-class Order {
-  public static totalOrders: number = 0;
+class Calculator {
+  public static totalCalculators: number = 0; // ของคลาส มีชุดเดียว
 
-  constructor(public readonly orderId: string) {
-    Order.totalOrders++;
+  constructor(public readonly ownerName: string) {
+    Calculator.totalCalculators++;
   }
 
   public static getReport(): string {
-    return \`ยอดคำสั่งซื้อสะสมทั้งหมด: \${Order.totalOrders} รายการ\`;
+    return \`ผลิตเครื่องคิดเลขแล้ว \${Calculator.totalCalculators} เครื่อง\`;
   }
-}`
+}
+
+new Calculator("สมหญิง");
+new Calculator("สมชาย");
+console.log(Calculator.getReport()); // ผลิตเครื่องคิดเลขแล้ว 2 เครื่อง`
     },
     {
       id: 10,
       title: "การออกแบบแผนภาพคลาส (UML Class Diagram)",
       bullets: [
         "UML (Unified Modeling Language): ภาษาสัญลักษณ์มาตรฐานสากลสำหรับสื่อสารการออกแบบซอฟต์แวร์",
-        "กล่องคลาสแบ่งออกเป็น 3 ส่วน (3 Compartments):",
+        "กล่องคลาสแบ่งออกเป็น 3 ส่วน (ภาพขวาคือเครื่องคิดเลขแบบย่อ):",
         "1. ส่วนบน: ชื่อคลาส (Class Name)",
-        "2. ส่วนกลาง: รายการคุณลักษณะ (Attributes / Properties)",
-        "3. ส่วนล่าง: รายการพฤติกรรมหรือเมธอด (Methods / Operations)",
+        "2. ส่วนกลาง: สิ่งที่ต้องจำ (Attributes / Properties)",
+        "3. ส่วนล่าง: ปุ่มที่กดได้ (Methods / Operations)",
         "สัญลักษณ์การมองเห็น (Visibility Symbols):",
         "• `+` แทน `public`",
         "• `-` แทน `private`",
         "• `#` แทน `protected`"
       ],
       uml: {
-        name: "BankAccount",
+        name: "Calculator",
         attributes: [
-          { visibility: "-", text: "accountNumber: string" },
-          { visibility: "-", text: "balance: number" }
+          { visibility: "-", text: "result: number" }
         ],
         methods: [
-          { visibility: "+", text: "deposit(amount: number): void" },
-          { visibility: "+", text: "withdraw(amount: number): boolean" },
-          { visibility: "+", text: "getBalance(): number" }
+          { visibility: "+", text: "add(a: number, b: number): number" },
+          { visibility: "+", text: "subtract(a: number, b: number): number" },
+          { visibility: "+", text: "clear(): void" }
         ]
       }
     },
@@ -380,104 +447,134 @@ class Order {
       id: 15,
       title: "การแปลง UML Class Diagram สู่โค้ด JavaScript (และ TypeScript)",
       bullets: [
-        "เมื่อเห็นแผนภาพ UML สามารถแปลงเป็นโค้ด Modern JavaScript (ES2022) และ TypeScript ได้ตรงไปตรงมา:",
-        "1. `-` (`private`) -> ใช้ `#` ใน JavaScript (หรือ `private` ใน TypeScript)",
-        "2. `+` (`public`) -> เมธอด/พร็อพเพอร์ตี้ปกติใน JavaScript (หรือ `public` ใน TypeScript)",
-        "3. ชนิดข้อมูลหลังเครื่องหมาย `:` นำไปใช้ตรวจสอบค่าใน JS และเขียน Type Annotation ใน TS"
+        "นำแผนภาพ `Calculator` จากหน้า 11 มาแปลงเป็นโค้ดทีละบรรทัด:",
+        "1. `-` (private) -> ใช้ `#` ใน JavaScript หรือ `private` ใน TypeScript",
+        "2. `+` (public) -> เมธอดปกติใน JavaScript หรือ `public` ใน TypeScript",
+        "3. ขีดเส้นใต้ -> ใส่คำว่า `static`",
+        "4. ชนิดข้อมูลหลัง `:` -> เขียนเป็น Type Annotation ใน TypeScript",
+        "โค้ดนี้แสดงบางเมธอด ส่วนที่เหลือและ Getter/Setter ทำต่อในใบงานที่ 5"
       ],
       hasCode: true,
-      jsCode: `// แปลงเป็น JavaScript (ES2022+) ตรงตาม UML
-class BankAccount {
-  #accountNumber;
-  #balance = 0;
+      jsCode: `// แปลงเป็น JavaScript (ES2022+) ตาม UML
+class Calculator {
+  static totalCalculators = 0; // + (ขีดเส้นใต้)
+  #result = 0;                 // - result
+  #ownerName;                  // - ownerName
 
-  constructor(accountNumber) {
-    this.#accountNumber = accountNumber;
+  constructor(ownerName) {
+    this.#ownerName = ownerName;
+    Calculator.totalCalculators++;
   }
 
-  deposit(amount) {
-    if (amount <= 0) throw new Error("ยอดเงินต้องมากกว่า 0");
-    this.#balance += amount;
+  // + add
+  add(a, b) {
+    this.#result = a + b;
+    return this.#result;
   }
 
-  withdraw(amount) {
-    if (amount > this.#balance) return false;
-    this.#balance -= amount;
-    return true;
+  // + divide (ตรวจก่อนเก็บผลลัพธ์)
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    this.#result = a / b;
+    return this.#result;
   }
 
-  getBalance() {
-    return this.#balance;
+  // + clear
+  clear() {
+    this.#result = 0;
   }
+  // subtract, multiply, modulo เขียนแบบเดียวกัน
 }`,
-      tsCode: `// แปลงเป็น TypeScript ตรงตาม UML เป๊ะๆ
-class BankAccount {
-  private accountNumber: string;
-  private balance: number = 0;
+      tsCode: `// แปลงเป็น TypeScript ตาม UML
+class Calculator {
+  public static totalCalculators: number = 0;
+  private result: number = 0;
+  private ownerName: string;
 
-  constructor(accountNumber: string) {
-    this.accountNumber = accountNumber;
+  constructor(ownerName: string) {
+    this.ownerName = ownerName;
+    Calculator.totalCalculators++;
   }
 
-  public deposit(amount: number): void {
-    if (amount <= 0) throw new Error("ยอดเงินต้องมากกว่า 0");
-    this.balance += amount;
+  // + add
+  public add(a: number, b: number): number {
+    this.result = a + b;
+    return this.result;
   }
 
-  public withdraw(amount: number): boolean {
-    if (amount > this.balance) return false;
-    this.balance -= amount;
-    return true;
+  // + divide (ตรวจก่อนเก็บผลลัพธ์)
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    this.result = a / b;
+    return this.result;
   }
 
-  public getBalance(): number {
-    return this.balance;
+  // + clear
+  public clear(): void {
+    this.result = 0;
   }
+  // subtract, multiply, modulo เขียนแบบเดียวกัน
 }`
     },
     {
       id: 16,
       title: "การเขียน Unit Test เพื่อทดสอบคลาสด้วย Vitest",
       bullets: [
-        "คลาสที่มีการทำ Encapsulation จะสามารถเขียน Unit Test ยืนยันกฎเกณฑ์ทางธุรกิจได้อย่างแม่นยำ",
-        "ทดสอบว่าเมธอด `deposit` เพิ่มเงินถูกต้อง และทดสอบว่าเมธอด `withdraw` ปฏิเสธเมื่อเงินไม่พอ"
+        "บทที่ 4 เราทดสอบว่า 'คำนวณถูกไหม' บทนี้ทดสอบเพิ่มว่า 'ข้อมูลข้างในปลอดภัยไหม'",
+        "1. กดบวกแล้วเครื่องจำผลลัพธ์ล่าสุดได้",
+        "2. ภายนอกแก้ `calc.result` ตรง ๆ ต้องเกิด `TypeError`",
+        "3. หารด้วย 0 ต้อง Error และผลลัพธ์เดิมต้องไม่เปลี่ยน",
+        "ชุดทดสอบเต็ม 7 เคสอยู่ในใบงานที่ 5"
       ],
       hasCode: true,
-      jsCode: `// BankAccount.test.js (JavaScript + Vitest)
+      jsCode: `// calculator.test.js (JavaScript + Vitest)
 import { describe, it, expect } from "vitest";
-import { BankAccount } from "./BankAccount.js";
+import { Calculator } from "./calculator.js";
 
-describe("BankAccount Test (JavaScript)", () => {
-  it("ควรฝากเงินเข้าบัญชีได้ถูกต้อง", () => {
-    const acc = new BankAccount("001");
-    acc.deposit(500);
-    expect(acc.getBalance()).toBe(500);
+describe("Calculator Encapsulation", () => {
+  it("ควรจำผลลัพธ์ล่าสุดได้", () => {
+    const calc = new Calculator("สมหญิง");
+    calc.add(10, 5);
+    expect(calc.result).toBe(15);
   });
 
-  it("ควรปฏิเสธการถอนเงินเกินบัญชี", () => {
-    const acc = new BankAccount("001");
-    acc.deposit(200);
-    expect(acc.withdraw(500)).toBe(false);
-    expect(acc.getBalance()).toBe(200);
+  it("ภายนอกต้องแก้ผลลัพธ์ตรง ๆ ไม่ได้", () => {
+    const calc = new Calculator("สมหญิง");
+    calc.add(10, 5);
+    expect(() => { calc.result = 999; }).toThrow(TypeError);
+    expect(calc.result).toBe(15);
+  });
+
+  it("หารด้วย 0 ต้อง Error และผลลัพธ์เดิมไม่เปลี่ยน", () => {
+    const calc = new Calculator("สมหญิง");
+    calc.add(10, 5);
+    expect(() => calc.divide(10, 0)).toThrow("ห้ามหารด้วย 0");
+    expect(calc.result).toBe(15);
   });
 });`,
-      tsCode: `// account.test.ts
+      tsCode: `// calculator.test.ts (TypeScript + Vitest)
 import { describe, it, expect } from "vitest";
-import { BankAccount } from "./BankAccount";
+import { Calculator } from "./calculator";
 
-describe("BankAccount Test (TypeScript)", () => {
-  it("ควรฝากเงินเข้าบัญชีได้ถูกต้อง", () => {
-    const acc = new BankAccount("001");
-    acc.deposit(500);
-    expect(acc.getBalance()).toBe(500);
+describe("Calculator Encapsulation", () => {
+  it("ควรจำผลลัพธ์ล่าสุดได้", () => {
+    const calc: Calculator = new Calculator("สมหญิง");
+    calc.add(10, 5);
+    expect(calc.result).toBe(15);
   });
 
-  it("ควรปฏิเสธการถอนเงินเกินบัญชี", () => {
-    const acc = new BankAccount("001");
-    acc.deposit(200);
-    const success: boolean = acc.withdraw(500);
-    expect(success).toBe(false);
-    expect(acc.getBalance()).toBe(200);
+  it("ภายนอกต้องแก้ผลลัพธ์ตรง ๆ ไม่ได้", () => {
+    const calc: Calculator = new Calculator("สมหญิง");
+    calc.add(10, 5);
+    expect(() => { (calc as any).result = 999; }).toThrow(TypeError);
+    expect(calc.result).toBe(15);
+  });
+
+  it("หารด้วย 0 ต้อง Error และผลลัพธ์เดิมไม่เปลี่ยน", () => {
+    const calc: Calculator = new Calculator("สมหญิง");
+    calc.add(10, 5);
+    expect(() => calc.divide(10, 0)).toThrow("ห้ามหารด้วย 0");
+    expect(calc.result).toBe(15);
   });
 });`
     },

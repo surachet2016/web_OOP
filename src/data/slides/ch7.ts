@@ -35,42 +35,43 @@ export const CH7_SLIDES: ChapterSlides = {
       id: 3,
       title: "เปรียบเทียบ: โค้ดที่ไม่มี Polymorphism vs มี Polymorphism",
       bullets: [
-        "แบบไม่มี Polymorphism: ต้องเขียน if-else ดักชนิด เช่น `if (type === 'VIP') ... else if (type === 'GOLD') ...` เมื่อเพิ่มสมาชิกประเภทใหม่ ต้องมาไล่แก้ if-else ทั่วโปรแกรม",
-        "แบบมี Polymorphism: สั่ง `customer.calculateDiscount()` คำสั่งเดียว จบ! ออบเจกต์แต่ละตัวจะรู้สูตรคำนวณของตัวเองโดยอัตโนมัติ"
+        "แบบไม่มี: ต้องเขียน `if (type === '+') ... else if (type === '*') ...` เพิ่มปุ่มใหม่ทีไร ต้องกลับมาแก้ if-else ทุกครั้ง",
+        "แบบมี: สั่ง `button.press(a, b)` คำสั่งเดียว ปุ่มแต่ละปุ่มรู้วิธีคำนวณของตัวเอง",
+        "เพิ่มปุ่มใหม่ = เพิ่มคลาสใหม่ โดยไม่แตะโค้ดเดิม"
       ],
       hasCode: true,
-      jsCode: `// Modern JS: ใช้ Polymorphism (ทุกคลาสมี getDiscount(price) เหมือนกัน)
-class VipCustomer {
-  getDiscount(price) { return price * 0.8; }
+      jsCode: `// ทุกปุ่มมีเมธอด press(a, b) เหมือนกัน
+class AddButton {
+  press(a, b) { return a + b; }
 }
-class GoldCustomer {
-  getDiscount(price) { return price * 0.9; }
+class MultiplyButton {
+  press(a, b) { return a * b; }
 }
-class RegularCustomer {
-  getDiscount(price) { return price; }
+class PowerButton {
+  press(a, b) { return a ** b; }
 }
-
-// ฟังก์ชันเรียกใช้เมธอดเดียว ไม่ต้องเขียน if-else แยกประเภท
-function checkout(customer, price) {
-  return customer.getDiscount(price);
-}`,
-      tsCode: `// แบบ Polymorphism: เรียกเมธอดเดียวกัน พฤติกรรมต่างกัน
-interface Customer {
-  calculateDiscount(price: number): number;
+// ไม่ต้องเขียน if-else แยกชนิดปุ่ม
+const calculate = (button, a, b) => button.press(a, b);
+console.log(calculate(new AddButton(), 2, 3)); // 5
+console.log(calculate(new MultiplyButton(), 2, 3)); // 6
+console.log(calculate(new PowerButton(), 2, 3)); // 8`,
+      tsCode: `// สัญญา: ทุกปุ่มต้องมี press(a, b)
+interface ICalculatorButton {
+  press(a: number, b: number): number;
 }
-
-class VipCustomer implements Customer {
-  public calculateDiscount(price: number): number { return price * 0.8; }
+class AddButton implements ICalculatorButton {
+  press(a: number, b: number): number { return a + b; }
 }
-
-class GoldCustomer implements Customer {
-  public calculateDiscount(price: number): number { return price * 0.9; }
+class MultiplyButton implements ICalculatorButton {
+  press(a: number, b: number): number { return a * b; }
 }
-
-// ใช้งาน: รับ Customer ชนิดใดก็ได้ โค้ดนี้ไม่ต้องแก้ตลอดกาล!
-function checkout(c: Customer, total: number): number {
-  return c.calculateDiscount(total);
-}`
+class PowerButton implements ICalculatorButton {
+  press(a: number, b: number): number { return a ** b; }
+}
+const buttons: ICalculatorButton[] = [
+  new AddButton(), new MultiplyButton(), new PowerButton()
+];
+buttons.forEach((button) => console.log(button.press(2, 3))); // 5 6 8`
     },
     {
       id: 4,
@@ -78,7 +79,7 @@ function checkout(c: Customer, total: number): number {
       bullets: [
         "ในภาษาที่มี Type อย่าง TypeScript ตัวแปรประเภทคลาสแม่สามารถชี้ไปยังออบเจกต์ของคลาสลูกใดๆ ก็ได้",
         "เมื่อสั่งรันเมธอด คอมไพเลอร์จะดูที่ 'ชนิดจริงของออบเจกต์ในหน่วยความจำ (Actual Runtime Object)' ไม่ใช่ชนิดของตัวแปร",
-        "ตัวอย่าง: `const shape: Shape = new Circle();` เมื่อเรียก `shape.draw()` ระบบจะเรียก `draw()` ของ Circle ทันที"
+        "ตัวอย่างจากบทที่ 6: `const calc: Calculator = new ScientificCalculator('สมชาย');` เมื่อเรียก `calc.describe()` ระบบจะใช้ `describe()` ของ ScientificCalculator ทันที"
       ]
     },
     {
@@ -95,39 +96,44 @@ function checkout(c: Customer, total: number): number {
       id: 6,
       title: "ตัวอย่างโค้ด: Abstract Class ใน TypeScript",
       bullets: [
-        "สร้างคลาสแม่ `PaymentProcessor` และมี abstract method `processPayment`"
+        "คลาสแม่ `CalculatorButton` บอกว่า 'ปุ่มทุกปุ่มต้องกดได้' แต่ไม่บอกว่ากดแล้วคำนวณอย่างไร",
+        "ไม่มีปุ่มเปล่า ๆ ที่ไม่รู้ว่าทำอะไร จึงห้าม `new CalculatorButton()`",
+        "เมธอด `show()` เขียนครั้งเดียวที่แม่ ปุ่มทุกปุ่มใช้ร่วมกันได้"
       ],
       hasCode: true,
-      jsCode: `// Modern JS: จำลอง Abstract Class ด้วย new.target และต่อยอดด้วย extends
-class PaymentProcessor {
+      jsCode: `// Modern JS: จำลอง Abstract Class ด้วย new.target
+class CalculatorButton {
   constructor() {
-    if (new.target === PaymentProcessor) {
-      throw new Error("ห้าม new Abstract Class โดยตรง");
+    if (new.target === CalculatorButton) {
+      throw new Error("ห้าม new CalculatorButton โดยตรง");
     }
   }
-  process(amount) {
-    throw new Error("คลาสลูกต้อง override เมธอด process()");
+  press(a, b) { throw new Error("คลาสลูกต้อง override press()"); }
+  show(a, b) { // ใช้ร่วมกันทุกปุ่ม
+    return \`คำตอบคือ \${this.press(a, b)}\`;
+  }
+}
+class AddButton extends CalculatorButton {
+  press(a, b) { return a + b; }
+}
+console.log(new AddButton().show(10, 5)); // คำตอบคือ 15`,
+      tsCode: `// ใน TypeScript มีคีย์เวิร์ด abstract แท้จริงเหมือน Java
+abstract class CalculatorButton {
+  // Abstract Method: บังคับคลาสลูกต้องเขียนเอง
+  public abstract press(a: number, b: number): number;
+  // เมธอดทั่วไปที่คลาสลูกใช้ร่วมกันได้
+  public show(a: number, b: number): string {
+    return \`คำตอบคือ \${this.press(a, b)}\`;
   }
 }
 
-class PromptPayProcessor extends PaymentProcessor {
-  process(amount) {
-    console.log(\`ชำระผ่าน PromptPay ยอด \${amount} บาท\`);
-    return true;
+class AddButton extends CalculatorButton {
+  public override press(a: number, b: number): number {
+    return a + b;
   }
-}`,
-      tsCode: `// ใน TypeScript มีคีย์เวิร์ด abstract แท้จริงเหมือน Java
-abstract class PaymentProcessor {
-  constructor(public readonly merchantId: string) {}
-
-  // Abstract Method: บังคับคลาสลูกต้องเขียนเอง
-  abstract processPayment(amount: number): boolean;
-
-  // เมธอดทั่วไปที่คลาสลูกใช้ร่วมกันได้
-  public logTransaction(amount: number): void {
-    console.log(\`[ร้านค้า: \${this.merchantId}] ทำรายการ \${amount} บาท\`);
-  }
-}`
+}
+console.log(new AddButton().show(10, 5)); // คำตอบคือ 15
+// new CalculatorButton(); // Error: สร้างจาก abstract class ไม่ได้`
     },
     {
       id: 7,
@@ -143,47 +149,43 @@ abstract class PaymentProcessor {
       id: 8,
       title: "การนำหลาย Interface ไปใช้พร้อมกัน (Multiple Interfaces)",
       bullets: [
-        "ตัวอย่าง: เอกสารใบกำกับภาษี (TaxInvoice) ต้องสามารถ 'พิมพ์ได้ (Printable)' และ 'ส่งอีเมลได้ (Emailable)'",
-        "เราสามารถแบ่ง Interface ออกเป็นชิ้นเล็กๆ ที่ชัดเจน (Interface Segregation Principle)"
+        "ตัวอย่าง: รายงานผลการคำนวณต้อง 'พิมพ์ได้ (Printable)' และ 'ส่งอีเมลได้ (Shareable)'",
+        "เราสามารถแบ่ง Interface ออกเป็นชิ้นเล็ก ๆ ที่ชัดเจน (Interface Segregation Principle)"
       ],
       hasCode: true,
-      jsCode: `// Modern JS: ใช้ Duck Typing — คลาสที่มีเมธอด print() และ shareViaEmail() ครบตามข้อตกลง
-class TaxInvoice {
-  constructor(invoiceNumber) {
-    this.invoiceNumber = invoiceNumber;
+      jsCode: `// Modern JS: ใช้ Duck Typing — มีเมธอดครบตามข้อตกลงก็พอ
+class CalculationReport {
+  constructor(text) {
+    this.text = text;
   }
-
   print() {
-    console.log(\`กำลังพิมพ์ใบแจ้งหนี้: \${this.invoiceNumber}\`);
+    return \`พิมพ์: \${this.text}\`;
   }
-
   shareViaEmail(email) {
-    console.log(\`ส่งใบเสร็จ \${this.invoiceNumber} ไปยัง \${email}\`);
-    return true;
+    return \`ส่งไปที่ \${email}\`;
   }
-}`,
-      tsCode: `// TS: แบ่งสัญญาเป็นชิ้นเล็กๆ
+}
+
+const report = new CalculationReport("10 + 5 = 15");
+console.log(report.print()); // พิมพ์: 10 + 5 = 15
+console.log(report.shareViaEmail("a@example.com")); // ส่งไปที่ a@example.com`,
+      tsCode: `// TS: แบ่งสัญญาเป็นชิ้นเล็ก ๆ
 interface Printable {
-  print(): void;
+  print(): string;
 }
-
 interface Shareable {
-  shareViaEmail(targetEmail: string): boolean;
+  shareViaEmail(email: string): string;
 }
-
 // คลาสเดียว นำ 2 สัญญาไปใช้งานพร้อมกัน
-class TaxInvoice implements Printable, Shareable {
-  constructor(public invoiceNumber: string) {}
+class CalculationReport implements Printable, Shareable {
+  constructor(public readonly text: string) {}
 
-  public print(): void {
-    console.log(\`กำลังพิมพ์ใบแจ้งหนี้: \${this.invoiceNumber}\`);
-  }
-
-  public shareViaEmail(email: string): boolean {
-    console.log(\`ส่งใบเสร็จ \${this.invoiceNumber} ไปยัง \${email}\`);
-    return true;
-  }
-}`
+  print(): string { return \`พิมพ์: \${this.text}\`; }
+  shareViaEmail(email: string): string { return \`ส่งไปที่ \${email}\`; }
+}
+const report = new CalculationReport("10 + 5 = 15");
+console.log(report.print()); // พิมพ์: 10 + 5 = 15
+console.log(report.shareViaEmail("a@example.com")); // ส่งไปที่ a@example.com`
     },
     {
       id: 9,
@@ -204,48 +206,50 @@ class TaxInvoice implements Printable, Shareable {
       title: "การสืบทอดระหว่าง Interface (Interface Inheritance)",
       bullets: [
         "Interface สามารถขยายคุณสมบัติจากอีก Interface หนึ่งได้ผ่านคำสั่ง `extends`",
-        "ช่วยให้เราสามารถสร้างสัญญาระดับสูงที่ต่อยอดจากสัญญาระดับพื้นฐานได้"
+        "ตัวอย่าง: สัญญาของเครื่องวิทยาศาสตร์ = สัญญาของเครื่องพื้นฐาน + ปุ่มยกกำลัง",
+        "ใน JavaScript ไม่มี Interface จึงขยายผ่านคลาสด้วย `extends` เหมือนบทที่ 6"
       ],
       hasCode: true,
-      jsCode: `// Modern JS: ขยายคุณสมบัติและพฤติกรรมผ่าน extends
-class User {
-  constructor(id, name) {
-    this.id = id;
-    this.name = name;
-  }
+      jsCode: `// Modern JS: ขยายความสามารถผ่านคลาสด้วย extends
+class BasicCalculator {
+  add(a, b) { return a + b; }
 }
 
-class AdminUser extends User {
-  constructor(id, name, role, permissions = []) {
-    super(id, name);
-    this.role = role; // "SUPER_ADMIN" | "MANAGER"
-    this.permissions = permissions;
-  }
-
-  hasPermission(action) {
-    return this.permissions.includes(action);
-  }
-}`,
-      tsCode: `// TS
-interface User {
-  id: string;
-  name: string;
+class PowerCalculator extends BasicCalculator {
+  power(a, b) { return a ** b; }
 }
 
-// ขยายคุณสมบัติจาก User เดิม
-interface AdminUser extends User {
-  role: "SUPER_ADMIN" | "MANAGER";
-  permissions: string[];
-}`
+const calc = new PowerCalculator();
+console.log(calc.add(2, 3)); // 5 (ได้จากแม่)
+console.log(calc.power(2, 3)); // 8`,
+      tsCode: `// TS: สัญญาพื้นฐาน
+interface CanAdd {
+  add(a: number, b: number): number;
+}
+
+// ขยายจากสัญญาเดิม = ต้องมีทั้ง add และ power
+interface CanPower extends CanAdd {
+  power(a: number, b: number): number;
+}
+
+class PowerCalculator implements CanPower {
+  public add(a: number, b: number): number { return a + b; }
+  public power(a: number, b: number): number { return a ** b; }
+}
+
+const calc: CanPower = new PowerCalculator();
+console.log(calc.add(2, 3)); // 5
+console.log(calc.power(2, 3)); // 8`
     },
     {
       id: 11,
       title: "หลักการลดการผูกมัด (Loose Coupling & Dependency Inversion)",
       bullets: [
-        "Tight Coupling (ไม่ดี): โค้ดส่วนหลักผูกติดกับคลาสใดคลาสหนึ่งโดยตรง เช่น `new MySQLDatabase()`",
-        "• หากวันหนึ่งต้องการเปลี่ยนเป็น MongoDB หรือ Supabase จะต้องแก้โค้ดกระจุยกระจาย",
-        "Loose Coupling (ดีมาก): โค้ดส่วนหลักผูกติดกับ 'Interface' เช่น `IDatabase`",
-        "• ไม่ว่าข้างในจะเป็น MySQL, PostgreSQL, หรือ Mock Data ก็ทำงานผ่านสัญญาเดียวกันได้ทันที"
+        "Tight Coupling (ไม่ดี): เครื่องคิดเลขที่ปุ่มติดตายกับตัวเครื่อง เช่น เขียน `new AddButton()` ไว้ข้างในคลาส",
+        "• อยากเพิ่มปุ่มยกกำลัง ต้องแกะเครื่องแก้โค้ดทุกครั้ง",
+        "Loose Coupling (ดีมาก): เครื่องที่มี 'ช่องเสียบปุ่ม' รับปุ่มใดก็ได้ที่ทำตามสัญญา `ICalculatorButton`",
+        "• ส่งปุ่มเข้ามาทาง constructor: `new SmartCalculator([new AddButton(), new PowerButton()])`",
+        "ในงานจริงใช้หลักเดียวกัน เช่น เปลี่ยนฐานข้อมูลจาก MySQL เป็น Supabase ได้โดยไม่ต้องรื้อระบบ"
       ]
     },
     {
@@ -260,55 +264,59 @@ interface AdminUser extends User {
     },
     {
       id: 13,
-      title: "กรณีศึกษา: ระบบช่องทางการชำระเงิน (Payment Gateways)",
+      title: "กรณีศึกษา: เครื่องคิดเลขแบบเสียบปุ่มเพิ่มได้ (SmartCalculator)",
       bullets: [
-        "สร้าง Interface `IPaymentGateway` มีเมธอด `pay(amount: number): boolean`",
-        "สร้าง 3 คลาสย่อย:",
-        "• `CreditCardGateway`",
-        "• `PromptPayQRCodeGateway`",
-        "• `TrueMoneyWalletGateway`",
-        "ระบบตะกร้าสินค้าเรียกผ่าน `IPaymentGateway` โดยไม่สนว่าลูกค้าเลือกจ่ายด้วยวิธีใด"
+        "สัญญาของปุ่ม `ICalculatorButton` มี 2 เมธอด: `press(a, b)` และ `getSymbol()`",
+        "สร้างปุ่ม 3 คลาส:",
+        "• `AddButton` เครื่องหมาย `+`",
+        "• `MultiplyButton` เครื่องหมาย `*`",
+        "• `DivideButton` เครื่องหมาย `/` (ดักตัวหารเป็น 0)",
+        "`SmartCalculator` รับรายการปุ่ม แล้วหาปุ่มจากเครื่องหมายที่ผู้ใช้กด โดยไม่ต้องมี if-else สักบรรทัด",
+        "ใบงานที่ 7 จะให้ลองเสียบปุ่มใหม่โดยไม่แก้ `SmartCalculator`"
       ]
     },
     {
       id: 14,
       title: "การเขียน Unit Test ทดสอบ Polymorphism ด้วย Vitest",
       bullets: [
-        "สร้างอาร์เรย์ของ Interface `IPaymentGateway[]` แล้ววนลูปสั่งชำระเงินทุกช่องทาง พร้อมตรวจผลลัพธ์"
+        "วนลูปทดสอบปุ่มทุกชนิดด้วยคำสั่งเดียวกัน",
+        "จุดสำคัญ: เสียบปุ่มใหม่ที่เพิ่งสร้างในไฟล์ทดสอบ แล้วเครื่องต้องใช้ได้ทันที"
       ],
       hasCode: true,
-      jsCode: `// PaymentGateway.test.js
-import { describe, it, expect } from "vitest";
-import { PromptPayPayment, CreditCardPayment, TrueMoneyPayment } from "./PaymentGateway.js";
+      jsCode: `// calculatorButtons.test.js
+import { it, expect } from "vitest";
+import { AddButton, SmartCalculator } from "./calculatorButtons.js";
 
-describe("Polymorphism Payment Test (JS)", () => {
-  it("ทุกช่องทางชำระเงินต้องมีเมธอด processPayment และคืนค่าบูลีน", () => {
-    const gateways = [
-      new PromptPayPayment("0812345678"),
-      new CreditCardPayment("4111-xxxx-1111"),
-      new TrueMoneyPayment("0899999999")
-    ];
-    gateways.forEach((g) => {
-      expect(typeof g.processPayment(100)).toBe("boolean");
-    });
-  });
+class PowerButton { // ปุ่มใหม่ที่เครื่องไม่เคยรู้จัก
+  press(a, b) { return a ** b; }
+  getSymbol() { return "^"; }
+}
+const buttons = [new AddButton(), new PowerButton()];
+
+it("ทุกปุ่มกดแล้วต้องได้ตัวเลข", () => {
+  buttons.forEach((b) => expect(b.press(2, 3)).toBeTypeOf("number"));
+});
+it("เสียบปุ่มใหม่ได้โดยไม่ต้องแก้ SmartCalculator", () => {
+  const calc = new SmartCalculator(buttons);
+  expect(calc.calculate(2, "^", 3)).toBe(8);
 });`,
-      tsCode: `// payment.test.ts
-import { describe, it, expect } from "vitest";
-import { IPaymentGateway, PromptPay, CreditCard } from "./Payment";
+      tsCode: `// calculatorButtons.test.ts
+import { it, expect } from "vitest";
+import {
+  type ICalculatorButton, AddButton, SmartCalculator
+} from "./calculatorButtons";
 
-describe("Polymorphism Test (TypeScript)", () => {
-  it("ทุกช่องทางต้องทำตามสัญญา IPaymentGateway และคืนค่า true เมื่อจ่ายสำเร็จ", () => {
-    const gateways: IPaymentGateway[] = [
-      new PromptPay("081-897-2515"),
-      new CreditCard("4111-xxxx-xxxx-1111")
-    ];
-
-    gateways.forEach((gw: IPaymentGateway) => {
-      const isSuccess: boolean = gw.pay(500);
-      expect(isSuccess).toBe(true);
-    });
-  });
+class PowerButton implements ICalculatorButton {
+  press(a: number, b: number): number { return a ** b; }
+  getSymbol(): string { return "^"; }
+}
+const buttons: ICalculatorButton[] = [new AddButton(), new PowerButton()];
+it("ทุกปุ่มกดแล้วต้องได้ตัวเลข", () => {
+  buttons.forEach((b) => expect(b.press(2, 3)).toBeTypeOf("number"));
+});
+it("เสียบปุ่มใหม่ได้โดยไม่ต้องแก้ SmartCalculator", () => {
+  const calc = new SmartCalculator(buttons);
+  expect(calc.calculate(2, "^", 3)).toBe(8);
 });`
     },
     {
@@ -328,10 +336,10 @@ describe("Polymorphism Test (TypeScript)", () => {
       title: "สรุปบทที่ 7 และกิจกรรมปฏิบัติการใบงานที่ 7",
       bullets: [
         "สรุป: Polymorphism และสัญญาข้อตกลง (Contract / Interface) คือหัวใจของการออกแบบระบบที่ยืดหยุ่นและต่อขยายได้",
-        "ใบงานที่ 7 ในห้องแล็บ (PaymentGateway.js):",
-        "1. สร้างคลาสฐาน `PaymentGateway` และคลาสลูก `PromptPayPayment`, `CreditCardPayment`, `TrueMoneyPayment`",
-        "2. สร้าง `CheckoutManager` ที่รับช่องทางชำระเงินใดก็ได้แบบ Polymorphism",
-        "3. เขียนชุดทดสอบ Vitest (`PaymentGateway.test.js`) ครบ 4 กรณีทดสอบ (และเทียบส่วนเสริม TypeScript Interface)",
+        "ใบงานที่ 7 ในห้องแล็บ (`calculatorButtons.js`):",
+        "1. สร้างปุ่ม `AddButton`, `MultiplyButton`, `DivideButton` ที่มี `press(a, b)` และ `getSymbol()` เหมือนกัน",
+        "2. สร้าง `SmartCalculator` ที่รับปุ่มใดก็ได้แบบ Polymorphism",
+        "3. เขียนชุดทดสอบ Vitest (`calculatorButtons.test.js`) ครบ 4 กรณีทดสอบ (และเทียบส่วนเสริม TypeScript Interface)",
         "สัปดาห์หน้า: บทที่ 8 การจัดการกลุ่มข้อมูล คอลเลกชัน เจเนริกส์ และการจัดการข้อยกเว้น"
       ]
     }

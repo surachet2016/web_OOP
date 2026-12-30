@@ -249,3 +249,8 @@ html.dark :where(.hover\:bg-slate-100:hover:not(.theme-keep):not(.theme-keep *))
 html.dark :where(.hover\:bg-brand-50:hover:not(.theme-keep):not(.theme-keep *)) {
   background-color: rgba(14, 140, 233, 0.22);
 }
+
+/* แสดงสัญลักษณ์ในโค้ดตามที่พิมพ์จริง (===, =>, <|--) ไม่ให้ฟอนต์รวมเป็นรูปอื่น */
+pre, code {
+  font-variant-ligatures: none;
+}

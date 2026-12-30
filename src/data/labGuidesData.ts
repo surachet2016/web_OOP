@@ -33,34 +33,35 @@ export const LAB_GUIDES: Record<number, LabGuideDetails> = {
     labNumber: 1,
     folderName: 'oop-lab-01',
     fileStructure: `oop-lab-01/
-├── package.json       # มี "type": "module" เพื่อให้ใช้ import/export ได้
-├── profile.js         # โค้ดหลัก Modern JavaScript
-├── profile.test.js    # ชุดทดสอบ Vitest (2 กรณีทดสอบ)
-├── README.md          # สรุปงาน + ตาราง AI Disclosure Log ฉบับแรก
-└── (ทางเลือกต่อยอด TS) profile.ts`,
+├── package.json          # มี "type": "module" เพื่อให้ใช้ import/export ได้
+├── myCalculator.js       # เครื่องคิดเลขเครื่องแรก (Modern JavaScript)
+├── myCalculator.test.js  # ชุดทดสอบ Vitest (2 กรณีทดสอบ)
+├── README.md             # สรุปงาน + ตาราง AI Disclosure Log ฉบับแรก
+└── (ทางเลือกต่อยอด TS) myCalculator.ts`,
     setupCommands: [
       { label: '1. ตรวจสอบเวอร์ชัน Node.js (ควรเป็น v24+ LTS)', command: 'node -v' },
       { label: '2. สร้างโฟลเดอร์และเข้าสู่โปรเจกต์', command: 'mkdir oop-lab-01 && cd oop-lab-01' },
       { label: '3. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '4. รันโปรแกรม Modern JavaScript', command: 'node profile.js' },
+      { label: '4. รันโปรแกรม Modern JavaScript', command: 'node myCalculator.js' },
       { label: '5. รันชุดทดสอบอัตโนมัติ (Vitest)', command: 'npx vitest run' },
     ],
     stepTips: [
       'ใน VS Code กดเมนู Terminal → New Terminal แล้วพิมพ์ `node -v` ถ้าขึ้น Error แปลว่ายังไม่ได้ติดตั้ง Node.js ให้โหลดรุ่น LTS จาก nodejs.org แล้วเปิด VS Code ใหม่',
       'รันทีละคำสั่งตามกล่องด้านบนก็ได้ หลังรันเสร็จให้เปิดดูไฟล์ `package.json` จะต้องเห็นบรรทัด `"type": "module"` เพิ่มขึ้นมา',
-      'คลิกไอคอน New File ใน VS Code ตั้งชื่อ `profile.js` (ตัวพิมพ์เล็กทั้งหมด) คัดลอกโค้ดเริ่มต้นจากแท็บ Modern JavaScript ไปวาง แล้วกด Ctrl+S (Mac: Cmd+S)',
-      'หลังรัน `node profile.js` ต้องเห็นชื่อ-รหัสนักศึกษาแสดงบนหน้าจอ ลองแก้เป็นรหัส 8 หลักและชื่อของตัวเองแล้วรันใหม่อีกครั้ง',
-      'สร้างไฟล์ `profile.test.js` คัดลอกชุดทดสอบไปวาง หากเปลี่ยนรหัส/ชื่อใน `profile.js` ให้แก้คำคาดหวังใน `expect(info).toContain(...)` ให้ตรงกันก่อนรัน `npx vitest run`',
+      'คลิกไอคอน New File ใน VS Code ตั้งชื่อ `myCalculator.js` (ตัว C พิมพ์ใหญ่ตัวเดียว) คัดลอกโค้ดเริ่มต้นจากแท็บ Modern JavaScript ไปวาง แล้วกด Ctrl+S (Mac: Cmd+S)',
+      'หลังรัน `node myCalculator.js` ต้องเห็น `10 + 5 = 15` และชื่อเจ้าของเครื่องบนหน้าจอ ลองแก้เป็นรหัส 8 หลักและชื่อของตัวเองแล้วรันใหม่อีกครั้ง',
+      'สร้างไฟล์ `myCalculator.test.js` คัดลอกชุดทดสอบไปวางได้เลย ถึงจะเปลี่ยนรหัสและชื่อเป็นของตัวเองแล้ว ชุดทดสอบก็ยังผ่าน ขอแค่รหัสมี 8 หลัก แล้วรัน `npx vitest run`',
       'สร้าง Repository ว่างบน github.com ก่อน แล้วค่อยรันคำสั่ง Git ตามที่ GitHub แสดง พร้อมเปิดไฟล์ `README.md` วางตาราง AI Disclosure Log ลงด้านล่างสุด',
     ],
-    expectedOutput: `$ node profile.js
-=== ข้อมูลนักศึกษา (Modern JavaScript) ===
-[66010001] สมชาย ใจดี - เทคโนโลยีดิจิทัลเพื่อธุรกิจ (ปี 2)
+    expectedOutput: `$ node myCalculator.js
+=== เครื่องคิดเลขเครื่องแรกของฉัน (Modern JavaScript) ===
+10 + 5 = 15
+[66010001] เครื่องคิดเลขของ สมชาย ใจดี | ผลลัพธ์ล่าสุด: 15
 
 $ npx vitest run
- ✓ profile.test.js (2 tests)
-   ✓ Lab 1: Profile Test > 1. ควรมีรหัสนักศึกษา 8 หลักและชื่อเป็นข้อความ
-   ✓ Lab 1: Profile Test > 2. เมธอด displayInfo() ควรแสดงข้อมูลนักศึกษาครบถ้วน
+ ✓ myCalculator.test.js (2 tests)
+   ✓ Lab 1: My First Calculator Test > 1. ควรมีรหัสนักศึกษา 8 หลักและชื่อเจ้าของเป็นข้อความ
+   ✓ Lab 1: My First Calculator Test > 2. เมธอด add() ควรบวกถูกต้อง และ displayInfo() ควรแสดงผลลัพธ์ล่าสุด
  Test Files  1 passed (1)
       Tests  2 passed (2)`,
     troubleshooting: [
@@ -69,8 +70,8 @@ $ npx vitest run
         solution: 'ลืมตั้งค่า ES Module ให้รัน `npm pkg set type=module` ในโฟลเดอร์ `oop-lab-01` แล้วตรวจสอบว่ามี `"type": "module"` อยู่ใน `package.json`',
       },
       {
-        problem: 'Error [ERR_MODULE_NOT_FOUND]: Cannot find module \'.../profile\'',
-        solution: 'ใน JavaScript ES Module ของ Node.js ต้องใส่ `.js` ท้ายชื่อไฟล์เสมอ เช่น `import { studentProfile } from "./profile.js";`',
+        problem: 'Error [ERR_MODULE_NOT_FOUND]: Cannot find module \'.../myCalculator\'',
+        solution: 'ใน JavaScript ES Module ของ Node.js ต้องใส่ `.js` ท้ายชื่อไฟล์เสมอ เช่น `import { myCalculator } from "./myCalculator.js";`',
       },
       {
         problem: 'node: command not found หรือ npm: command not found',
@@ -92,198 +93,187 @@ $ npx vitest run
       {
         role: 'debug',
         title: 'โหมดช่วยอ่าน Error: ส่งข้อความผิดพลาดให้ AI วิเคราะห์',
-        whenToUse: 'ใช้เมื่อรัน `node profile.js` หรือ `npx vitest run` แล้วขึ้นข้อความสีแดง',
+        whenToUse: 'ใช้เมื่อรัน `node myCalculator.js` หรือ `npx vitest run` แล้วขึ้นข้อความสีแดง',
         promptText: `ฉันรันใบงานที่ 1 (Modern JavaScript + Vitest บน Node.js) แล้วพบ Error นี้:
 --- ข้อความ Error ---
 [วางข้อความ Error ที่คัดลอกจาก Terminal]
 --- โค้ดที่ฉันเขียน ---
 [วางเฉพาะส่วนที่สงสัย]
 ช่วยชี้สาเหตุเป็นภาษาไทยและแนะนำวิธีแก้ทีละขั้น โดยไม่ต้องเขียนทับทั้งโปรเจกต์`,
-        verifyTip: 'แก้โค้ดเองใน VS Code แล้วรัน `node profile.js` และ `npx vitest run` จนขึ้นสีเขียว',
+        verifyTip: 'แก้โค้ดเองใน VS Code แล้วรัน `node myCalculator.js` และ `npx vitest run` จนขึ้นสีเขียว',
       },
       {
         role: 'challenge',
         title: 'โหมดโจทย์ท้าทาย: Modern JavaScript หลัก vs TypeScript ต่อยอด',
         whenToUse: 'ใช้ทำหัวข้อท้าทายประจำใบงานที่ 1 เพื่อบันทึกลง README.md',
         promptText: `ช่วยเปรียบเทียบสั้นๆ เป็นตารางสำหรับนักศึกษามือใหม่ที่เน้น Modern JavaScript เป็นหลัก:
-เหตุใด Node.js ยุคใหม่จึงแนะนำ "type": "module" และถ้าอนาคตฉันอยากต่อยอดเป็น TypeScript (profile.ts) จะช่วยเพิ่มความปลอดภัยตรงจุดไหนบ้าง?`,
+เหตุใด Node.js ยุคใหม่จึงแนะนำ "type": "module" และถ้าอนาคตฉันอยากต่อยอดเป็น TypeScript (myCalculator.ts) จะช่วยเพิ่มความปลอดภัยตรงจุดไหนบ้าง?`,
         verifyTip: 'คัดลอกประเด็นสำคัญที่ตรวจสอบแล้วไปสรุปลงใน AI Disclosure Log ใน `README.md`',
       },
     ],
-    sampleAiLogRow: '| 23/12/69 | Google Gemini (Free) | "อธิบายว่าทำไม Node.js ต้องตั้ง type: module และต่างจาก CommonJS อย่างไร" | อธิบายการใช้ import/export ตามมาตรฐาน ES Module แทน require | ทดสอบรัน `node profile.js` และ `npx vitest run` ใน `oop-lab-01` ผ่านทั้ง 2 เคส |',
+    sampleAiLogRow: '| 23/12/69 | Google Gemini (Free) | "อธิบายว่าทำไม Node.js ต้องตั้ง type: module และต่างจาก CommonJS อย่างไร" | อธิบายการใช้ import/export ตามมาตรฐาน ES Module แทน require | ทดสอบรัน `node myCalculator.js` และ `npx vitest run` ใน `oop-lab-01` ผ่านทั้ง 2 เคส |',
   },
 
   2: {
     labNumber: 2,
     folderName: 'oop-lab-02',
     fileStructure: `oop-lab-02/
-├── package.json              # "type": "module"
-├── orderCalculator.js        # โค้ดหลัก Modern JavaScript
-├── orderCalculator.test.js   # ชุดทดสอบ Vitest (4 กรณีทดสอบ)
-├── README.md                 # บันทึกผลและ AI Disclosure Log
-└── (ทางเลือกต่อยอด TS) orderCalculator.ts`,
+├── package.json             # "type": "module"
+├── safeCalculator.js        # โค้ดหลัก Modern JavaScript
+├── safeCalculator.test.js   # ชุดทดสอบ Vitest (4 กรณีทดสอบ)
+├── README.md                # บันทึกผลและ AI Disclosure Log
+└── (ทางเลือกต่อยอด TS) safeCalculator.ts`,
     setupCommands: [
-      { label: '1. สร้างโฟลเดอร์โปรเจกต์', command: 'mkdir oop-lab-02 && cd oop-lab-02' },
-      { label: '2. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '3. รันทดสอบผลลัพธ์ในคอนโซล', command: 'node orderCalculator.js' },
-      { label: '4. รันชุดทดสอบ Vitest (4 เคส)', command: 'npx vitest run' },
+      { label: "1. สร้างโฟลเดอร์โปรเจกต์", command: "mkdir oop-lab-02 && cd oop-lab-02" },
+      { label: "2. ตั้งค่า ES Module และติดตั้ง Vitest", command: "npm init -y && npm pkg set type=module && npm install -D vitest" },
+      { label: "3. รันทดสอบผลลัพธ์ในคอนโซล", command: "node safeCalculator.js" },
+      { label: "4. รันชุดทดสอบ Vitest (4 เคส)", command: "npx vitest run" },
     ],
     stepTips: [
-      'ตรวจสอบว่าคุณอยู่ในโฟลเดอร์ `oop-lab-02` แล้ว (ดูได้จากข้อความหน้าเคอร์เซอร์ใน Terminal) เพื่อไม่ให้ไฟล์ไปปนกับใบงานที่ 1',
-      'สร้าง `orderCalculator.js` และดูค่าคงที่ `VALID_PAYMENT_TYPES` ซึ่งใช้เช็กช่องทางชำระเงินที่อนุญาตด้วย `.includes()`',
-      'สังเกตการรับพารามิเตอร์แบบ Object (`order`) ใน `calculateOrder(order)` ทำให้ไม่ต้องจำลำดับพารามิเตอร์ และเขียนค่าคืนกลับครบ 5 ฟิลด์',
-      'เงื่อนไข Defensive Validation ต้องอยู่ **บรรทัดบนสุดของฟังก์ชัน** (Guard Clauses) ก่อนเริ่มคำนวณเงิน ถ้าข้อมูลผิดให้ `throw new Error(...)` ทันที',
-      'ทดสอบทั้ง 2 แบบ: รัน `node orderCalculator.js` ดูตัวเลขคำนวณจริง แล้วรัน `npx vitest run` ดูว่าผ่านครบทั้ง 4 เคส',
-      'ทบทวนการเขียน if-else และการโยน Error ด้วยตัวเองโดยไม่เปิดแชท AI เพื่อเตรียมความพร้อมสอบ Quiz 1 สัปดาห์หน้า',
+      "ตรวจสอบว่าคุณอยู่ในโฟลเดอร์ `oop-lab-02` แล้ว (ดูได้จากข้อความหน้าเคอร์เซอร์ใน Terminal) เพื่อไม่ให้ไฟล์ไปปนกับใบงานที่ 1",
+      "สร้าง `safeCalculator.js` และดูค่าคงที่ `VALID_OPERATORS` ซึ่งใช้เช็กเครื่องหมายที่อนุญาตด้วย `.includes()`",
+      "สังเกตการรับพารามิเตอร์แบบ Object (`input`) ทำให้ไม่ต้องจำลำดับ และใช้ `input?.a` กันโปรแกรมพังเมื่อไม่ได้ส่งอะไรมาเลย",
+      "เงื่อนไข Defensive Validation ต้องอยู่ **ก่อนเริ่มคำนวณ** (Guard Clauses) ถ้าข้อมูลผิดให้ `throw new Error(...)` ทันที และใช้ `??` ไม่ใช่ `||` กับ `decimals` เพราะ 0 เป็นค่าที่ใช้ได้",
+      "ทดสอบทั้ง 2 แบบ: รัน `node safeCalculator.js` ดูผลคำนวณจริง แล้วรัน `npx vitest run` ดูว่าผ่านครบทั้ง 4 เคส",
+      "ทบทวนการเขียน if-else และการโยน Error ด้วยตัวเองโดยไม่เปิดแชท AI เพื่อเตรียมความพร้อมสอบ Quiz 1 สัปดาห์หน้า"
     ],
-    expectedOutput: `$ node orderCalculator.js
-=== ผลการคำนวณคำสั่งซื้อ (JS) ===
-{
-  orderId: 'ORD-001',
-  subtotal: 200,
-  discountAmount: 20,
-  vatAmount: 12.6,
-  grandTotal: 192.6
-}
+    expectedOutput: `$ node safeCalculator.js
+=== เครื่องคิดเลขที่ตรวจข้อมูลก่อนคำนวณ (JS) ===
+{ expression: '10 + 5 = 15', result: 15 }
+{ expression: '10 / 3 = 3.33', result: 3.33 }
+{ expression: '10 / 3 = 3.3333', result: 3.3333 }
 
 $ npx vitest run
- ✓ orderCalculator.test.js (4 tests)
-   ✓ Lab 2: Order Calculator > ... (ผ่านครบทั้ง 4 เคส)
+ ✓ safeCalculator.test.js (4 tests)
  Test Files  1 passed (1)
       Tests  4 passed (4)`,
     troubleshooting: [
       {
-        problem: 'ได้ยอดสุทธิเป็น NaN หรือต่อสตริง เช่น "500" + "2"',
-        solution: 'ตรวจชนิดข้อมูลด้วย `typeof order.price !== "number" || !Number.isFinite(order.price)` และตรวจสอบว่าส่งตัวเลขจริงๆ ไม่ใช่ข้อความในเครื่องหมายคำพูด',
+        problem: "ได้คำตอบเป็น \"105\" แทนที่จะเป็น 15",
+        solution: "ค่าที่ส่งมาเป็นข้อความ `\"10\"` ไม่ใช่ตัวเลข ให้ตรวจด้วย `Number.isFinite(a)` ซึ่งจะไม่ยอมรับข้อความ",
       },
       {
-        problem: 'ทศนิยมยาว เช่น 63.00000000000001 ทำให้ Vitest ไม่ตรง',
-        solution: 'ปัดเศษ 2 ตำแหน่งด้วย `Number((value).toFixed(2))` หรือตรวจสอบด้วย `toBeCloseTo()` ตามที่ชุดทดสอบระบุ',
+        problem: "ส่ง decimals: 0 แล้วยังได้ทศนิยม 2 ตำแหน่ง",
+        solution: "ใช้ `||` แทน `??` อยู่ ให้เปลี่ยนเป็น `input?.decimals ?? 2` เพราะ `||` มองว่า 0 เป็นค่าว่าง",
       },
       {
-        problem: 'Vitest ฟ้องว่า Expected function to throw error แต่ไม่ throw',
-        solution: 'เช็กว่าเรียกใช้ `throw new Error(...)` ก่อนบรรทัด `return` และในไฟล์ `.test.js` ต้องครอบด้วย Arrow Function `expect(() => calculateOrder(...)).toThrow()`',
+        problem: "Vitest ฟ้องว่า Expected function to throw error แต่ไม่ throw",
+        solution: "เช็กว่าเรียกใช้ `throw new Error(...)` ก่อนบรรทัด `return` และในไฟล์ `.test.js` ต้องครอบด้วย Arrow Function `expect(() => calculate(...)).toThrow()`",
       },
     ],
     freeAiPrompts: [
       {
         role: 'tutor',
-        title: 'โหมดติวเตอร์: เข้าใจ Defensive Validation ใน Modern JS',
-        whenToUse: 'ใช้เมื่อยังไม่มั่นใจวิธีตรวจสอบข้อมูลก่อนคำนวณในฟังก์ชัน JavaScript',
-        promptText: `ฉันกำลังเขียนฟังก์ชัน calculateOrder(order) ด้วย Modern JavaScript
-ช่วยอธิบายแนวคิด Defensive Validation (Guard Clauses) และวิธีใช้ typeof, Number.isFinite, และ Array.includes() ในการดักข้อมูลผิดพลาด โดยยกตัวอย่างสั้นๆ ที่ไม่ใช่เฉลยใบงานของฉัน`,
-        verifyTip: 'ลองใส่ค่า `price: -100` และ `paymentType: "BITCOIN"` ในเครื่องตัวเองแล้วดูว่า Error ขึ้นข้อความชัดเจนหรือไม่',
+        title: "โหมดติวเตอร์: เข้าใจ Defensive Validation ใน Modern JS",
+        whenToUse: "ใช้เมื่อยังไม่มั่นใจวิธีตรวจสอบข้อมูลก่อนคำนวณในฟังก์ชัน JavaScript",
+        promptText: `ฉันกำลังเขียนฟังก์ชันเครื่องคิดเลข calculate(input) ด้วย Modern JavaScript
+ช่วยอธิบายแนวคิด Defensive Validation (Guard Clauses) และวิธีใช้ Number.isFinite, Array.includes() และ ?? ในการดักข้อมูลผิดพลาด โดยยกตัวอย่างสั้นๆ ที่ไม่ใช่เฉลยใบงานของฉัน`,
+        verifyTip: "ลองใส่ค่า `a: \"10\"` และ `operator: \"บวก\"` ในเครื่องตัวเองแล้วดูว่า Error ขึ้นข้อความชัดเจนหรือไม่",
       },
       {
         role: 'debug',
-        title: 'โหมดช่วยอ่าน Error: วิเคราะห์บั๊กสูตรคำนวณหรือ Validation',
-        whenToUse: 'ใช้เมื่อ Test ข้อใดข้อหนึ่งขึ้น Failed หรือตัวเลขยอดสุทธิไม่ตรง',
-        promptText: `ฟังก์ชัน calculateOrder ในไฟล์ orderCalculator.js (Modern JavaScript) รัน Vitest ไม่ผ่าน:
+        title: "โหมดช่วยอ่าน Error: วิเคราะห์บั๊กการคำนวณหรือ Validation",
+        whenToUse: "ใช้เมื่อ Test ข้อใดข้อหนึ่งขึ้น Failed หรือคำตอบไม่ตรง",
+        promptText: `ฟังก์ชัน calculate ในไฟล์ safeCalculator.js (Modern JavaScript) รัน Vitest ไม่ผ่าน:
 --- ข้อความ Error / Test ที่ไม่ผ่าน ---
 [วางผลลัพธ์จาก Terminal]
 --- ฟังก์ชันของฉัน ---
-[วางเฉพาะฟังก์ชัน calculateOrder]
-ช่วยอธิบายว่าเงื่อนไขหรือลำดับการคำนวณจุดไหนผิด และควรแก้อย่างไร (ห้ามเพิ่ม TypeScript)`,
-        verifyTip: 'หลังแก้สูตรหรือเงื่อนไข ให้รัน `npx vitest run` ตรวจซ้ำทั้ง 4 เคส',
+[วางเฉพาะฟังก์ชัน calculate]
+ช่วยอธิบายว่าเงื่อนไขหรือลำดับการตรวจจุดไหนผิด และควรแก้อย่างไร (ห้ามเพิ่ม TypeScript)`,
+        verifyTip: "หลังแก้เงื่อนไข ให้รัน `npx vitest run` ตรวจซ้ำทั้ง 4 เคส",
       },
       {
         role: 'challenge',
-        title: 'โหมดโจทย์ท้าทาย: คิด Edge Cases สำหรับ Vitest',
-        whenToUse: 'ใช้ทำโจทย์ท้าทายใบงานที่ 2 เพื่อฝึกออกแบบเคสทดสอบขอบเขต',
-        promptText: `นี่คือฟังก์ชันคำนวณราคาสินค้า Modern JavaScript ของฉัน:
-[วางโค้ด calculateOrder]
-ช่วยเสนอ Edge Cases เพิ่มอีก 4 เคสที่คนมักลืมทดสอบ (เช่น discountPercent = 100, discountPercent = 0, ส่ง null/undefined, หรือราคาเป็นทศนิยม) พร้อมอธิบายว่าแต่ละเคสควรคืนค่าหรือโยน Error`,
-        verifyTip: 'เลือกอย่างน้อย 2 เคสที่ AI เสนอมาเขียนเพิ่มใน `orderCalculator.test.js` และรันทดสอบจริง',
+        title: "โหมดโจทย์ท้าทาย: คิด Edge Cases สำหรับ Vitest",
+        whenToUse: "ใช้ทำโจทย์ท้าทายใบงานที่ 2 เพื่อฝึกออกแบบเคสทดสอบขอบเขต",
+        promptText: `นี่คือฟังก์ชันเครื่องคิดเลข Modern JavaScript ของฉัน:
+[วางโค้ด calculate]
+ช่วยเสนอ Edge Cases เพิ่มอีก 4 เคสที่คนมักลืมทดสอบ (เช่น ตัวเลขติดลบ, 0.1 + 0.2, decimals = 10, หรือส่ง null) พร้อมอธิบายว่าแต่ละเคสควรคืนค่าหรือโยน Error`,
+        verifyTip: "เลือกอย่างน้อย 2 เคสที่ AI เสนอมาเขียนเพิ่มใน `safeCalculator.test.js` และรันทดสอบจริง",
       },
     ],
-    sampleAiLogRow: '| 23/12/69 | ChatGPT (Free) | "ช่วยเสนอ Edge Cases สำหรับทดสอบ calculateOrder ใน Modern JavaScript" | แนะนำทดสอบ discountPercent = 100, 0 และกรณี order เป็น null | เพิ่มเงื่อนไขเช็ก `!order` และเขียน Test เพิ่ม 2 ข้อใน `orderCalculator.test.js` รันผ่านทั้งหมด |',
+    sampleAiLogRow: "| 23/12/69 | ChatGPT (Free) | \"ช่วยเสนอ Edge Cases สำหรับทดสอบฟังก์ชันเครื่องคิดเลข calculate ใน Modern JavaScript\" | แนะนำทดสอบตัวเลขติดลบ, 0.1 + 0.2 และกรณีส่ง null | เขียน Test เพิ่ม 2 ข้อใน `safeCalculator.test.js` รันผ่านทั้งหมด |",
   },
-
   3: {
     labNumber: 3,
     folderName: 'oop-lab-03',
     fileStructure: `oop-lab-03/
-├── package.json            # "type": "module"
-├── salesAnalytics.js       # โค้ดหลัก Modern JavaScript + TODO 1-2
-├── salesAnalytics.test.js  # ชุดทดสอบ Vitest (5 กรณีทดสอบ)
-├── README.md               # สรุปผล + AI Disclosure Log
-└── (ทางเลือกต่อยอด TS) salesAnalytics.ts`,
+├── package.json              # "type": "module"
+├── historyAnalytics.js       # โค้ดหลัก Modern JavaScript + TODO 1-2
+├── historyAnalytics.test.js  # ชุดทดสอบ Vitest (5 กรณีทดสอบ)
+├── README.md                 # สรุปผล + AI Disclosure Log
+└── (ทางเลือกต่อยอด TS) historyAnalytics.ts`,
     setupCommands: [
-      { label: '1. สร้างโฟลเดอร์โปรเจกต์', command: 'mkdir oop-lab-03 && cd oop-lab-03' },
-      { label: '2. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '3. รันดูรายงานยอดขายบน Terminal', command: 'node salesAnalytics.js' },
-      { label: '4. รันชุดทดสอบ Vitest (5 เคส)', command: 'npx vitest run' },
+      { label: "1. สร้างโฟลเดอร์โปรเจกต์", command: "mkdir oop-lab-03 && cd oop-lab-03" },
+      { label: "2. ตั้งค่า ES Module และติดตั้ง Vitest", command: "npm init -y && npm pkg set type=module && npm install -D vitest" },
+      { label: "3. รันดูประวัติที่วิเคราะห์แล้วบน Terminal", command: "node historyAnalytics.js" },
+      { label: "4. รันชุดทดสอบ Vitest (5 เคส)", command: "npx vitest run" },
     ],
     stepTips: [
-      'ตรวจสอบว่า `package.json` มี `"type": "module"` และติดตั้ง `vitest` ครบก่อนเริ่มสร้างไฟล์โค้ด',
-      'ดูโครงสร้างข้อมูล `salesData` ทั้ง 8 รายการให้ดีว่ามีชื่อฟิลด์ `price` และ `quantity` (ยอดขายต่อรายการคือ `item.price * item.quantity`)',
-      'อ่านฟังก์ชันตัวอย่าง `getHighValueITSales` จะเห็นว่า `.filter()` สร้าง **อาร์เรย์ใหม่** โดยไม่แก้ไข `salesData` ต้นฉบับ (Immutability)',
-      'ใน `// TODO 1` ของ `formatSalesReport(sales)` ใช้ `sales.map(item => ...)` กับ Template Literal `` `${item.name} (${item.quantity} ชิ้น): ${item.price * item.quantity} บาท` ``',
-      'ใน `// TODO 2` ของ `calculateTotalWithVat(sales, vatRate = 0.07)` ใช้ `sales.reduce((sum, item) => sum + item.price * item.quantity, 0)` แล้วค่อยคำนวณ `vat` และ `grandTotal` พร้อมปัดทศนิยมด้วย `Number((...).toFixed(2))`',
-      'รัน `node salesAnalytics.js` ตรวจตัวเลข: รายการ IT เกิน 1,000 บาทมี 3 รายการ (จอมอนิเตอร์ 9,000 + เมาส์ไร้สาย 1,300 + คีย์บอร์ดเกมมิ่ง 1,700 = **12,000 บาท**, VAT 7% = **840 บาท**, สุทธิ = **12,840 บาท**)',
-      'สร้าง `salesAnalytics.test.js` รัน `npx vitest run` ให้ผ่านครบ 5 เคส โดยเฉพาะเคสเช็กว่า `salesData.length` ยังเท่ากับ 8 เท่าเดิม (ไม่ถูกแก้ระหว่างทาง)',
+      "ตรวจสอบว่า `package.json` มี `\"type\": \"module\"` และติดตั้ง `vitest` ครบก่อนเริ่มสร้างไฟล์โค้ด",
+      "ดูโครงสร้างข้อมูล `historyData` ทั้ง 8 รายการ แต่ละรายการคือโจทย์ 1 ข้อที่เคยกด: `a`, `operator`, `b` และ `result`",
+      "อ่านฟังก์ชันตัวอย่าง `getLargeSums` จะเห็นว่า `.filter()` สร้าง **อาร์เรย์ใหม่** โดยไม่แก้ไข `historyData` ต้นฉบับ (Immutability)",
+      "ใน `// TODO 1` ของ `formatHistory(history)` ใช้ `history.map(item => ...)` กับ Template Literal ต่อ `item.a`, `item.operator`, `item.b` และ `item.result` เข้าด้วยกัน",
+      "ใน `// TODO 2` ของ `summarizeResults(history)` ใช้ `history.reduce((sum, item) => sum + item.result, 0)` แล้วหารด้วยจำนวนรายการ อย่าลืมกรณีไม่มีรายการเลย เพราะ 0 / 0 จะได้ `NaN`",
+      "รัน `node historyAnalytics.js` ตรวจตัวเลข: การบวกที่เกิน 100 มี 2 รายการ (200 และ 300) ผลรวม = **500** ค่าเฉลี่ย = **250** ส่วน `60 + 40 = 100` ไม่ติดมา เพราะเงื่อนไขคือ 'มากกว่า' ไม่ใช่ 'มากกว่าหรือเท่ากับ'",
+      "สร้าง `historyAnalytics.test.js` รัน `npx vitest run` ให้ผ่านครบ 5 เคส โดยเฉพาะเคสที่ 5 ซึ่งเช็กว่าข้อมูลต้นฉบับไม่ถูกแก้ระหว่างทาง"
     ],
-    expectedOutput: `$ node salesAnalytics.js
-=== รายงานสินค้า IT ยอดขายเกิน 1,000 บาท ===
-[
-  'จอมอนิเตอร์ 27 นิ้ว (2 ชิ้น): 9000 บาท',
-  'เมาส์ไร้สาย (2 ชิ้น): 1300 บาท',
-  'คีย์บอร์ดเกมมิ่ง (1 ชิ้น): 1700 บาท'
-]
-=== สรุปยอดขายรวม VAT 7% ===
-{ subtotal: 12000, vat: 840, grandTotal: 12840 }
+    expectedOutput: `$ node historyAnalytics.js
+=== การบวกที่ได้ผลลัพธ์มากกว่า 100 ===
+[ '120 + 80 = 200', '250 + 50 = 300' ]
+=== สรุปผล ===
+{ count: 2, total: 500, average: 250 }
 
 $ npx vitest run
- ✓ salesAnalytics.test.js (5 tests)
+ ✓ historyAnalytics.test.js (5 tests)
  Test Files  1 passed (1)
       Tests  5 passed (5)`,
     troubleshooting: [
       {
-        problem: 'ได้ยอดรวมก่อน VAT ไม่เท่ากับ 12000 (เช่น ได้ 6850)',
-        solution: 'มักเกิดจากการลืมคูณ `item.quantity`! ต้องคำนวณเป็น `item.price * item.quantity` ทั้งใน `.filter()`, `.map()`, และ `.reduce()`',
+        problem: "ได้ผลรวม 600 แทนที่จะเป็น 500",
+        solution: "เงื่อนไขใช้ `>=` แทน `>` ทำให้รายการ `60 + 40 = 100` ติดมาด้วย",
       },
       {
-        problem: 'reduce() คืนค่า [object Object]650 หรือ NaN',
-        solution: 'ลืมใส่ค่าเริ่มต้น `0` ตัวที่สองของ `.reduce((sum, item) => ..., 0)` ทำให้รอบแรก `sum` กลายเป็น Object แทนตัวเลข',
+        problem: "reduce() คืนค่า [object Object]300 หรือ NaN",
+        solution: "ลืมใส่ค่าเริ่มต้น `0` ตัวที่สองของ `.reduce((sum, item) => ..., 0)` ทำให้รอบแรก `sum` กลายเป็น Object แทนตัวเลข",
       },
       {
-        problem: 'ข้อความใน formatSalesReport() ไม่ตรงกับ Test',
-        solution: 'ตรวจช่องว่าง เครื่องหมายวงเล็บ และโคลอนให้ตรงทุกตัวอักษร: `ชื่อสินค้า (จำนวน ชิ้น): ยอดรวม บาท`',
+        problem: "เคสที่ 4 ได้ average เป็น NaN",
+        solution: "อาร์เรย์ว่างทำให้คำนวณ 0 / 0 ให้เช็ก `count === 0 ? 0 : ...` ก่อนหาร",
       },
     ],
     freeAiPrompts: [
       {
         role: 'tutor',
-        title: 'โหมดติวเตอร์: เข้าใจ filter / map / reduce และ Immutability',
-        whenToUse: 'ใช้เมื่อสับสนว่าเมื่อไรควรใช้ `.filter()`, `.map()`, หรือ `.reduce()`',
-        promptText: `ช่วยอธิบายความแตกต่างระหว่าง .filter(), .map(), และ .reduce() ใน Modern JavaScript แบบเห็นภาพสั้นๆ ด้วยตัวอย่างตะกร้าผลไม้ (ไม่ใช้โจทย์ salesData ของใบงานฉัน) และอธิบายว่าทำไมวิธีนี้จึงปลอดภัยเรื่อง Immutability มากกว่าการใช้ .push() แก้ไข Array เดิม`,
-        verifyTip: 'ลองอธิบายให้เพื่อนฟังว่า input → output ของแต่ละเมธอดเป็น Array หรือค่าเดียว',
+        title: "โหมดติวเตอร์: เข้าใจ filter / map / reduce และ Immutability",
+        whenToUse: "ใช้เมื่อสับสนว่าเมื่อไรควรใช้ `.filter()`, `.map()`, หรือ `.reduce()`",
+        promptText: "ช่วยอธิบายความแตกต่างระหว่าง .filter(), .map(), และ .reduce() ใน Modern JavaScript แบบเห็นภาพสั้นๆ ด้วยตัวอย่างตะกร้าผลไม้ (ไม่ใช้โจทย์ historyData ของใบงานฉัน) และอธิบายว่าทำไมวิธีนี้จึงปลอดภัยเรื่อง Immutability มากกว่าการใช้ .push() แก้ไข Array เดิม",
+        verifyTip: "ลองอธิบายให้เพื่อนฟังว่า input → output ของแต่ละเมธอดเป็น Array หรือค่าเดียว",
       },
       {
         role: 'debug',
-        title: 'โหมดช่วยอ่าน Error: ตรวจ TODO 1 หรือ TODO 2',
-        whenToUse: 'ใช้เมื่อผลลัพธ์ `formatSalesReport` หรือ `calculateTotalWithVat` ไม่ตรงกับที่คาดไว้',
-        promptText: `ฉันทำ TODO ใน salesAnalytics.js (Modern JavaScript) แล้วผลลัพธ์ไม่ตรง:
+        title: "โหมดช่วยอ่าน Error: ตรวจ TODO 1 หรือ TODO 2",
+        whenToUse: "ใช้เมื่อผลลัพธ์ `formatHistory` หรือ `summarizeResults` ไม่ตรงกับที่คาดไว้",
+        promptText: `ฉันทำ TODO ใน historyAnalytics.js (Modern JavaScript) แล้วผลลัพธ์ไม่ตรง:
 --- ผลลัพธ์ที่ได้ / Error ---
 [วางข้อความจาก Terminal]
 --- โค้ดเฉพาะฟังก์ชันที่ติดปัญหา ---
 [วางโค้ด]
-ช่วยชี้จุดผิดให้ฉันแก้ไขเอง (เช่น ลืม quantity, ลืมค่าเริ่มต้น 0 ใน reduce, หรือ format ข้อความผิด)`,
-        verifyTip: 'แก้ไขแล้วรัน `node salesAnalytics.js` ตรวจว่ายอดรวมคือ 12000 / 840 / 12840',
+ช่วยชี้จุดผิดให้ฉันแก้ไขเอง (เช่น ลืมค่าเริ่มต้น 0 ใน reduce, ลืมกรณีอาร์เรย์ว่าง, หรือ format ข้อความผิด)`,
+        verifyTip: "แก้ไขแล้วรัน `node historyAnalytics.js` ตรวจว่าผลรวมคือ 500 และค่าเฉลี่ยคือ 250",
       },
       {
         role: 'challenge',
-        title: 'โหมดโจทย์ท้าทาย: เปรียบเทียบ for-loop กับ Higher-Order Functions',
-        whenToUse: 'ใช้ทำโจทย์ท้าทายใบงานที่ 3 หลังทำ Test ผ่านครบแล้ว',
-        promptText: `ฉันเขียนโค้ดคำนวณยอดขายใน Modern JavaScript ด้วย for-loop แบบดั้งเดิมดังนี้:
+        title: "โหมดโจทย์ท้าทาย: เปรียบเทียบ for-loop กับ Higher-Order Functions",
+        whenToUse: "ใช้ทำโจทย์ท้าทายใบงานที่ 3 หลังทำ Test ผ่านครบแล้ว",
+        promptText: `ฉันเขียนโค้ดวิเคราะห์ประวัติเครื่องคิดเลขใน Modern JavaScript ด้วย for-loop แบบดั้งเดิมดังนี้:
 [วางโค้ด for-loop ของฉัน]
 ช่วยแปลงเป็นแนวทาง .filter().map().reduce() แล้วทำตารางเปรียบเทียบเรื่อง Immutability, ความสั้นกระชับ และความอ่านง่าย`,
-        verifyTip: 'นำผลการเปรียบเทียบและตรวจสอบว่าทั้งสองแบบให้ผลลัพธ์ 12,840 เท่ากัน บันทึกใน AI Disclosure Log',
+        verifyTip: "ตรวจสอบว่าทั้งสองแบบให้ผลรวม 500 เท่ากัน แล้วบันทึกใน AI Disclosure Log",
       },
     ],
-    sampleAiLogRow: '| 23/12/69 | Google Gemini (Free) | "ช่วยอธิบายสาเหตุที่ reduce คืนค่า [object Object] ใน Modern JavaScript" | ชี้ว่าลืมใส่ค่าเริ่มต้น 0 เป็นอาร์กิวเมนต์ตัวที่ 2 ของ reduce | แก้ไข `calculateTotalWithVat` ใน `salesAnalytics.js` และรัน `npx vitest run` ผ่านครบ 5 เคส |',
+    sampleAiLogRow: "| 23/12/69 | Google Gemini (Free) | \"ช่วยอธิบายสาเหตุที่ reduce คืนค่า [object Object] ใน Modern JavaScript\" | ชี้ว่าลืมใส่ค่าเริ่มต้น 0 เป็นอาร์กิวเมนต์ตัวที่ 2 ของ reduce | แก้ไข `summarizeResults` ใน `historyAnalytics.js` และรัน `npx vitest run` ผ่านครบ 5 เคส |",
   },
-
   4: {
     labNumber: 4,
     folderName: 'oop-lab-04',
@@ -555,90 +545,81 @@ $ npx vitest run
     labNumber: 7,
     folderName: 'oop-lab-07',
     fileStructure: `oop-lab-07/
-├── package.json              # "type": "module"
-├── PaymentGateway.js         # 3 Gateways + CheckoutManager (Polymorphism)
-├── PaymentGateway.test.js    # ชุดทดสอบ Vitest (4 กรณีทดสอบ)
-├── README.md                 # สรุปผล + AI Disclosure Log
-└── (ทางเลือกต่อยอด TS) PaymentGateway.ts`,
+├── package.json                # "type": "module"
+├── calculatorButtons.js        # ปุ่ม 3 ชนิด + SmartCalculator (Polymorphism)
+├── calculatorButtons.test.js   # ชุดทดสอบ Vitest (4 กรณีทดสอบ)
+├── README.md                   # สรุปผล + AI Disclosure Log
+└── (ทางเลือกต่อยอด TS) calculatorButtons.ts`,
     setupCommands: [
-      { label: '1. สร้างโฟลเดอร์โปรเจกต์', command: 'mkdir oop-lab-07 && cd oop-lab-07' },
-      { label: '2. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '3. รันทดสอบชำระเงินทั้ง 3 ช่องทาง', command: 'node PaymentGateway.js' },
-      { label: '4. รันชุดทดสอบ Vitest (4 เคส)', command: 'npx vitest run' },
+      { label: "1. สร้างโฟลเดอร์โปรเจกต์", command: "mkdir oop-lab-07 && cd oop-lab-07" },
+      { label: "2. ตั้งค่า ES Module และติดตั้ง Vitest", command: "npm init -y && npm pkg set type=module && npm install -D vitest" },
+      { label: "3. รันทดสอบปุ่มทั้ง 3 ชนิด", command: "node calculatorButtons.js" },
+      { label: "4. รันชุดทดสอบ Vitest (4 เคส)", command: "npx vitest run" },
     ],
     stepTips: [
-      'ตรวจสอบว่าอยู่ในโฟลเดอร์ `oop-lab-07` และมี `"type": "module"` พร้อม `vitest` ครบถ้วนก่อนสร้างไฟล์',
-      'สังเกตแนวคิดหลักของ JavaScript: **Duck Typing** — คลาสทั้ง 3 ไม่ต้อง `implements` แต่ต้องมีชื่อเมธอดและพารามิเตอร์เหมือนกันคือ `pay(amount)` และ `getReceipt()`',
-      'เช็กชื่อคลาสทั้ง 3 ให้ตรงทุกตัวอักษร: `PromptPayPayment`, `CreditCardPayment`, และ `TrueMoneyPayment` โดยถ้า `amount <= 0` ให้ `pay(amount)` คืนค่า `false`',
-      'ใน `CheckoutManager` รับออบเจกต์ `gateway` ผ่าน `constructor(gateway)` และเรียก `this.gateway.pay(totalAmount)` กับ `this.gateway.getReceipt()` โดยห้ามเขียน `if (type === "PROMPTPAY")`',
-      'ลองรัน `node PaymentGateway.js` เพื่อดูว่าวนลูปชำระเงินครบทั้ง 3 ช่องทางได้ด้วยโค้ดเรียกชุดเดียว แล้วเขียน `PaymentGateway.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส',
-      'สัปดาห์ที่ 12 ทบทวน Inheritance, Method Overriding และ Duck Typing / Polymorphism ด้วยตนเองเพื่อเตรียมสอบ Quiz 3 (ห้ามใช้ AI)',
+      "ตรวจสอบว่าอยู่ในโฟลเดอร์ `oop-lab-07` และมี `\"type\": \"module\"` พร้อม `vitest` ครบถ้วนก่อนสร้างไฟล์",
+      "สังเกตแนวคิดหลักของ JavaScript: **Duck Typing** — คลาสปุ่มทั้ง 3 ไม่ต้อง `implements` แต่ต้องมีชื่อเมธอดและพารามิเตอร์เหมือนกันคือ `press(a, b)` และ `getSymbol()`",
+      "เช็กชื่อคลาสให้ตรงทุกตัวอักษร: `AddButton`, `MultiplyButton` และ `DivideButton` โดย `DivideButton` ต้องดัก `b === 0` ก่อนหาร",
+      "ใน `SmartCalculator` ใช้ `.find()` หาปุ่มที่ `getSymbol()` ตรงกับเครื่องหมาย แล้วสั่ง `button.press(a, b)` ห้ามเขียน `if (symbol === \"+\")` เพราะจะต้องกลับมาแก้ทุกครั้งที่มีปุ่มใหม่",
+      "ลองรัน `node calculatorButtons.js` เพื่อดูว่าโค้ดเรียกชุดเดียวใช้ได้กับทุกปุ่ม แล้วเขียน `calculatorButtons.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส",
+      "ลองสร้างปุ่มของตัวเอง เช่น `SubtractButton` แล้วใส่เพิ่มใน `new SmartCalculator([...])` ถ้าใช้ได้โดยไม่ต้องแก้ตัวเครื่อง แปลว่าเข้าใจ Polymorphism แล้ว",
+      "สัปดาห์ที่ 12 ทบทวน Inheritance, Method Overriding และ Duck Typing / Polymorphism ด้วยตนเองเพื่อเตรียมสอบ Quiz 3 (ห้ามใช้ AI)"
     ],
-    expectedOutput: `$ node PaymentGateway.js
-=== ทดสอบชำระเงินแบบ Polymorphism (JS) ===
-{
-  success: true,
-  receipt: 'สลิป PromptPay เบอร์ 081-897-2515 โอนสำเร็จ'
-}
-{
-  success: true,
-  receipt: 'ใบเสร็จบัตรเครดิตเลขที่ลงท้าย 4444 อนุมัติแล้ว'
-}
-{
-  success: true,
-  receipt: 'สลิป TrueMoney Wallet (TMN-9988) ชำระสำเร็จ'
-}
+    expectedOutput: `$ node calculatorButtons.js
+=== ทดสอบปุ่มแบบ Polymorphism (JS) ===
+20 + 4 = 24
+20 * 4 = 80
+20 / 4 = 5
 
 $ npx vitest run
- ✓ PaymentGateway.test.js (4 tests)
+ ✓ calculatorButtons.test.js (4 tests)
  Test Files  1 passed (1)
       Tests  4 passed (4)`,
     troubleshooting: [
       {
-        problem: 'TypeError: this.gateway.pay is not a function',
-        solution: 'คลาสที่ส่งเข้า `CheckoutManager` สะกดชื่อเมธอดผิด (เช่น `processPayment` แทน `pay`) หรือส่งค่า `undefined` เข้าไปใน `new CheckoutManager(...)`',
+        problem: "TypeError: button.press is not a function",
+        solution: "คลาสปุ่มสะกดชื่อเมธอดผิด (เช่น `click` แทน `press`) หรือลืมตรวจสัญญาของปุ่มใน constructor ของ `SmartCalculator`",
       },
       {
-        problem: 'TrueMoneyPayment ไม่ผ่านเพราะข้อความใบเสร็จไม่ตรง',
-        solution: 'ตรวจสอบว่า `getReceipt()` คืนข้อความที่มีคำว่าช่องทางชำระเงินชัดเจนตามที่ Test ตรวจสอบด้วย `.toContain(...)`',
+        problem: "Error: ปุ่มต้องมีเมธอด press() และ getSymbol()",
+        solution: "ส่งชื่อคลาสแทนออบเจกต์ เช่น `[AddButton]` ต้องสร้างด้วย `new` ก่อน: `[new AddButton()]`",
       },
       {
-        problem: 'ลืม export คลาสใดคลาสหนึ่งใน PaymentGateway.js',
-        solution: 'ต้องใส่ `export` หน้าคลาสทั้ง 4 ได้แก่ `PromptPayPayment`, `CreditCardPayment`, `TrueMoneyPayment`, และ `CheckoutManager`',
+        problem: "ลืม export คลาสใดคลาสหนึ่งใน calculatorButtons.js",
+        solution: "ต้องใส่ `export` หน้าคลาสทั้ง 4 ได้แก่ `AddButton`, `MultiplyButton`, `DivideButton`, และ `SmartCalculator`",
       },
     ],
     freeAiPrompts: [
       {
         role: 'tutor',
-        title: 'โหมดติวเตอร์: เข้าใจ Polymorphism และ Duck Typing ใน JS',
-        whenToUse: 'ใช้เมื่อสงสัยว่าใน JavaScript ไม่มีคำว่า `interface` แล้วเราทำ Polymorphism ได้อย่างไร',
-        promptText: `ช่วยอธิบายให้นักศึกษามือใหม่เข้าใจ Polymorphism และ Duck Typing ใน Modern JavaScript โดยยกตัวอย่างการเปลี่ยนช่องทางส่งข้อความ (เช่น Email/SMS) และอธิบายข้อดีที่คลาสผู้เรียกไม่ต้องเขียน if-else แยกประเภท`,
-        verifyTip: 'สังเกตใน `CheckoutManager` ว่าเราสามารถเพิ่ม `BitcoinPayment` ได้ในอนาคตโดยไม่ต้องแก้โค้ด `CheckoutManager` เลย',
+        title: "โหมดติวเตอร์: เข้าใจ Polymorphism และ Duck Typing ใน JS",
+        whenToUse: "ใช้เมื่อสงสัยว่าใน JavaScript ไม่มีคำว่า `interface` แล้วเราทำ Polymorphism ได้อย่างไร",
+        promptText: "ช่วยอธิบายให้นักศึกษามือใหม่เข้าใจ Polymorphism และ Duck Typing ใน Modern JavaScript โดยยกตัวอย่างการเปลี่ยนช่องทางส่งข้อความ (เช่น Email/SMS) และอธิบายข้อดีที่คลาสผู้เรียกไม่ต้องเขียน if-else แยกประเภท",
+        verifyTip: "เทียบกับใบงาน: `SmartCalculator` คือผู้เรียก ส่วนปุ่มแต่ละชนิดคือช่องทางที่เปลี่ยนได้",
       },
       {
         role: 'debug',
-        title: 'โหมดช่วยอ่าน Error: วิเคราะห์บั๊ก CheckoutManager หรือ Gateway',
-        whenToUse: 'ใช้เมื่อเจอ `is not a function` หรือ Test ชำระเงินช่องทางใดช่องทางหนึ่งไม่ผ่าน',
-        promptText: `ฉันรัน PaymentGateway.test.js (Modern JavaScript) แล้วเจอ Error นี้:
+        title: "โหมดช่วยอ่าน Error: วิเคราะห์บั๊ก SmartCalculator หรือปุ่ม",
+        whenToUse: "ใช้เมื่อเจอ `is not a function` หรือ Test ของปุ่มใดปุ่มหนึ่งไม่ผ่าน",
+        promptText: `ฉันรัน calculatorButtons.test.js (Modern JavaScript) แล้วเจอ Error นี้:
 --- Error จาก Vitest ---
 [วางข้อความจาก Terminal]
---- โค้ด CheckoutManager และ Gateway ที่มีปัญหา ---
+--- โค้ด SmartCalculator และปุ่มที่มีปัญหา ---
 [วางเฉพาะส่วนที่เกี่ยวข้อง]
 ช่วยชี้จุดผิดให้ฉันแก้ไขเอง (ไม่ต้องแปลงเป็น TypeScript)`,
-        verifyTip: 'แก้ชื่อเมธอดหรือเงื่อนไขคืนค่า `false` แล้วรัน `npx vitest run` ตรวจทั้ง 4 เคส',
+        verifyTip: "แก้ชื่อเมธอดหรือเครื่องหมายแล้วรัน `npx vitest run` ตรวจทั้ง 4 เคส",
       },
       {
         role: 'challenge',
-        title: 'โหมดโจทย์ท้าทาย: เทียบ Duck Typing (JS) กับ Interface (TS)',
-        whenToUse: 'ใช้ทำโจทย์ท้าทายใบงานที่ 7 เพื่อบันทึกความเข้าใจลง README.md',
-        promptText: `ในกรณีระบบ Payment Gateway ที่มี PromptPay, CreditCard และ TrueMoney:
+        title: "โหมดโจทย์ท้าทาย: เทียบ Duck Typing (JS) กับ Interface (TS)",
+        whenToUse: "ใช้ทำโจทย์ท้าทายใบงานที่ 7 เพื่อบันทึกความเข้าใจลง README.md",
+        promptText: `ในกรณีเครื่องคิดเลขที่มีปุ่มบวก คูณ และหาร เป็นคนละคลาส:
 Duck Typing ใน Modern JavaScript แตกต่างจากการบังคับสัญญาด้วย Interface ใน TypeScript อย่างไร ทั้งด้านความยืดหยุ่นและความปลอดภัยก่อนรันโปรแกรม?`,
-        verifyTip: 'สรุปข้อดี-ข้อเสียอย่างน้อย 2 ข้อและบันทึกลงตาราง AI Disclosure Log',
+        verifyTip: "สรุปข้อดี-ข้อเสียอย่างน้อย 2 ข้อและบันทึกลงตาราง AI Disclosure Log",
       },
     ],
-    sampleAiLogRow: '| 23/12/69 | Microsoft Copilot (Free) | "Duck Typing ใน JavaScript ต่างจาก Interface ใน TypeScript อย่างไรกรณี Payment Gateway" | อธิบายว่า JS ตรวจเมธอดตอนรัน ส่วน TS ตรวจก่อนรันโปรแกรม | ทดสอบส่ง Gateway ที่ไม่มี `pay()` เข้า `CheckoutManager` ดู Error จริง แล้วรัน Test ผ่านครบ 4 เคส |',
+    sampleAiLogRow: "| 23/12/69 | Microsoft Copilot (Free) | \"Duck Typing ใน JavaScript ต่างจาก Interface ใน TypeScript อย่างไรกรณีปุ่มเครื่องคิดเลข\" | อธิบายว่า JS ตรวจเมธอดตอนรัน ส่วน TS ตรวจก่อนรันโปรแกรม | ทดสอบส่งปุ่มที่ไม่มี `press()` เข้า `SmartCalculator` ดู Error จริง แล้วรัน Test ผ่านครบ 4 เคส |",
   },
-
   8: {
     labNumber: 8,
     folderName: 'oop-lab-08',
@@ -651,7 +632,7 @@ Duck Typing ใน Modern JavaScript แตกต่างจากการบ�
     setupCommands: [
       { label: '1. สร้างโฟลเดอร์โปรเจกต์', command: 'mkdir oop-lab-08 && cd oop-lab-08' },
       { label: '2. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '3. รันทดสอบคลังข้อมูลและ Custom Errors', command: 'node GenericRepository.js' },
+      { label: '3. รันทดสอบคลังประวัติและ Custom Errors', command: 'node GenericRepository.js' },
       { label: '4. รันชุดทดสอบ Vitest (5 เคส)', command: 'npx vitest run' },
     ],
     stepTips: [
@@ -663,8 +644,8 @@ Duck Typing ใน Modern JavaScript แตกต่างจากการบ�
       'สัปดาห์ที่ 13 นำแนวคิด Repository และ Custom Error นี้ไปใช้จริงในโครงงานกลุ่มเพื่อส่งความก้าวหน้าครั้งที่ 2 บน GitHub',
     ],
     expectedOutput: `$ node GenericRepository.js
-=== สินค้าในคลัง (JS) === [ { id: 'P01', name: 'เมาส์ไร้สาย', price: 450 } ]
-[ItemNotFoundError] ไม่พบข้อมูลรหัส: P999 ในระบบ
+=== ประวัติในคลัง (JS) === [ { id: 'C01', text: '10 + 5 = 15', result: 15 } ]
+[ItemNotFoundError] ไม่พบข้อมูลรหัส: C99 ในระบบ
 
 $ npx vitest run
  ✓ GenericRepository.test.js (5 tests)
@@ -693,7 +674,7 @@ $ npx vitest run
 1. new Map() มีข้อดีอย่างไรเทียบกับ Array เมื่อเก็บข้อมูลที่มี id ไม่ซ้ำกัน
 2. เมธอด .set(), .get(), .has(), .delete(), .values() ใช้งานอย่างไร
 3. ทำไมเราจึงควรสร้าง Custom Error (extends Error) แทนการใช้ throw new Error("พัง")`,
-        verifyTip: 'ลองทดลองเก็บข้อมูลสินค้าใน `Map` ผ่าน Terminal แล้วเรียก `.has()` ดูค่าที่ได้',
+        verifyTip: 'ลองเก็บประวัติเครื่องคิดเลขใน `Map` ผ่าน Terminal แล้วเรียก `.has()` ดูค่าที่ได้',
       },
       {
         role: 'debug',
@@ -723,89 +704,94 @@ $ npx vitest run
     labNumber: 9,
     folderName: 'oop-lab-09',
     fileStructure: `oop-lab-09/
-├── package.json       # "type": "module"
-├── posService.js      # Service Layer แยก Business Logic ออกจาก UI
-├── posService.test.js # ชุดทดสอบ Vitest (4 กรณีทดสอบ โดยไม่เปิดเว็บ)
-├── index.html         # หน้าเว็บ Mini POS Dashboard
-├── app.js             # เชื่อมปุ่มกด/DOM เข้ากับ PosService
-├── README.md          # สรุปผล + AI Disclosure Log
-└── (ทางเลือกต่อยอด TS) posService.ts`,
+├── package.json               # "type": "module"
+├── calculatorService.js       # Service Layer แยกการคำนวณออกจาก UI
+├── calculatorService.test.js  # ชุดทดสอบ Vitest (4 กรณีทดสอบ โดยไม่เปิดเว็บ)
+├── index.html                 # หน้าเว็บเครื่องคิดเลข
+├── app.js                     # เชื่อมปุ่มกด/DOM เข้ากับ CalculatorService
+├── README.md                  # สรุปผล + AI Disclosure Log
+└── (ทางเลือกต่อยอด TS) calculatorService.ts`,
     setupCommands: [
-      { label: '1. สร้างโฟลเดอร์โปรเจกต์', command: 'mkdir oop-lab-09 && cd oop-lab-09' },
-      { label: '2. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '3. รันทดสอบ Service Layer ผ่าน Terminal', command: 'node posService.js' },
-      { label: '4. รันชุดทดสอบ Vitest (4 เคส)', command: 'npx vitest run' },
-      { label: '5. เปิดหน้าเว็บทดสอบ (ใช้ Vite หรือ Live Server)', command: 'npx vite' },
+      { label: "1. สร้างโฟลเดอร์โปรเจกต์", command: "mkdir oop-lab-09 && cd oop-lab-09" },
+      { label: "2. ตั้งค่า ES Module และติดตั้ง Vitest", command: "npm init -y && npm pkg set type=module && npm install -D vitest" },
+      { label: "3. รันทดสอบ Service Layer ผ่าน Terminal", command: "node calculatorService.js" },
+      { label: "4. รันชุดทดสอบ Vitest (4 เคส)", command: "npx vitest run" },
+      { label: "5. เปิดหน้าเว็บทดสอบ (ใช้ Vite หรือ Live Server)", command: "npx vite" },
     ],
     stepTips: [
-      'สังเกตหลัก Separation of Concerns (SoC): สูตรคำนวณยอดเงินอยู่ใน `posService.js` เท่านั้น ห้ามเอาไปเขียนปนใน Event Listener ของ `app.js`',
-      'ตรวจสอบเมธอดทั้ง 5 ของ `PosService`: `addItem(item)`, `removeItem(id)`, `getCartItems()`, `calculateTotal()`, และ `clearCart()`',
-      'ทดสอบตรรกะของ `posService.js` ใน Terminal ให้ผ่านทั้ง `node posService.js` และ `npx vitest run` (4 เคส) **ก่อน** ลงมือทำหน้าเว็บ',
-      'สร้าง `index.html` และ `app.js` โดยต้องใส่ `type="module"` ในแท็ก `<script type="module" src="./app.js"></script>` เพื่อให้ `import { PosService } from "./posService.js"` ทำงานบนเบราว์เซอร์ได้',
-      'ห้ามดับเบิลคลิกเปิด `index.html` แบบ `file://` เพราะเบราว์เซอร์จะบล็อก ES Module! ให้เปิดผ่านส่วนเสริม Live Server ใน VS Code หรือรัน `npx vite` แล้วคลิกลิงก์ localhost',
+      "สังเกตหลัก Separation of Concerns (SoC): การคำนวณอยู่ใน `calculatorService.js` เท่านั้น ห้ามเอาไปเขียนปนใน Event Listener ของ `app.js`",
+      "ตรวจสอบเมธอดทั้ง 5 ของ `CalculatorService`: `calculate(a, operator, b)`, `getHistory()`, `removeHistory(id)`, `getSummary()`, และ `clearHistory()`",
+      "ทดสอบ `calculatorService.js` ใน Terminal ให้ผ่านทั้ง `node calculatorService.js` และ `npx vitest run` (4 เคส) **ก่อน** ลงมือทำหน้าเว็บ",
+      "สร้าง `index.html` และ `app.js` โดยต้องใส่ `type=\"module\"` ในแท็ก `<script type=\"module\" src=\"./app.js\"></script>` เพื่อให้ `import { CalculatorService } from \"./calculatorService.js\"` ทำงานบนเบราว์เซอร์ได้ ค่าจากช่องกรอกเป็นข้อความเสมอ ต้องแปลงด้วย `Number(input.value)` ก่อนส่งเข้า Service",
+      "ห้ามดับเบิลคลิกเปิด `index.html` แบบ `file://` เพราะเบราว์เซอร์จะบล็อก ES Module! ให้เปิดผ่านส่วนเสริม Live Server ใน VS Code หรือรัน `npx vite` แล้วคลิกลิงก์ localhost ส่วนข้อความเตือนหารด้วย 0 ใช้ `try/catch` จากบทที่ 8 แล้วนำ `err.message` ไปแสดงบนหน้าจอ"
     ],
-    expectedOutput: `$ node posService.js
-=== รายการในตะกร้า (JS) === [ { id: 'P1', name: 'กาแฟเย็น', price: 50, qty: 2 } ]
-=== สรุปยอด (JS) === { subtotal: 100, vat: 7, grandTotal: 107 }
+    expectedOutput: `$ node calculatorService.js
+=== ประวัติการคำนวณ (JS) ===
+10 + 5 = 15
+6 * 7 = 42
+=== สรุป (JS) === { count: 2, total: 57 }
 
 $ npx vitest run
- ✓ posService.test.js (4 tests)
+ ✓ calculatorService.test.js (4 tests)
  Test Files  1 passed (1)
       Tests  4 passed (4)
 
 (เมื่อเปิดผ่าน Live Server หรือ npx vite)
-หน้าเว็บแสดงรายการสินค้า ปุ่มเพิ่ม/ลบ และยอดสุทธิอัปเดตทันทีเมื่อกดปุ่ม`,
+หน้าเว็บแสดงคำตอบและเพิ่มรายการในประวัติทันทีเมื่อกดปุ่มเครื่องหมาย`,
     troubleshooting: [
       {
-        problem: 'CORS policy error เมื่อเปิด index.html บนเบราว์เซอร์',
-        solution: 'เกิดจากการดับเบิลคลิกเปิดไฟล์ `file://` โดยตรง ให้เปิดผ่าน VS Code Live Server หรือรัน `npx vite` เพื่อใช้งานผ่าน `http://localhost`',
+        problem: "CORS policy error เมื่อเปิด index.html บนเบราว์เซอร์",
+        solution: "เกิดจากการดับเบิลคลิกเปิดไฟล์ `file://` โดยตรง ให้เปิดผ่าน VS Code Live Server หรือรัน `npx vite` เพื่อใช้งานผ่าน `http://localhost`",
       },
       {
-        problem: 'Cannot use import statement outside a module (ใน Browser Console)',
-        solution: 'ในไฟล์ `index.html` ต้องเขียน `<script type="module" src="./app.js"></script>` (ลืมใส่ `type="module"`)',
+        problem: "ReferenceError: process is not defined (ใน Browser Console)",
+        solution: "เบราว์เซอร์ไม่มี `process` ของ Node.js ต้องเช็ก `typeof process !== \"undefined\"` ก่อนใช้ `process.env.VITEST` ตามโค้ดเริ่มต้น",
       },
       {
-        problem: 'กดปุ่มแล้วหน้าจอไม่เปลี่ยนหรือเกิด Cannot read properties of null',
-        solution: 'เช็กค่า `id="..."` ใน `index.html` ว่าสะกดตรงกับ `document.getElementById("...")` ใน `app.js` หรือไม่ และเรียกฟังก์ชันวาดรายการใหม่หลัง `addItem`/`removeItem`',
+        problem: "Cannot use import statement outside a module (ใน Browser Console)",
+        solution: "ในไฟล์ `index.html` ต้องเขียน `<script type=\"module\" src=\"./app.js\"></script>` (ลืมใส่ `type=\"module\"`)",
+      },
+      {
+        problem: "กดปุ่มแล้วหน้าจอไม่เปลี่ยนหรือเกิด Cannot read properties of null",
+        solution: "เช็กค่า `id=\"...\"` ใน `index.html` ว่าสะกดตรงกับ `document.getElementById(\"...\")` ใน `app.js` หรือไม่ และเรียกฟังก์ชันวาดประวัติใหม่หลัง `calculate`/`removeHistory`",
       },
     ],
     freeAiPrompts: [
       {
         role: 'tutor',
-        title: 'โหมดติวเตอร์: เข้าใจการแยก Service Layer ออกจาก DOM',
-        whenToUse: 'ใช้ก่อนสร้าง `app.js` เพื่อให้เข้าใจว่าทำไมจึงต้องแยก `posService.js` ออกจากโค้ดหน้าเว็บ',
-        promptText: `ช่วยอธิบายให้นักศึกษามือใหม่ที่ใช้ Modern JavaScript เข้าใจว่าทำไมระบบ Mini POS จึงแยกไฟล์ posService.js (Service Layer) ออกจาก app.js (DOM/UI) และยกตัวอย่างวิธีผูกปุ่ม addEventListener('click', ...) แบบสะอาดที่สุด`,
-        verifyTip: 'สังเกตว่าแม้ยังไม่มีหน้าเว็บ `index.html` เราก็ยังทดสอบคำนวณเงินด้วย Vitest ได้ครบ 100%',
+        title: "โหมดติวเตอร์: เข้าใจการแยก Service Layer ออกจาก DOM",
+        whenToUse: "ใช้ก่อนสร้าง `app.js` เพื่อให้เข้าใจว่าทำไมจึงต้องแยก `calculatorService.js` ออกจากโค้ดหน้าเว็บ",
+        promptText: "ช่วยอธิบายให้นักศึกษามือใหม่ที่ใช้ Modern JavaScript เข้าใจว่าทำไมเครื่องคิดเลขบนเว็บจึงแยกไฟล์ calculatorService.js (Service Layer) ออกจาก app.js (DOM/UI) และยกตัวอย่างวิธีผูกปุ่ม addEventListener('click', ...) แบบสะอาดที่สุด",
+        verifyTip: "สังเกตว่าแม้ยังไม่มีหน้าเว็บ `index.html` เราก็ยังทดสอบการคำนวณด้วย Vitest ได้ครบทุกเคส",
       },
       {
         role: 'debug',
-        title: 'โหมดช่วยอ่าน Error: วิเคราะห์บั๊ก DOM หรือ ES Module บนเว็บ',
-        whenToUse: 'ใช้เมื่อกดปุ่มบนหน้าเว็บแล้วไม่ทำงาน หรือมีข้อความสีแดงใน DevTools Console (F12)',
-        promptText: `หน้าเว็บ Mini POS (HTML + app.js แบบ ES Module) ของฉันพบ Error นี้ใน Console:
+        title: "โหมดช่วยอ่าน Error: วิเคราะห์บั๊ก DOM หรือ ES Module บนเว็บ",
+        whenToUse: "ใช้เมื่อกดปุ่มบนหน้าเว็บแล้วไม่ทำงาน หรือมีข้อความสีแดงใน DevTools Console (F12)",
+        promptText: `หน้าเว็บเครื่องคิดเลข (HTML + app.js แบบ ES Module) ของฉันพบ Error นี้ใน Console:
 --- Error จาก Browser DevTools (F12) ---
 [วางข้อความ Error]
 --- โค้ดใน app.js / index.html ---
 [วางเฉพาะส่วนที่เกี่ยวข้อง]
 ช่วยชี้จุดผิดและแนะนำวิธีแก้ทีละข้อ`,
-        verifyTip: 'รีเฟรชหน้าเว็บผ่าน Live Server / `npx vite` แล้วลองกดเพิ่ม-ลบสินค้าซ้ำอีกครั้ง',
+        verifyTip: "รีเฟรชหน้าเว็บผ่าน Live Server / `npx vite` แล้วลองกดคำนวณและลบประวัติซ้ำอีกครั้ง",
       },
       {
         role: 'challenge',
-        title: 'โหมดโจทย์ท้าทาย: ให้ AI ช่วยร่าง HTML/CSS ที่เชื่อมต่อกับ PosService',
-        whenToUse: 'ใช้ทำโจทย์ท้าทายใบงานที่ 9 เพื่อให้ได้หน้าตา Mini POS ที่สะอาดขึ้น',
-        promptText: `ฉันมีคลาส PosService ใน Modern JavaScript ที่มีเมธอด:
-- addItem(item)
-- removeItem(id)
-- getCartItems()
-- calculateTotal()
-- clearCart()
-ช่วยร่างโครง HTML + Tailwind CSS (CDN) หน้าจอ Mini POS แบบเรียบง่าย พร้อมบอกว่าควรผูก id ของปุ่ม/กล่องใดเข้ากับ app.js บ้าง (ห้ามใส่สูตรคำนวณเงินลงใน HTML)`,
-        verifyTip: 'ตรวจโค้ดที่ AI ร่างให้ดีว่าไม่ได้แอบแก้ `posService.js` และทดสอบจริงบนเบราว์เซอร์ก่อนบันทึก AI Log',
+        title: "โหมดโจทย์ท้าทาย: ให้ AI ช่วยร่าง HTML/CSS ที่เชื่อมต่อกับ CalculatorService",
+        whenToUse: "ใช้ทำโจทย์ท้าทายใบงานที่ 9 เพื่อให้ได้หน้าตาเครื่องคิดเลขที่สวยขึ้น",
+        promptText: `ฉันมีคลาส CalculatorService ใน Modern JavaScript ที่มีเมธอด:
+- calculate(a, operator, b)
+- getHistory()
+- removeHistory(id)
+- getSummary()
+- clearHistory()
+ช่วยร่างโครง HTML + Tailwind CSS (CDN) หน้าจอเครื่องคิดเลขแบบเรียบง่าย พร้อมบอกว่าควรผูก id ของปุ่ม/กล่องใดเข้ากับ app.js บ้าง (ห้ามใส่สูตรคำนวณลงใน HTML)`,
+        verifyTip: "ตรวจโค้ดที่ AI ร่างให้ดีว่าไม่ได้แอบแก้ `calculatorService.js` และทดสอบจริงบนเบราว์เซอร์ก่อนบันทึก AI Log",
       },
     ],
-    sampleAiLogRow: '| 23/12/69 | Google Gemini (Free) | "ช่วยร่าง HTML/Tailwind CSS หน้า Mini POS สำหรับผูกกับ PosService (Modern JS)" | ได้โครงฟอร์มเพิ่มสินค้า รายการตะกร้า และกล่องแสดงยอดรวม | ปรับ `id` ให้ตรงกับ `app.js`, ตรวจว่าไม่มีสูตรคำนวณปนใน UI และรัน `posService.test.js` ผ่านครบ 4 เคส |',
+    sampleAiLogRow: "| 23/12/69 | Google Gemini (Free) | \"ช่วยร่าง HTML/Tailwind CSS หน้าเครื่องคิดเลขสำหรับผูกกับ CalculatorService (Modern JS)\" | ได้ช่องกรอก 2 ช่อง ปุ่มเครื่องหมาย และรายการประวัติ | ปรับ `id` ให้ตรงกับ `app.js`, ตรวจว่าไม่มีสูตรคำนวณปนใน UI และรัน `calculatorService.test.js` ผ่านครบ 4 เคส |",
   },
-
   10: {
     labNumber: 10,
     folderName: 'oop-lab-10',
@@ -856,7 +842,7 @@ $ npx vitest run
       },
       {
         problem: 'Vitest รันผ่านในเครื่องเราแต่ขึ้น Error ในเครื่องเพื่อน',
-        solution: 'มักเกิดจากการลืม commit `package.json` หรือตั้งชื่อไฟล์ตัวพิมพ์ใหญ่/เล็กไม่ตรงกับคำสั่ง `import` (เช่น `BankAccount.js` vs `bankaccount.js`)',
+        solution: 'มักเกิดจากการลืม commit `package.json` หรือตั้งชื่อไฟล์ตัวพิมพ์ใหญ่/เล็กไม่ตรงกับคำสั่ง `import` (เช่น `Calculator.js` vs `calculator.js`)',
       },
     ],
     freeAiPrompts: [
