@@ -389,6 +389,7 @@ $ npx vitest run
       'เปลี่ยน `return a + b;` ของใบงานที่ 4 เป็น `this.#result = a + b;` แล้ว `return this.#result;` ส่วน `divide`/`modulo` ให้บรรทัด `if (b === 0) throw ...` อยู่ก่อนเสมอ',
       '`get result()` คืนค่า `this.#result` โดยไม่ต้องเขียน `set result` เพื่อให้อ่านได้อย่างเดียว ส่วน `set ownerName(newName)` ต้องเก็บลง `this.#ownerName`',
       'รัน `node calculator.js` เทียบกับผลลัพธ์ตัวอย่าง แล้วรัน `npx vitest run` ให้ขึ้นสีเขียว `7 passed (7)`',
+      'โจทย์ออกแบบเอง: เริ่มจากถามว่า "ต้องจำอะไรเพิ่ม" (ข้อมูล) และ "ต้องทำอะไรได้เพิ่ม" (เมธอด) แล้วค่อยใส่ `+` หรือ `-` ลองคิดเองก่อนโดยไม่ถาม AI จะได้เห็นแนวเฉลยในบทที่ 6',
       'สัปดาห์ที่ 7 เตรียมส่งแบบร่างโครงงาน (ปัญหา + UML Class Diagram) และทบทวนความต่างระหว่าง `#private` กับ `static` สำหรับสอบ Quiz 2 (ห้ามใช้ AI)',
     ],
     expectedOutput: `$ node calculator.js
@@ -462,81 +463,92 @@ $ npx vitest run
     labNumber: 6,
     folderName: 'oop-lab-06',
     fileStructure: `oop-lab-06/
-├── package.json        # "type": "module"
-├── Employee.js         # คลาสแม่ Employee + FullTimeEmployee + HourlyEmployee
-├── Employee.test.js    # ชุดทดสอบ Vitest (4 กรณีทดสอบ)
-├── README.md           # สรุปผล + AI Disclosure Log
-└── (ทางเลือกต่อยอด TS) Employee.ts`,
+├── package.json          # "type": "module"
+├── calculator.js         # คลาสแม่ Calculator (จากใบงานที่ 5) + คลาสลูก 2 คลาส
+├── calculator.test.js    # ชุดทดสอบ Vitest (7 กรณีทดสอบ)
+├── README.md             # แผนภาพ UML, โจทย์ออกแบบเอง และ AI Disclosure Log
+└── (ทางเลือกต่อยอด TS) calculator.ts`,
     setupCommands: [
       { label: '1. สร้างโฟลเดอร์โปรเจกต์', command: 'mkdir oop-lab-06 && cd oop-lab-06' },
       { label: '2. ตั้งค่า ES Module และติดตั้ง Vitest', command: 'npm init -y && npm pkg set type=module && npm install -D vitest' },
-      { label: '3. รันทดสอบการคำนวณเงินเดือนพนักงาน', command: 'node Employee.js' },
-      { label: '4. รันชุดทดสอบ Vitest (4 เคส)', command: 'npx vitest run' },
+      { label: '3. รันทดสอบครอบครัวเครื่องคิดเลขบน Terminal', command: 'node calculator.js' },
+      { label: '4. รันชุดทดสอบ Vitest (7 เคส)', command: 'npx vitest run' },
     ],
     stepTips: [
-      'ตรวจสอบว่าคุณอยู่ในโฟลเดอร์ `oop-lab-06` และมี `"type": "module"` ใน `package.json` พร้อมแพ็กเกจ `vitest` ครบแล้ว',
-      'ตั้งชื่อไฟล์ `Employee.js` ตัว `E` พิมพ์ใหญ่ให้ตรงกับคำสั่ง `import` ในไฟล์ทดสอบ (ส่วน `Employee.ts` เก็บไว้ต่อยอดภายหลัง)',
-      'ออกแบบคลาสแม่ `Employee` ให้เก็บคุณสมบัติที่ใช้ร่วมกันทุกตำแหน่ง (`id`, `name`, `baseSalary`) และเมธอดพื้นฐาน `calculatePay()`',
-      'ใน `FullTimeEmployee extends Employee` ต้องเรียก `super(id, name, baseSalary)` **ก่อนใช้ `this.annualBonus = ...`** เสมอ',
-      'ใน `HourlyEmployee extends Employee` เรียก `super(id, name, 0)` (เพราะคิดเงินตามชั่วโมง) ตรวจสอบห้าม `hourlyRate` หรือ `hoursWorked` ติดลบ แล้ว override `calculatePay()` ให้คืน `this.hourlyRate * this.hoursWorked`',
-      'รัน `node Employee.js` ตรวจค่าจ้างของพนักงานทั้งสองประเภท แล้วสร้าง `Employee.test.js` รัน `npx vitest run` ให้ผ่านครบ 4 เคส',
+      'ถ้าโฟลเดอร์ `oop-lab-05` อยู่ข้างกัน ให้คัดลอกไฟล์ด้วย `cp ../oop-lab-05/calculator.js .` (หรือคัดลอกผ่าน VS Code) แล้วแก้ต่อจากของเดิม',
+      'วาด UML ด้วย draw.io หรือ Mermaid เหมือนใบงานที่ 5 ใน Mermaid ลูกศรสืบทอดเขียนว่า `Calculator <|-- ScientificCalculator` กล่องลูกเขียนเฉพาะสิ่งที่เพิ่มหรือเขียนทับ',
+      'คลาสลูกเขียน `this.#result` ไม่ได้ เพราะ `#result` เป็น private ของแม่ จึงเปลี่ยนทุกเมธอดในแม่เป็น `return this._saveResult(a + b);` แล้วให้ลูกเรียก `this._saveResult(...)` เช่นกัน',
+      '`ScientificCalculator` ไม่มีข้อมูลเพิ่ม จึงไม่ต้องเขียน `constructor` ส่วน `describe()` ให้เรียก `super.describe()` มาต่อข้อความ',
+      'ใน `MoneyCalculator` ต้องเรียก `super(ownerName);` เป็นบรรทัดแรกของ `constructor` ก่อน `this.vatRate = vatRate;` เสมอ',
+      'รัน `node calculator.js` เทียบกับผลลัพธ์ตัวอย่าง แล้วรัน `npx vitest run` ให้ขึ้นสีเขียว `7 passed (7)`',
+      'โจทย์ออกแบบเอง: ลองพูดว่า "... เป็น เครื่องคิดเลข" ถ้าฟังแล้วจริงคือ is-a ถ้าต้องพูดว่า "เครื่องคิดเลข มี ..." คือ has-a ให้เปลี่ยนไอเดีย',
     ],
-    expectedOutput: `$ node Employee.js
-=== สรุปรายได้พนักงาน (JS) ===
-- กานดา: 25000 บาท
-- วิทวัส: 4000 บาท
+    expectedOutput: `$ node calculator.js
+=== ครอบครัวเครื่องคิดเลข ===
+เครื่องคิดเลขของ สมหญิง | 10 + 5 = 15
+เครื่องคิดเลขของ สมชาย (แบบวิทยาศาสตร์) | 10 + 5 = 15
+เครื่องคิดเลขของ มานี (คิดเงิน VAT 7%) | 10 + 5 = 15
+2 ยกกำลัง 3 = 8
+รากที่สองของ 81 = 9
+100 บาท รวม VAT = 107
+ผลลัพธ์ล่าสุดของแต่ละเครื่อง = 15 9 107
+จำนวนเครื่องคิดเลขทั้งหมด = 3
 
 $ npx vitest run
- ✓ Employee.test.js (4 tests)
+ ✓ calculator.test.js (7 tests)
  Test Files  1 passed (1)
-      Tests  4 passed (4)`,
+      Tests  7 passed (7)`,
     troubleshooting: [
       {
         problem: 'ReferenceError: Must call super constructor in derived class before accessing \'this\'',
-        solution: 'ใน `constructor` ของคลาสลูก (`extends`) ต้องเรียก `super(...)` เป็นบรรทัดแรกก่อนเขียน `this.xxx = ...`',
+        solution: 'ใน `constructor` ของ `MoneyCalculator` ต้องเรียก `super(ownerName);` ก่อนเขียน `this.vatRate = ...`',
       },
       {
-        problem: 'คลาส HourlyEmployee คืนค่าเงินเดือนไม่ตรงกับ Test',
-        solution: 'เช็กว่าใน `calculatePay()` ของ `HourlyEmployee` คืนค่า `this.hourlyRate * this.hoursWorked` และตรวจสอบกรณีติดลบให้ `throw new Error(...)`',
+        problem: 'SyntaxError: Private field \'#result\' must be declared in an enclosing class',
+        solution: 'คลาสลูกแตะ `#result` ของแม่ไม่ได้ ให้เปลี่ยนเป็น `return this._saveResult(...)` แทน',
       },
       {
-        problem: 'instanceof Employee คืนค่า false',
-        solution: 'เช็กว่าใส่ `extends Employee` หลังชื่อคลาสลูกทั้ง `FullTimeEmployee` และ `HourlyEmployee` ครบแล้ว',
+        problem: 'RangeError: Maximum call stack size exceeded ตอนเรียก describe()',
+        solution: 'ในคลาสลูกต้องเขียน `super.describe()` ไม่ใช่ `this.describe()` (ซึ่งจะเรียกตัวเองวนไม่จบ)',
+      },
+      {
+        problem: 'TypeError: calc.power is not a function',
+        solution: '`power` มีเฉพาะใน `ScientificCalculator` ลูกใช้ของแม่ได้ แต่แม่ใช้ของลูกไม่ได้ ให้ตรวจว่าสร้างด้วย `new ScientificCalculator(...)`',
       },
     ],
     freeAiPrompts: [
       {
         role: 'tutor',
         title: 'โหมดติวเตอร์: เข้าใจ extends, super() และ Method Overriding',
-        whenToUse: 'ใช้เมื่อสับสนลำดับการทำงานของ `constructor` คลาสแม่-คลาสลูกใน JavaScript',
-        promptText: `ช่วยอธิบายหลัก Inheritance ใน Modern JavaScript ด้วยตัวอย่างสั้นๆ ของ Animal → Dog:
+        whenToUse: 'ใช้ก่อนลงมือสร้างคลาสลูก หรือเมื่อสับสนลำดับการทำงานของ `constructor` แม่-ลูก',
+        promptText: `ช่วยอธิบายหลัก Inheritance ใน Modern JavaScript ด้วยตัวอย่างสั้นๆ ที่ไม่ใช่เครื่องคิดเลข:
 1. คำสั่ง extends ทำหน้าที่อะไร
 2. ทำไมต้องเรียก super() ก่อนใช้ this เสมอ
 3. Method Overriding ต่างจากการสร้างเมธอดใหม่อย่างไร`,
-        verifyTip: 'ลองอธิบายในกลุ่มหรือจดสั้นๆ ว่า `FullTimeEmployee` ใช้ `super` ส่งอะไรกลับไปคลาสแม่',
+        verifyTip: 'ลองอธิบายให้เพื่อนฟังว่า `MoneyCalculator` ใช้ `super` ส่งอะไรกลับไปให้คลาสแม่',
       },
       {
         role: 'debug',
         title: 'โหมดช่วยอ่าน Error: วิเคราะห์บั๊ก super() หรือ Overriding',
-        whenToUse: 'ใช้เมื่อรัน `Employee.js` แล้วเกิด `Must call super constructor` หรือ Test เงินเดือนผิด',
-        promptText: `ฉันเขียนคลาสลูกสืบทอดจาก Employee ด้วย Modern JavaScript แล้วติดปัญหานี้:
+        whenToUse: 'ใช้เมื่อเจอ `Must call super constructor`, `Private field` หรือ Test ข้อใดข้อหนึ่งใน 7 ข้อขึ้น Failed',
+        promptText: `ฉันเขียนคลาสลูกสืบทอดจาก Calculator ด้วย Modern JavaScript สำหรับใบงานที่ 6 แล้วติดปัญหานี้:
 --- ข้อความ Error / Test Failed ---
 [วางจาก Terminal]
 --- โค้ดคลาสลูก ---
 [วางเฉพาะคลาสที่มีปัญหา]
 ช่วยบอกสาเหตุและจุดที่ควรแก้ไขด้วยภาษาไทยเข้าใจง่าย`,
-        verifyTip: 'ตรวจสอบหลังแก้โดยรัน `npx vitest run` ให้ผ่านครบ 4 เคส',
+        verifyTip: 'แก้แล้วรัน `npx vitest run` ให้ผ่านครบ 7 เคส',
       },
       {
         role: 'challenge',
-        title: 'โหมดโจทย์ท้าทาย: ขยายเป็น CommissionEmployee และเช็ก LSP',
+        title: 'โหมดโจทย์ท้าทาย: ให้ AI สร้าง BmiCalculator แล้วจับผิด',
         whenToUse: 'ใช้ทำโจทย์ท้าทายใบงานที่ 6 เรื่อง Liskov Substitution Principle',
-        promptText: `จากโครงสร้างคลาส Employee(id, name, baseSalary) ที่มีเมธอด calculatePay() ใน Modern JavaScript:
-ถ้าฉันต้องการเพิ่มคลาส CommissionEmployee ที่คิดเงินเดือนฐานบวกค่าคอมมิชชั่นจากยอดขาย ช่วยเสนอการออกแบบเมธอดและตรวจดูว่าสามารถแทนที่ Employee ในอาร์เรย์เดียวกันได้โดยไม่ละเมิด Liskov Substitution Principle หรือไม่?`,
-        verifyTip: 'ลองสร้าง Instance ใส่รวมในอาร์เรย์เดียวแล้วเรียก `.calculatePay()` เพื่อทดสอบจริงก่อนบันทึก AI Log',
+        promptText: `ฉันมีคลาส Calculator ใน Modern JavaScript ที่มี constructor(ownerName), add, subtract, multiply, divide, modulo, _saveResult(value) และ describe()
+ช่วยเขียนคลาสลูก BmiCalculator ที่เพิ่มเมธอด bmi(weightKg, heightCm) และเขียนทับ describe() พร้อมอธิบายว่าใช้แทน Calculator ได้โดยไม่ละเมิด Liskov Substitution Principle หรือไม่`,
+        verifyTip: 'ใส่ `new BmiCalculator("ชื่อ")` ลงในอาร์เรย์เดียวกับเครื่องอื่น แล้วเรียก `add(10, 5)` กับ `describe()` ดูว่าทำงานได้จริงก่อนบันทึก AI Log',
       },
     ],
-    sampleAiLogRow: '| 23/12/69 | DeepSeek (Free) | "ช่วยอธิบายว่าทำไมต้องเรียก super() ก่อน this ในคลาสลูก Modern JavaScript" | อธิบายว่าคลาสลูกต้องให้คลาสแม่สร้าง instance `this` ให้เสร็จก่อนเพิ่มฟิลด์ใหม่ | แก้ลำดับ `super()` ใน `HourlyEmployee` (`Employee.js`) และรัน `npx vitest run` ผ่านครบ 4 เคส |',
+    sampleAiLogRow: '| 23/12/69 | DeepSeek (Free) | "ช่วยอธิบายว่าทำไมต้องเรียก super() ก่อน this ในคลาสลูก Modern JavaScript" | อธิบายว่าต้องให้คลาสแม่สร้าง `this` ให้เสร็จก่อน ลูกจึงเพิ่มข้อมูลของตัวเองได้ | ลองสลับบรรทัดใน `MoneyCalculator` แล้วเจอ ReferenceError จริง จึงแก้กลับและรัน `npx vitest run` ผ่านครบ 7 เคส |',
   },
 
   7: {

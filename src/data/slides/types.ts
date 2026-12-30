@@ -1,5 +1,5 @@
 export interface UmlMember {
-  visibility: '+' | '-';
+  visibility: '+' | '-' | '#';
   text: string;
   isStatic?: boolean;
 }
@@ -8,6 +8,12 @@ export interface UmlClass {
   name: string;
   attributes: UmlMember[];
   methods: UmlMember[];
+}
+
+export interface UmlRelation {
+  kind: 'inheritance' | 'composition';
+  parent: UmlClass;
+  children: UmlClass[];
 }
 
 export interface SlideKeyPoint {
@@ -30,6 +36,7 @@ export interface SlideItem {
   bullets: string[];
   diagramMermaid?: string;
   uml?: UmlClass;
+  umlRelation?: UmlRelation;
   umlSource?: string;
   keyPoints?: SlideKeyPoint[];
   tools?: SlideTool[];

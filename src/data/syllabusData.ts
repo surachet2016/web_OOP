@@ -460,64 +460,67 @@ console.log(new OrderItem("เมาส์ไร้สาย", 450, 2).getSubtot
     clos: ["CLO2", "CLO3", "CLO4"],
     theoryHours: 2,
     labHours: 2,
-    summary: "เสาหลักที่ 2 ของ OOP: การสืบทอดคุณสมบัติ (Inheritance), คำสั่ง extends และ super, ความสัมพันธ์แบบ is-a vs has-a (Association & Composition)",
+    summary: "เสาหลักที่ 2 ของ OOP: ต่อยอดเครื่องคิดเลขจากบทที่ 5 เป็นครอบครัวด้วยการสืบทอด (Inheritance), คำสั่ง extends และ super, Method Overriding และความสัมพันธ์แบบ is-a vs has-a",
     topics: [
-      "ความสัมพันธ์แบบ 'is-a' (Inheritance): แม่พิมพ์ทั่วไป สู่ แม่พิมพ์เฉพาะเจาะจง",
-      "การเรียก Constructor คลาสแม่ด้วย super()",
-      "ความสัมพันธ์แบบ 'has-a' (Composition & Aggregation) เช่น Order มี OrderItems",
-      "ข้อควรระวัง: Composition over Inheritance ในการออกแบบซอฟต์แวร์ยุคใหม่"
+      "ความสัมพันธ์แบบ 'is-a' (Inheritance): Calculator สู่ ScientificCalculator และ MoneyCalculator",
+      "การเรียก Constructor คลาสแม่ด้วย super() และการเขียนทับเมธอด (Overriding)",
+      "ความสัมพันธ์แบบ 'has-a' (Composition) เช่น Calculator มี CalculationHistory",
+      "การอ่านและวาด UML หลายคลาสด้วยลูกศรสืบทอด และหลัก Composition over Inheritance"
     ],
-    labWorksheet: "ใบงานที่ 6 (Employee.js): สร้างคลาสแม่ Employee และคลาสลูก FullTimeEmployee, HourlyEmployee (Inheritance & super()) พร้อมคลาส DepartmentManager (Composition) และทดสอบใน Employee.test.js",
-    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายความแตกต่างระหว่าง is-a (Inheritance) กับ has-a (Composition) ใน Modern JavaScript โดยยกตัวอย่างระบบร้านค้า E-Commerce",
+    labWorksheet: "ใบงานที่ 6 (calculator.js): ใช้ Calculator จากใบงานที่ 5 เป็นคลาสแม่ สร้างคลาสลูก ScientificCalculator และ MoneyCalculator ด้วย extends และ super() เขียนทับ describe() วาด UML ครอบครัวเครื่องคิดเลข และทดสอบด้วย calculator.test.js (7 เคส)",
+    aiPromptTask: "ถาม AI แชทฟรีให้อธิบายความแตกต่างระหว่าง is-a (Inheritance) กับ has-a (Composition) ใน Modern JavaScript โดยยกตัวอย่างเครื่องคิดเลข แล้วตรวจเองว่าตัวอย่างที่ AI ให้มาถูกแบบหรือไม่",
     jsCode: `// === Modern JavaScript ===
-class Account {
-  constructor(accountNo, balance) {
-    this.accountNo = accountNo;
-    this.balance = balance;
+class Calculator {
+  constructor(ownerName) {
+    this.ownerName = ownerName;
   }
-  deposit(amt) { this.balance += amt; }
+
+  add(a, b) { return a + b; }
+  describe() { return \`เครื่องคิดเลขของ \${this.ownerName}\`; }
 }
 
-class SavingsAccount extends Account {
-  constructor(accountNo, balance, interestRate) {
-    super(accountNo, balance);
-    this.interestRate = interestRate;
+class MoneyCalculator extends Calculator {
+  constructor(ownerName, vatRate) {
+    super(ownerName); // เรียก constructor ของแม่ก่อนใช้ this
+    this.vatRate = vatRate;
   }
-  addInterest() {
-    this.balance += this.balance * (this.interestRate / 100);
-  }
-}`,
+
+  addVat(price) { return price + price * (this.vatRate / 100); }
+  describe() { return \`\${super.describe()} (คิดเงิน VAT \${this.vatRate}%)\`; }
+}
+
+const money = new MoneyCalculator("มานี", 10);
+console.log(money.describe());
+console.log(money.add(10, 5)); // 15 (ได้มาจากแม่)
+console.log(money.addVat(200)); // 220 (ของลูกเอง)`,
     tsCode: `// === TypeScript (TS) ===
-class Account {
-  public readonly accountNo: string;
-  protected balance: number; // คลาสลูกเข้าถึงได้
+class Calculator {
+  public ownerName: string;
 
-  constructor(accountNo: string, balance: number) {
-    this.accountNo = accountNo;
-    this.balance = balance;
+  constructor(ownerName: string) {
+    this.ownerName = ownerName;
   }
 
-  public deposit(amt: number): void {
-    this.balance += amt;
-  }
-
-  public getBalance(): number {
-    return this.balance;
-  }
+  public add(a: number, b: number): number { return a + b; }
+  public describe(): string { return \`เครื่องคิดเลขของ \${this.ownerName}\`; }
 }
 
-class SavingsAccount extends Account {
-  private interestRate: number;
+class MoneyCalculator extends Calculator {
+  public vatRate: number;
 
-  constructor(accountNo: string, balance: number, interestRate: number) {
-    super(accountNo, balance);
-    this.interestRate = interestRate;
+  constructor(ownerName: string, vatRate: number) {
+    super(ownerName); // เรียก constructor ของแม่ก่อนใช้ this
+    this.vatRate = vatRate;
   }
 
-  public addInterest(): void {
-    this.balance += this.balance * (this.interestRate / 100);
-  }
-}`
+  public addVat(price: number): number { return price + price * (this.vatRate / 100); }
+  public override describe(): string { return \`\${super.describe()} (คิดเงิน VAT \${this.vatRate}%)\`; }
+}
+
+const money = new MoneyCalculator("มานี", 10);
+console.log(money.describe());
+console.log(money.add(10, 5)); // 15 (ได้มาจากแม่)
+console.log(money.addVat(200)); // 220 (ของลูกเอง)`
   },
   {
     week: 10,

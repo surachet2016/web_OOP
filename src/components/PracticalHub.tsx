@@ -422,54 +422,239 @@ console.log("ผลลัพธ์ล่าสุด =", calc.result);`,
   {
     id: "ex3",
     labNumber: 6,
-    title: "แล็บ 6: การสืบทอดคุณสมบัติ (Inheritance & super)",
-    description: "ทดสอบการสร้างคลาสแม่ Employee และคลาสลูก Manager พร้อมเรียกใช้ super()",
-    defaultJsCode: `// ทดสอบภาคปฏิบัติ: Inheritance & super()
-class Employee {
-  constructor(name, baseSalary) {
-    this.name = name;
-    this.baseSalary = baseSalary;
+    title: "แล็บ 6: ครอบครัวเครื่องคิดเลข (extends & super)",
+    description: "ใช้ Calculator จากแล็บ 5 เป็นคลาสแม่ แล้วสร้างคลาสลูก ScientificCalculator กับ MoneyCalculator โดยไม่ต้องเขียนบวก ลบ คูณ หาร ซ้ำ",
+    defaultJsCode: `// ทดสอบภาคปฏิบัติ แล็บ 6: Calculator + Inheritance
+class Calculator {
+  static totalCalculators = 0;
+
+  #result = 0;
+  #ownerName = "";
+
+  constructor(ownerName) {
+    this.ownerName = ownerName;
+    Calculator.totalCalculators++;
   }
 
-  getPay() {
-    return this.baseSalary;
+  // [เพิ่มใหม่ 1] ช่องทางให้คลาสลูกบันทึกผลลัพธ์ เพราะคลาสลูกแตะ #result ตรง ๆ ไม่ได้
+  // ขึ้นต้นด้วย _ = ใช้กันภายในแม่-ลูกเท่านั้น
+  _saveResult(value) {
+    this.#result = value;
+    return this.#result;
+  }
+
+  add(a, b) {
+    return this._saveResult(a + b);
+  }
+
+  subtract(a, b) {
+    return this._saveResult(a - b);
+  }
+
+  multiply(a, b) {
+    return this._saveResult(a * b);
+  }
+
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return this._saveResult(a / b);
+  }
+
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return this._saveResult(a % b);
+  }
+
+  clear() {
+    this._saveResult(0);
+  }
+
+  // [เพิ่มใหม่ 2] แนะนำตัวเอง (คลาสลูกจะเขียนทับเมธอดนี้)
+  describe() {
+    return \`เครื่องคิดเลขของ \${this.ownerName}\`;
+  }
+
+  get result() {
+    return this.#result;
+  }
+
+  get ownerName() {
+    return this.#ownerName;
+  }
+
+  set ownerName(newName) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
+    }
+    this.#ownerName = newName.trim();
   }
 }
 
-class Manager extends Employee {
-  constructor(name, baseSalary, bonus) {
-    super(name, baseSalary); // ส่งค่าให้คลาสแม่
-    this.bonus = bonus;
+class ScientificCalculator extends Calculator {
+  // TODO 1: ยกกำลัง (เมธอดใหม่ที่คลาสแม่ไม่มี)
+  power(a, b) {
+    return this._saveResult(a ** b);
   }
 
-  // Override เมธอดของคลาสแม่
-  getPay() {
-    return super.getPay() + this.bonus;
+  // TODO 2: รากที่สอง พร้อมดักจำนวนลบ
+  squareRoot(a) {
+    if (a < 0) throw new Error("ห้ามถอดรากที่สองของจำนวนลบ");
+    return this._saveResult(Math.sqrt(a));
+  }
+
+  // TODO 3: เขียนทับ describe() โดยเรียกของแม่มาต่อยอดด้วย super
+  describe() {
+    return \`\${super.describe()} (แบบวิทยาศาสตร์)\`;
   }
 }
 
-const emp = new Employee("สมชาย", 18000);
-const mgr = new Manager("กานดา", 35000, 15000);
+class MoneyCalculator extends Calculator {
+  // TODO 4: ส่ง ownerName ให้คลาสแม่ด้วย super() ก่อนใช้ this เสมอ
+  constructor(ownerName, vatRate = 7) {
+    super(ownerName);
+    if (vatRate < 0) throw new Error("อัตรา VAT ต้องไม่ติดลบ");
+    this.vatRate = vatRate;
+  }
 
-console.log(\`พนักงาน \${emp.name} รายได้: \${emp.getPay()} บาท\`);
-console.log(\`ผู้จัดการ \${mgr.name} รายได้ (ฐาน + โบนัส): \${mgr.getPay()} บาท\`);`,
-    defaultTsCode: `// TypeScript Inheritance
-class Employee {
-  constructor(public name: string, protected baseSalary: number) {}
-  public getPay(): number { return this.baseSalary; }
+  // TODO 5: คิดราคารวม VAT ปัดเศษ 2 ตำแหน่ง
+  addVat(price) {
+    const total = price + price * (this.vatRate / 100);
+    return this._saveResult(Number(total.toFixed(2)));
+  }
+
+  describe() {
+    return \`\${super.describe()} (คิดเงิน VAT \${this.vatRate}%)\`;
+  }
 }
 
-class Manager extends Employee {
-  constructor(name: string, baseSalary: number, public bonus: number) {
-    super(name, baseSalary);
+const basic = new Calculator("สมหญิง");
+const sci = new ScientificCalculator("สมชาย");
+const money = new MoneyCalculator("มานี", 7);
+
+console.log("=== ครอบครัวเครื่องคิดเลข ===");
+// คำสั่งเดียวกัน แต่แต่ละเครื่องแนะนำตัวต่างกัน และบวกเลขได้ทุกเครื่อง
+[basic, sci, money].forEach((calc) => {
+  console.log(calc.describe(), "| 10 + 5 =", calc.add(10, 5));
+});
+console.log("2 ยกกำลัง 3 =", sci.power(2, 3));
+console.log("รากที่สองของ 81 =", sci.squareRoot(81));
+console.log("100 บาท รวม VAT =", money.addVat(100));
+console.log("ผลลัพธ์ล่าสุดของแต่ละเครื่อง =", basic.result, sci.result, money.result);
+console.log("จำนวนเครื่องคิดเลขทั้งหมด =", Calculator.totalCalculators);`,
+    defaultTsCode: `// TypeScript Equivalent (calculator.ts)
+class Calculator {
+  public static totalCalculators: number = 0;
+
+  private _result: number = 0;
+  private _ownerName: string = "";
+
+  constructor(ownerName: string) {
+    this.ownerName = ownerName;
+    Calculator.totalCalculators++;
   }
-  public override getPay(): number {
-    return super.getPay() + this.bonus;
+
+  // [เพิ่มใหม่ 1] ช่องทางให้คลาสลูกบันทึกผลลัพธ์ เพราะคลาสลูกแตะ _result ตรง ๆ ไม่ได้
+  // protected = ใช้กันภายในแม่-ลูกเท่านั้น
+  protected _saveResult(value: number): number {
+    this._result = value;
+    return this._result;
+  }
+
+  public add(a: number, b: number): number {
+    return this._saveResult(a + b);
+  }
+
+  public subtract(a: number, b: number): number {
+    return this._saveResult(a - b);
+  }
+
+  public multiply(a: number, b: number): number {
+    return this._saveResult(a * b);
+  }
+
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return this._saveResult(a / b);
+  }
+
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return this._saveResult(a % b);
+  }
+
+  public clear(): void {
+    this._saveResult(0);
+  }
+
+  // [เพิ่มใหม่ 2] แนะนำตัวเอง (คลาสลูกจะเขียนทับเมธอดนี้)
+  public describe(): string {
+    return \`เครื่องคิดเลขของ \${this.ownerName}\`;
+  }
+
+  public get result(): number {
+    return this._result;
+  }
+
+  public get ownerName(): string {
+    return this._ownerName;
+  }
+
+  public set ownerName(newName: string) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
+    }
+    this._ownerName = newName.trim();
+  }
+}
+
+class ScientificCalculator extends Calculator {
+  // TODO 1: ยกกำลัง (เมธอดใหม่ที่คลาสแม่ไม่มี)
+  public power(a: number, b: number): number {
+    return this._saveResult(a ** b);
+  }
+
+  // TODO 2: รากที่สอง พร้อมดักจำนวนลบ
+  public squareRoot(a: number): number {
+    if (a < 0) throw new Error("ห้ามถอดรากที่สองของจำนวนลบ");
+    return this._saveResult(Math.sqrt(a));
+  }
+
+  // TODO 3: เขียนทับ describe() โดยเรียกของแม่มาต่อยอดด้วย super
+  public override describe(): string {
+    return \`\${super.describe()} (แบบวิทยาศาสตร์)\`;
+  }
+}
+
+class MoneyCalculator extends Calculator {
+  public readonly vatRate: number;
+
+  // TODO 4: ส่ง ownerName ให้คลาสแม่ด้วย super() ก่อนใช้ this เสมอ
+  constructor(ownerName: string, vatRate: number = 7) {
+    super(ownerName);
+    if (vatRate < 0) throw new Error("อัตรา VAT ต้องไม่ติดลบ");
+    this.vatRate = vatRate;
+  }
+
+  // TODO 5: คิดราคารวม VAT ปัดเศษ 2 ตำแหน่ง
+  public addVat(price: number): number {
+    const total = price + price * (this.vatRate / 100);
+    return this._saveResult(Number(total.toFixed(2)));
+  }
+
+  public override describe(): string {
+    return \`\${super.describe()} (คิดเงิน VAT \${this.vatRate}%)\`;
   }
 }`,
-    expectedOutput: `พนักงาน สมชาย รายได้: 18000 บาท
-ผู้จัดการ กานดา รายได้ (ฐาน + โบนัส): 50000 บาท`,
-    hint: "คลาสลูกสามารถเพิ่มคุณสมบัติและพฤติกรรมเฉพาะตัวได้โดยยังคงใช้โครงสร้างเดิมของแม่"
+    expectedOutput: `=== ครอบครัวเครื่องคิดเลข ===
+เครื่องคิดเลขของ สมหญิง | 10 + 5 = 15
+เครื่องคิดเลขของ สมชาย (แบบวิทยาศาสตร์) | 10 + 5 = 15
+เครื่องคิดเลขของ มานี (คิดเงิน VAT 7%) | 10 + 5 = 15
+2 ยกกำลัง 3 = 8
+รากที่สองของ 81 = 9
+100 บาท รวม VAT = 107
+ผลลัพธ์ล่าสุดของแต่ละเครื่อง = 15 9 107
+จำนวนเครื่องคิดเลขทั้งหมด = 3`,
+    hint: "ลองลบบรรทัด super(ownerName); ใน MoneyCalculator แล้วกดรัน จะเห็น ReferenceError หรือลองเรียก basic.power(2, 3) เพื่อดูว่าแม่ใช้เมธอดของลูกไม่ได้"
   },
   {
     id: "ex4",

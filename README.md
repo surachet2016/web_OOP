@@ -27,7 +27,7 @@
 
 1. **4-Year Academic Pathway Bridge:** แสดงแผนที่ทักษะและการต่อยอดรายวิชาตลอด 4 ปี
 2. **Interactive JS vs TS Comparison:** เปรียบเทียบหลักการ OOP 6 มิติหลัก (Class, Encapsulation, Inheritance, Polymorphism, Abstraction, Interface) แบบสลับแท็บอ่านได้ทันที
-3. **Comprehensive Theory Slides (10 บทเรียน 141 สไลด์):**
+3. **Comprehensive Theory Slides (10 บทเรียน 143 สไลด์):**
    - โหมดนำเสนอเสมือนจริง **True Fullscreen (100vw × 100vh)**
    - รองรับการกดแป้นพิมพ์คีย์บอร์ด (Left, Right, Spacebar, ESC)
    - มีทั้งคำอธิบายเชิงลึก ตัวอย่างโค้ดสลับแท็บ JS/TS และบันทึกผู้สอน (Instructor Notes)
@@ -97,7 +97,7 @@ npm run preview
 │   │   ├── ProjectAndAIEthics.tsx
 │   │   └── ProjectTopicModal.tsx
 │   ├── data/
-│   │   ├── slides/            # ข้อมูลสไลด์บรรยาย 10 บทเรียน (141 สไลด์)
+│   │   ├── slides/            # ข้อมูลสไลด์บรรยาย 10 บทเรียน (143 สไลด์)
 │   │   ├── cloData.ts         # CLOs, PLOs, สัดส่วนคะแนน, ช่วงเกรด
 │   │   ├── comparisonData.ts  # ตัวอย่างโค้ดเปรียบเทียบ JS vs TS
 │   │   ├── syllabusData.ts    # แผนการสอนรายสัปดาห์ 15 สัปดาห์

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy, ExternalLink } from 'lucide-react';
-import { SlideKeyPoint, SlideTool, UmlClass, UmlMember } from '../data/slides/types';
+import { SlideKeyPoint, SlideTool, UmlClass, UmlMember, UmlRelation } from '../data/slides/types';
 
 interface VisualProps {
   isDark: boolean;
@@ -11,24 +11,31 @@ const scaled = (clamp: string, fontScale: number): React.CSSProperties => ({
   fontSize: `calc(${clamp} * ${fontScale})`,
 });
 
-/** กล่อง UML Class Diagram 3 ส่วน (ชื่อคลาส / ข้อมูล / เมธอด) */
-export const UmlClassCard: React.FC<VisualProps & { uml: UmlClass }> = ({ uml, isDark, fontScale }) => {
-  const divider = isDark ? 'border-brand-400' : 'border-brand-700';
+const VISIBILITY = {
+  '+': { label: 'public', light: 'text-emerald-600', dark: 'text-emerald-400' },
+  '-': { label: 'private', light: 'text-rose-600', dark: 'text-rose-400' },
+  '#': { label: 'protected (แม่-ลูกใช้ได้)', light: 'text-amber-600', dark: 'text-amber-400' },
+} as const;
 
-  const sectionLabel = (text: string) => (
-    <div className={`font-sans text-[0.72em] font-semibold mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-      {text}
-    </div>
-  );
+const membersOf = (uml: UmlClass): UmlMember[] => [...uml.attributes, ...uml.methods];
+
+/** กล่องคลาส 3 ส่วน (ชื่อคลาส / ข้อมูล / เมธอด) โดย showLabels ใช้ตอนสอนครั้งแรก */
+const UmlBox: React.FC<{ uml: UmlClass; isDark: boolean; showLabels?: boolean }> = ({ uml, isDark, showLabels }) => {
+  const divider = isDark ? 'border-brand-400' : 'border-brand-700';
+  const padding = showLabels ? 'px-4 py-3' : 'px-3 py-2';
+
+  const sectionLabel = (text: string) =>
+    showLabels && (
+      <div className={`font-sans text-[0.72em] font-semibold mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+        {text}
+      </div>
+    );
 
   const renderMember = (member: UmlMember) => {
-    const isPrivate = member.visibility === '-';
-    const tone = isPrivate
-      ? isDark ? 'text-rose-400' : 'text-rose-600'
-      : isDark ? 'text-emerald-400' : 'text-emerald-600';
+    const tone = VISIBILITY[member.visibility];
     return (
       <li key={member.text} className="flex items-baseline gap-2.5">
-        <span className={`font-bold shrink-0 w-[1ch] ${tone}`}>{member.visibility}</span>
+        <span className={`font-bold shrink-0 w-[1ch] ${isDark ? tone.dark : tone.light}`}>{member.visibility}</span>
         <span className={`min-w-0 break-words ${member.isStatic ? 'underline underline-offset-4 decoration-2' : ''}`}>
           {member.text}
         </span>
@@ -36,47 +43,106 @@ export const UmlClassCard: React.FC<VisualProps & { uml: UmlClass }> = ({ uml, i
     );
   };
 
-  const hasStatic = [...uml.attributes, ...uml.methods].some((member) => member.isStatic);
+  return (
+    <div
+      role="img"
+      aria-label={`UML Class Diagram ของคลาส ${uml.name}`}
+      className={`rounded-lg border-2 overflow-hidden font-mono ${showLabels ? 'leading-relaxed' : 'leading-normal'} ${divider} ${
+        isDark ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900 shadow-lg'
+      }`}
+    >
+      <div className={`${padding} text-center ${isDark ? 'bg-brand-900' : 'bg-brand-100'}`}>
+        {sectionLabel('ส่วนที่ 1: ชื่อคลาส')}
+        <div className={`font-bold leading-tight ${showLabels ? 'text-[1.3em]' : 'text-[1.1em]'}`}>{uml.name}</div>
+      </div>
+      <div className={`${padding} border-t-2 ${divider}`}>
+        {sectionLabel('ส่วนที่ 2: ข้อมูล (Attributes)')}
+        <ul className="space-y-0.5 min-h-[0.5em]">{uml.attributes.map(renderMember)}</ul>
+      </div>
+      <div className={`${padding} border-t-2 ${divider}`}>
+        {sectionLabel('ส่วนที่ 3: เมธอด (Methods)')}
+        <ul className="space-y-0.5 min-h-[0.5em]">{uml.methods.map(renderMember)}</ul>
+      </div>
+    </div>
+  );
+};
+
+const UmlLegend: React.FC<{ members: UmlMember[]; isDark: boolean; children?: React.ReactNode }> = ({
+  members,
+  isDark,
+  children,
+}) => (
+  <figcaption
+    className={`mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[0.85em] ${
+      isDark ? 'text-slate-300' : 'text-slate-600'
+    }`}
+  >
+    {(Object.keys(VISIBILITY) as Array<keyof typeof VISIBILITY>)
+      .filter((symbol) => members.some((member) => member.visibility === symbol))
+      .map((symbol) => (
+        <span key={symbol}>
+          <strong className={`font-mono ${isDark ? VISIBILITY[symbol].dark : VISIBILITY[symbol].light}`}>{symbol}</strong>{' '}
+          {VISIBILITY[symbol].label}
+        </span>
+      ))}
+    {members.some((member) => member.isStatic) && (
+      <span>
+        <span className="underline underline-offset-4 decoration-2">ขีดเส้นใต้</span> = static
+      </span>
+    )}
+    {children}
+  </figcaption>
+);
+
+/** แผนภาพคลาสเดียว */
+export const UmlClassCard: React.FC<VisualProps & { uml: UmlClass }> = ({ uml, isDark, fontScale }) => (
+  <figure className="w-full max-w-2xl mx-auto" style={scaled('clamp(0.9rem, 1.15vw, 1.35rem)', fontScale)}>
+    <UmlBox uml={uml} isDark={isDark} showLabels />
+    <UmlLegend members={membersOf(uml)} isDark={isDark} />
+  </figure>
+);
+
+/** แผนภาพหลายคลาสพร้อมเส้นความสัมพันธ์ (สามเหลี่ยมโปร่ง = สืบทอด, ข้าวหลามตัดทึบ = ประกอบด้วย) */
+export const UmlRelationDiagram: React.FC<VisualProps & { relation: UmlRelation }> = ({ relation, isDark, fontScale }) => {
+  const { kind, parent, children } = relation;
+  const line = isDark ? 'bg-slate-300' : 'bg-slate-700';
+  const stroke = isDark ? '#cbd5e1' : '#334155';
+  const isInheritance = kind === 'inheritance';
 
   return (
-    <figure className="w-full max-w-2xl mx-auto" style={scaled('clamp(0.9rem, 1.15vw, 1.35rem)', fontScale)}>
-      <div
-        role="img"
-        aria-label={`UML Class Diagram ของคลาส ${uml.name}`}
-        className={`rounded-lg border-2 overflow-hidden font-mono leading-relaxed ${divider} ${
-          isDark ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900 shadow-lg'
-        }`}
-      >
-        <div className={`px-4 py-3 text-center ${isDark ? 'bg-brand-900' : 'bg-brand-100'}`}>
-          {sectionLabel('ส่วนที่ 1: ชื่อคลาส')}
-          <div className="font-bold text-[1.3em] leading-tight">{uml.name}</div>
-        </div>
-        <div className={`px-4 py-3 border-t-2 ${divider}`}>
-          {sectionLabel('ส่วนที่ 2: ข้อมูล (Attributes)')}
-          <ul className="space-y-0.5">{uml.attributes.map(renderMember)}</ul>
-        </div>
-        <div className={`px-4 py-3 border-t-2 ${divider}`}>
-          {sectionLabel('ส่วนที่ 3: เมธอด (Methods)')}
-          <ul className="space-y-0.5">{uml.methods.map(renderMember)}</ul>
+    <figure className="w-full max-w-4xl mx-auto" style={scaled('clamp(0.72rem, 0.92vw, 1.15rem)', fontScale)}>
+      <div className="overflow-x-auto pb-1">
+        <div className="min-w-[32rem] flex flex-col items-center">
+          <div className="w-full max-w-xl">
+            <UmlBox uml={parent} isDark={isDark} />
+          </div>
+          <svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" className="shrink-0">
+            {isInheritance ? (
+              <path d="M14 2 L26 22 L2 22 Z" fill="none" stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+            ) : (
+              <path d="M14 1 L22 12 L14 23 L6 12 Z" fill={stroke} stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+            )}
+          </svg>
+          <div className={`w-0.5 h-4 ${line}`} />
+          <div className="w-full flex">
+            {children.map((child, idx) => (
+              <div key={child.name} className="flex-1 min-w-0 flex flex-col items-center">
+                <div className="relative w-full h-5">
+                  {idx > 0 && <div className={`absolute top-0 left-0 right-1/2 h-0.5 ${line}`} />}
+                  {idx < children.length - 1 && <div className={`absolute top-0 left-1/2 right-0 h-0.5 ${line}`} />}
+                  <div className={`absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 ${line}`} />
+                </div>
+                <div className={`w-full px-1.5 ${children.length === 1 ? 'max-w-xl' : ''}`}>
+                  <UmlBox uml={child} isDark={isDark} />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <figcaption
-        className={`mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[0.85em] ${
-          isDark ? 'text-slate-300' : 'text-slate-600'
-        }`}
-      >
-        <span>
-          <strong className={`font-mono ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`}>+</strong> public
-        </span>
-        <span>
-          <strong className={`font-mono ${isDark ? 'text-rose-400' : 'text-rose-600'}`}>-</strong> private
-        </span>
-        {hasStatic && (
-          <span>
-            <span className="underline underline-offset-4 decoration-2">ขีดเส้นใต้</span> = static
-          </span>
-        )}
-      </figcaption>
+      <UmlLegend members={[parent, ...children].flatMap(membersOf)} isDark={isDark}>
+        <span>{isInheritance ? '△ ชี้ไปหาคลาสแม่ = สืบทอด (is-a)' : '◆ อยู่ฝั่งเจ้าของ = ประกอบด้วย (has-a)'}</span>
+      </UmlLegend>
     </figure>
   );
 };

@@ -697,7 +697,8 @@ describe("Lab 4: Simple Calculator (+, -, *, /, % MOD)", () => {
       "4. ปรับทั้ง 5 เมธอดให้เก็บผลลัพธ์ลง `this.#result` ก่อน `return` โดย `divide` และ `modulo` (`// TODO 1–2`) ต้องดัก `b === 0` ก่อนเก็บค่า เพื่อไม่ให้ผลลัพธ์เดิมเสียหาย",
       "5. เติม `// TODO 3–5`: เมธอด `clear()`, `get result()` และ `set ownerName(newName)` ที่โยน Error เมื่อชื่อสั้นกว่า 2 ตัวอักษร",
       "6. รัน `node calculator.js` (หรือ `npx tsx calculator.ts`) ตรวจผลลัพธ์ แล้วสร้าง `calculator.test.js` จากชุดทดสอบด้านล่าง รัน `npx vitest run` ให้ผ่านทั้ง 7 เคส",
-      "7. สัปดาห์ที่ 7: ส่งเอกสารแบบร่างโครงงานครั้งที่ 1 พร้อมแผนภาพ UML และสอบ Quiz 2 (ห้ามใช้ AI)"
+      "7. โจทย์ออกแบบเอง (วาดแผนภาพอย่างเดียว ไม่ต้องเขียนโค้ด): เครื่องคิดเลขรุ่นใหม่ต้องจำประวัติการคำนวณ ดูย้อนหลังได้ และล้างประวัติได้ แต่ห้ามภายนอกแก้ประวัติโดยตรง ให้วาด UML ว่าต้องเพิ่มข้อมูลและเมธอดอะไร แต่ละตัวเป็น `+` หรือ `-` พร้อมเหตุผลสั้น ๆ",
+      "8. สัปดาห์ที่ 7: ส่งเอกสารแบบร่างโครงงานครั้งที่ 1 พร้อมแผนภาพ UML และสอบ Quiz 2 (ห้ามใช้ AI)"
     ],
     starterCodeJs: `// calculator.js (ต่อยอดจากใบงานที่ 4 ด้วย ES2022 Private #fields)
 export class Calculator {
@@ -927,188 +928,361 @@ describe("Lab 5: Calculator Encapsulation (#private, Getter/Setter, static)", ()
     submissionRequirements: [
       "ไฟล์ `calculator.js` (และต่อยอด `calculator.ts` ได้) ที่มีครบทั้ง 5 เมธอดคำนวณ, `clear()`, Getter/Setter และ `static`",
       "ไฟล์ `calculator.test.js` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 7 เคส (สีเขียว)",
-      "ภาพแผนภาพ UML Class Diagram ของคลาส Calculator",
+      "ภาพ UML Class Diagram 2 ภาพ: คลาส `Calculator` ตามใบงาน และรุ่นที่จำประวัติการคำนวณได้ (โจทย์ออกแบบเอง)",
       "ตาราง AI Disclosure Log ในไฟล์ `README.md`",
       "ลิงก์ GitHub ส่งโครงงานร่างครั้งที่ 1 (โจทย์ + Class Diagram อย่างน้อย 4 คลาส)"
     ],
     rubrics: [
-      { criterion: "การประยุกต์ใช้ Encapsulation (#private) และ Getter/Setter", points: 4, description: "`#result` แก้จากภายนอกไม่ได้ และ Setter ตรวจสอบชื่อก่อนบันทึก" },
-      { criterion: "เมธอดคำนวณ, Constructor และ Static Property", points: 3, description: "คำนวณครบ 5 ตัวดำเนินการ ดักตัวหารเป็น 0 และนับจำนวนเครื่องถูกต้อง" },
+      { criterion: "การประยุกต์ใช้ Encapsulation (#private) และ Getter/Setter", points: 3, description: "`#result` แก้จากภายนอกไม่ได้ และ Setter ตรวจสอบชื่อก่อนบันทึก" },
+      { criterion: "เมธอดคำนวณ, Constructor และ Static Property", points: 2, description: "คำนวณครบ 5 ตัวดำเนินการ ดักตัวหารเป็น 0 และนับจำนวนเครื่องถูกต้อง" },
       { criterion: "ความถูกต้องของชุดทดสอบ Vitest (7 เคส)", points: 2, description: "รัน `npx vitest run` ผ่านทุกกรณีทดสอบ" },
-      { criterion: "แผนภาพ UML, แบบร่างโครงงานครั้งที่ 1 และ AI Log", points: 1, description: "ส่งงานตรงเวลาและครบถ้วน" }
+      { criterion: "แผนภาพ UML และโจทย์ออกแบบเอง", points: 2, description: "มีครบ 3 ส่วน ใส่ + / - ถูกต้อง และอธิบายเหตุผลได้ว่าทำไมประวัติต้องเป็น private" },
+      { criterion: "แบบร่างโครงงานครั้งที่ 1 และ AI Log", points: 1, description: "ส่งงานตรงเวลาและครบถ้วน" }
     ]
   },
   {
     labNumber: 6,
     chapterNumber: 6,
-    titleTh: "ใบงานที่ 6: การสืบทอดคุณสมบัติในระบบพนักงาน (Inheritance)",
-    titleEn: "Lab 6: Class Inheritance, extends, super() & Method Overriding",
+    titleTh: "ใบงานที่ 6: ครอบครัวเครื่องคิดเลข และการสืบทอดคุณสมบัติ (Inheritance)",
+    titleEn: "Lab 6: Calculator Family with extends, super() & Method Overriding",
     week: "สัปดาห์ที่ 9",
     durationHours: 2,
     clos: ["CLO2", "CLO3", "CLO4"],
     objective: [
-      "สามารถสร้างคลาสแม่และคลาสลูกใน Modern JavaScript ผ่านคำสั่ง `extends` และ `super()` ได้",
-      "สามารถทำ Method Overriding (และใช้คีย์เวิร์ด `override` กับ `protected` เมื่อต่อยอดสู่ TypeScript) ได้",
-      "เข้าใจการคำนวณแบบ Polymorphic Array (`employees.reduce(...)`) ระหว่างคลาสลูกหลายชนิด",
-      "เข้าใจความแตกต่างระหว่างความสัมพันธ์แบบ is-a และ has-a"
+      "สามารถสร้างคลาสลูกจากคลาส `Calculator` ของใบงานที่ 5 ด้วย `extends` และ `super()` ได้",
+      "สามารถเขียนทับเมธอด (Method Overriding) และต่อยอดของเดิมด้วย `super.describe()` ได้",
+      "เข้าใจว่าคลาสลูกแตะ `#result` ของแม่ไม่ได้ และต้องใช้ช่องทางที่แม่เตรียมไว้ (`_saveResult`)",
+      "สามารถวาด UML Class Diagram ที่มีลูกศรสืบทอด และแยกความสัมพันธ์แบบ is-a กับ has-a ได้"
     ],
-    scenario: "ฝ่ายทรัพยากรบุคคลของบริษัท ต้องการระบบคำนวณเงินเดือนสำหรับพนักงานหลายประเภท โดยมี `Employee` เป็นคลาสแม่ และมีคลาสลูก `FullTimeEmployee` (เงินเดือนประจำ + โบนัส) กับ `HourlyEmployee` (คิดค่าจ้างตามชั่วโมงทำงานจริง)",
+    scenario: "ต่อยอดจากใบงานที่ 5: มีคนอยากได้เครื่องคิดเลขแบบพิเศษ 2 ชนิด นักวิทยาศาสตร์ต้องการปุ่มยกกำลังและรากที่สอง ส่วนแม่ค้าต้องการปุ่มคิดราคารวม VAT นักศึกษาต้องใช้ `Calculator` เดิมเป็นคลาสแม่ แล้วสร้างคลาสลูก `ScientificCalculator` และ `MoneyCalculator` โดยไม่เขียนเมธอดบวก ลบ คูณ หาร ซ้ำ",
     instructions: [
-      "1. เตรียมโฟลเดอร์ `mkdir oop-lab-06 && cd oop-lab-06` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest`",
-      "2. สร้างไฟล์ `Employee.js` (เป็นหลัก — หรือต่อยอด `Employee.ts`)",
-      "3. ออกแบบคลาสแม่ `Employee` เก็บ `id`, `name`, `baseSalary` และเมธอด `calculatePay()`",
-      "4. สร้างคลาสลูก `FullTimeEmployee` สืบทอดจาก `Employee` เพิ่ม `annualBonus` และ override เมธอด `calculatePay()`",
-      "5. สร้างคลาสลูก `HourlyEmployee` สืบทอดจาก `Employee` รับ `hourlyRate`, `hoursWorked` (ตรวจสอบห้ามติดลบ) และ override เมธอด `calculatePay()`",
-      "6. รันทดสอบด้วย `node Employee.js` และเขียน `Employee.test.js` รัน `npx vitest run` ให้ผ่านครบทั้ง 4 เคส"
+      "1. เตรียมโฟลเดอร์ `mkdir oop-lab-06 && cd oop-lab-06` รัน `npm init -y`, `npm pkg set type=module` และ `npm install -D vitest` (หากต่อยอด TypeScript ให้เพิ่ม `typescript tsx`) แล้วคัดลอก `calculator.js` จาก `oop-lab-05` มาใช้ต่อ",
+      "2. วาด UML Class Diagram 3 คลาส: `Calculator` (แม่), `ScientificCalculator` และ `MoneyCalculator` (ลูก) โดยลากลูกศรสามเหลี่ยมโปร่งจากลูกไปหาแม่ (ดูตัวอย่างในสไลด์บทที่ 6 หน้า 11–12)",
+      "3. แก้คลาสแม่ `Calculator` 2 จุด: เพิ่ม `_saveResult(value)` ให้ทุกเมธอดใช้บันทึกผลลัพธ์ และเพิ่ม `describe()` ที่คืนข้อความแนะนำตัว",
+      "4. สร้าง `ScientificCalculator extends Calculator` (`// TODO 1–3`): เพิ่ม `power(a, b)`, `squareRoot(a)` ที่โยน Error เมื่อ `a < 0` และเขียนทับ `describe()`",
+      "5. สร้าง `MoneyCalculator extends Calculator` (`// TODO 4–5`): เรียก `super(ownerName)` ก่อนเก็บ `vatRate` (ห้ามติดลบ) เพิ่ม `addVat(price)` และเขียนทับ `describe()`",
+      "6. รัน `node calculator.js` (หรือ `npx tsx calculator.ts`) ตรวจผลลัพธ์ แล้วสร้าง `calculator.test.js` จากชุดทดสอบด้านล่าง รัน `npx vitest run` ให้ผ่านทั้ง 7 เคส",
+      "7. โจทย์ออกแบบเอง (วาดแผนภาพอย่างเดียว ไม่ต้องเขียนโค้ด): คิดเครื่องคิดเลขลูกชนิดใหม่ 1 ชนิด เช่น คิดเกรด คิด BMI หรือแปลงหน่วย วาดเพิ่มลงใน UML แล้วเขียนอธิบาย 1–2 บรรทัดว่าทำไมจึงเป็น is-a ไม่ใช่ has-a"
     ],
-    starterCodeJs: `// Employee.js (Modern JavaScript Inheritance)
-export class Employee {
-  constructor(id, name, baseSalary) {
-    if (baseSalary < 0) throw new Error("เงินเดือนฐานต้องไม่ติดลบ");
-    this.id = id;
-    this.name = name;
-    this.baseSalary = baseSalary;
+    starterCodeJs: `// calculator.js (ต่อยอดจากใบงานที่ 5: เพิ่มคลาสลูกด้วย extends)
+export class Calculator {
+  static totalCalculators = 0;
+
+  #result = 0;
+  #ownerName = "";
+
+  constructor(ownerName) {
+    this.ownerName = ownerName;
+    Calculator.totalCalculators++;
   }
 
-  calculatePay() {
-    return this.baseSalary;
-  }
-}
-
-export class FullTimeEmployee extends Employee {
-  constructor(id, name, baseSalary, annualBonus) {
-    super(id, name, baseSalary);
-    if (annualBonus < 0) throw new Error("โบนัสต้องไม่ติดลบ");
-    this.annualBonus = annualBonus;
+  // [เพิ่มใหม่ 1] ช่องทางให้คลาสลูกบันทึกผลลัพธ์ เพราะคลาสลูกแตะ #result ตรง ๆ ไม่ได้
+  // ขึ้นต้นด้วย _ = ใช้กันภายในแม่-ลูกเท่านั้น
+  _saveResult(value) {
+    this.#result = value;
+    return this.#result;
   }
 
-  calculatePay() {
-    return super.calculatePay() + this.annualBonus;
+  add(a, b) {
+    return this._saveResult(a + b);
   }
-}
 
-export class HourlyEmployee extends Employee {
-  constructor(id, name, hourlyRate, hoursWorked) {
-    super(id, name, 0); // ไม่มีเงินเดือนฐาน
-    if (hourlyRate <= 0 || hoursWorked < 0) {
-      throw new Error("ค่าจ้างต่อชั่วโมงต้องมากกว่า 0 และชั่วโมงทำงานต้องไม่ติดลบ");
+  subtract(a, b) {
+    return this._saveResult(a - b);
+  }
+
+  multiply(a, b) {
+    return this._saveResult(a * b);
+  }
+
+  divide(a, b) {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return this._saveResult(a / b);
+  }
+
+  modulo(a, b) {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return this._saveResult(a % b);
+  }
+
+  clear() {
+    this._saveResult(0);
+  }
+
+  // [เพิ่มใหม่ 2] แนะนำตัวเอง (คลาสลูกจะเขียนทับเมธอดนี้)
+  describe() {
+    return \`เครื่องคิดเลขของ \${this.ownerName}\`;
+  }
+
+  get result() {
+    return this.#result;
+  }
+
+  get ownerName() {
+    return this.#ownerName;
+  }
+
+  set ownerName(newName) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
     }
-    this.hourlyRate = hourlyRate;
-    this.hoursWorked = hoursWorked;
-  }
-
-  calculatePay() {
-    return this.hourlyRate * this.hoursWorked;
+    this.#ownerName = newName.trim();
   }
 }
 
-// ทดสอบรันบน Terminal: node Employee.js
+// ===== คลาสลูกที่ 1: เครื่องคิดเลขวิทยาศาสตร์ =====
+export class ScientificCalculator extends Calculator {
+  // TODO 1: ยกกำลัง (เมธอดใหม่ที่คลาสแม่ไม่มี)
+  power(a, b) {
+    return this._saveResult(a ** b);
+  }
+
+  // TODO 2: รากที่สอง พร้อมดักจำนวนลบ
+  squareRoot(a) {
+    if (a < 0) throw new Error("ห้ามถอดรากที่สองของจำนวนลบ");
+    return this._saveResult(Math.sqrt(a));
+  }
+
+  // TODO 3: เขียนทับ describe() โดยเรียกของแม่มาต่อยอดด้วย super
+  describe() {
+    return \`\${super.describe()} (แบบวิทยาศาสตร์)\`;
+  }
+}
+
+// ===== คลาสลูกที่ 2: เครื่องคิดเงิน =====
+export class MoneyCalculator extends Calculator {
+  // TODO 4: ส่ง ownerName ให้คลาสแม่ด้วย super() ก่อนใช้ this เสมอ
+  constructor(ownerName, vatRate = 7) {
+    super(ownerName);
+    if (vatRate < 0) throw new Error("อัตรา VAT ต้องไม่ติดลบ");
+    this.vatRate = vatRate;
+  }
+
+  // TODO 5: คิดราคารวม VAT ปัดเศษ 2 ตำแหน่ง
+  addVat(price) {
+    const total = price + price * (this.vatRate / 100);
+    return this._saveResult(Number(total.toFixed(2)));
+  }
+
+  describe() {
+    return \`\${super.describe()} (คิดเงิน VAT \${this.vatRate}%)\`;
+  }
+}
+
+// ทดสอบรันผลลัพธ์บน Terminal: node calculator.js
 if (!process.env.VITEST) {
-  const team = [
-    new FullTimeEmployee("FT-01", "กานดา", 20000, 5000),
-    new HourlyEmployee("HR-01", "วิทวัส", 100, 40)
-  ];
-  console.log("=== สรุปรายได้พนักงาน (JS) ===");
-  team.forEach((emp) => console.log(\`- \${emp.name}: \${emp.calculatePay()} บาท\`));
-  // ผลลัพธ์ที่คาดหวัง: กานดา 25000 บาท, วิทวัส 4000 บาท (รวม 29000 บาท)
+  const basic = new Calculator("สมหญิง");
+  const sci = new ScientificCalculator("สมชาย");
+  const money = new MoneyCalculator("มานี", 7);
+
+  console.log("=== ครอบครัวเครื่องคิดเลข ===");
+  // คำสั่งเดียวกัน แต่แต่ละเครื่องแนะนำตัวต่างกัน และบวกเลขได้ทุกเครื่อง
+  [basic, sci, money].forEach((calc) => {
+    console.log(calc.describe(), "| 10 + 5 =", calc.add(10, 5));
+  });
+  console.log("2 ยกกำลัง 3 =", sci.power(2, 3));
+  console.log("รากที่สองของ 81 =", sci.squareRoot(81));
+  console.log("100 บาท รวม VAT =", money.addVat(100));
+  console.log("ผลลัพธ์ล่าสุดของแต่ละเครื่อง =", basic.result, sci.result, money.result);
+  console.log("จำนวนเครื่องคิดเลขทั้งหมด =", Calculator.totalCalculators);
+  // ผลลัพธ์ที่คาดหวัง: 15 ทุกเครื่อง | 8 | 9 | 107 | ล่าสุด 15 9 107 | ทั้งหมด 3
 }`,
-    starterCodeTs: `// Employee.ts (TypeScript ต่อยอด protected & override)
-export class Employee {
-  constructor(
-    public readonly id: string,
-    public readonly name: string,
-    protected baseSalary: number
-  ) {
-    if (baseSalary < 0) throw new Error("เงินเดือนฐานต้องไม่ติดลบ");
+    starterCodeTs: `// calculator.ts (TypeScript ต่อยอด protected & override)
+export class Calculator {
+  public static totalCalculators: number = 0;
+
+  private _result: number = 0;
+  private _ownerName: string = "";
+
+  constructor(ownerName: string) {
+    this.ownerName = ownerName;
+    Calculator.totalCalculators++;
   }
 
-  public calculatePay(): number {
-    return this.baseSalary;
-  }
-}
-
-export class FullTimeEmployee extends Employee {
-  constructor(
-    id: string,
-    name: string,
-    baseSalary: number,
-    public annualBonus: number
-  ) {
-    super(id, name, baseSalary);
-    if (annualBonus < 0) throw new Error("โบนัสต้องไม่ติดลบ");
+  // [เพิ่มใหม่ 1] ช่องทางให้คลาสลูกบันทึกผลลัพธ์ เพราะคลาสลูกแตะ _result ตรง ๆ ไม่ได้
+  // protected = ใช้กันภายในแม่-ลูกเท่านั้น
+  protected _saveResult(value: number): number {
+    this._result = value;
+    return this._result;
   }
 
-  public override calculatePay(): number {
-    return this.baseSalary + this.annualBonus;
+  public add(a: number, b: number): number {
+    return this._saveResult(a + b);
   }
-}
 
-export class HourlyEmployee extends Employee {
-  constructor(
-    id: string,
-    name: string,
-    public readonly hourlyRate: number,
-    public hoursWorked: number
-  ) {
-    super(id, name, 0);
-    if (hourlyRate <= 0 || hoursWorked < 0) {
-      throw new Error("ค่าจ้างต่อชั่วโมงต้องมากกว่า 0 และชั่วโมงทำงานต้องไม่ติดลบ");
+  public subtract(a: number, b: number): number {
+    return this._saveResult(a - b);
+  }
+
+  public multiply(a: number, b: number): number {
+    return this._saveResult(a * b);
+  }
+
+  public divide(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารด้วย 0");
+    return this._saveResult(a / b);
+  }
+
+  public modulo(a: number, b: number): number {
+    if (b === 0) throw new Error("ห้ามหารเอาเศษ (MOD) ด้วย 0");
+    return this._saveResult(a % b);
+  }
+
+  public clear(): void {
+    this._saveResult(0);
+  }
+
+  // [เพิ่มใหม่ 2] แนะนำตัวเอง (คลาสลูกจะเขียนทับเมธอดนี้)
+  public describe(): string {
+    return \`เครื่องคิดเลขของ \${this.ownerName}\`;
+  }
+
+  public get result(): number {
+    return this._result;
+  }
+
+  public get ownerName(): string {
+    return this._ownerName;
+  }
+
+  public set ownerName(newName: string) {
+    if (!newName || newName.trim().length < 2) {
+      throw new Error("ชื่อเจ้าของต้องมีอย่างน้อย 2 ตัวอักษร");
     }
-  }
-
-  public override calculatePay(): number {
-    return this.hourlyRate * this.hoursWorked;
+    this._ownerName = newName.trim();
   }
 }
 
-// ทดสอบรันบน Terminal: npx tsx Employee.ts
+// ===== คลาสลูกที่ 1: เครื่องคิดเลขวิทยาศาสตร์ =====
+export class ScientificCalculator extends Calculator {
+  // TODO 1: ยกกำลัง (เมธอดใหม่ที่คลาสแม่ไม่มี)
+  public power(a: number, b: number): number {
+    return this._saveResult(a ** b);
+  }
+
+  // TODO 2: รากที่สอง พร้อมดักจำนวนลบ
+  public squareRoot(a: number): number {
+    if (a < 0) throw new Error("ห้ามถอดรากที่สองของจำนวนลบ");
+    return this._saveResult(Math.sqrt(a));
+  }
+
+  // TODO 3: เขียนทับ describe() โดยเรียกของแม่มาต่อยอดด้วย super
+  public override describe(): string {
+    return \`\${super.describe()} (แบบวิทยาศาสตร์)\`;
+  }
+}
+
+// ===== คลาสลูกที่ 2: เครื่องคิดเงิน =====
+export class MoneyCalculator extends Calculator {
+  public readonly vatRate: number;
+
+  // TODO 4: ส่ง ownerName ให้คลาสแม่ด้วย super() ก่อนใช้ this เสมอ
+  constructor(ownerName: string, vatRate: number = 7) {
+    super(ownerName);
+    if (vatRate < 0) throw new Error("อัตรา VAT ต้องไม่ติดลบ");
+    this.vatRate = vatRate;
+  }
+
+  // TODO 5: คิดราคารวม VAT ปัดเศษ 2 ตำแหน่ง
+  public addVat(price: number): number {
+    const total = price + price * (this.vatRate / 100);
+    return this._saveResult(Number(total.toFixed(2)));
+  }
+
+  public override describe(): string {
+    return \`\${super.describe()} (คิดเงิน VAT \${this.vatRate}%)\`;
+  }
+}
+
+// ทดสอบรันผลลัพธ์บน Terminal: npx tsx calculator.ts
 if (!process.env.VITEST) {
-  const emp = new FullTimeEmployee("FT-01", "กานดา", 20000, 5000);
-  console.log("รายได้พนักงานประจำ (TS):", emp.calculatePay());
+  const basic = new Calculator("สมหญิง");
+  const sci = new ScientificCalculator("สมชาย");
+  const money = new MoneyCalculator("มานี", 7);
+
+  console.log("=== ครอบครัวเครื่องคิดเลข ===");
+  // คำสั่งเดียวกัน แต่แต่ละเครื่องแนะนำตัวต่างกัน และบวกเลขได้ทุกเครื่อง
+  [basic, sci, money].forEach((calc) => {
+    console.log(calc.describe(), "| 10 + 5 =", calc.add(10, 5));
+  });
+  console.log("2 ยกกำลัง 3 =", sci.power(2, 3));
+  console.log("รากที่สองของ 81 =", sci.squareRoot(81));
+  console.log("100 บาท รวม VAT =", money.addVat(100));
+  console.log("ผลลัพธ์ล่าสุดของแต่ละเครื่อง =", basic.result, sci.result, money.result);
+  console.log("จำนวนเครื่องคิดเลขทั้งหมด =", Calculator.totalCalculators);
+  // ผลลัพธ์ที่คาดหวัง: 15 ทุกเครื่อง | 8 | 9 | 107 | ล่าสุด 15 9 107 | ทั้งหมด 3
 }`,
-    vitestTestCode: `// Employee.test.js (รันด้วยคำสั่ง: npx vitest run)
+    vitestTestCode: `// calculator.test.js (รันด้วยคำสั่ง: npx vitest run)
 import { describe, it, expect } from "vitest";
-import { Employee, FullTimeEmployee, HourlyEmployee } from "./Employee.js";
+import { Calculator, ScientificCalculator, MoneyCalculator } from "./calculator.js";
 
-describe("Lab 6: Inheritance & Method Overriding Tests", () => {
-  it("1. พนักงานประจำควรได้เงินเดือนฐานบวกโบนัส", () => {
-    const emp = new FullTimeEmployee("FT-01", "กานดา", 20000, 5000);
-    expect(emp.calculatePay()).toBe(25000);
-    expect(emp instanceof Employee).toBe(true);
+describe("Lab 6: Calculator Inheritance (extends, super, override)", () => {
+  it("1. คลาสแม่ Calculator ต้องคำนวณได้เหมือนใบงานที่ 5", () => {
+    const calc = new Calculator("สมหญิง");
+    expect(calc.add(10, 5)).toBe(15);
+    expect(calc.subtract(10, 4)).toBe(6);
+    expect(calc.multiply(6, 7)).toBe(42);
+    expect(calc.divide(20, 4)).toBe(5);
+    expect(calc.modulo(10, 3)).toBe(1);
+    expect(calc.result).toBe(1);
   });
 
-  it("2. พนักงานรายชั่วโมงควรได้ค่าจ้างตามชั่วโมง (100 บ./ชม. x 40 ชม. = 4000)", () => {
-    const emp = new HourlyEmployee("HR-01", "วิทวัส", 100, 40);
-    expect(emp.calculatePay()).toBe(4000);
-    expect(emp instanceof Employee).toBe(true);
+  it("2. คลาสลูกต้องได้ความสามารถของแม่มาครบโดยไม่ต้องเขียนใหม่", () => {
+    const sci = new ScientificCalculator("สมชาย");
+    expect(sci instanceof Calculator).toBe(true);
+    expect(sci.ownerName).toBe("สมชาย");
+    expect(sci.add(10, 5)).toBe(15);
+    expect(() => sci.divide(10, 0)).toThrowError("ห้ามหารด้วย 0");
+    expect(sci.result).toBe(15);
   });
 
-  it("3. ควรโยน Error เมื่อค่าจ้างรายชั่วโมงหรือชั่วโมงทำงานไม่ถูกต้อง", () => {
-    expect(() => new HourlyEmployee("HR-02", "สมชาย", 0, 10)).toThrowError(
-      "ค่าจ้างต่อชั่วโมงต้องมากกว่า 0 และชั่วโมงทำงานต้องไม่ติดลบ"
-    );
+  it("3. ScientificCalculator ต้องยกกำลังและถอดรากได้ พร้อมจำผลลัพธ์", () => {
+    const sci = new ScientificCalculator("สมชาย");
+    expect(sci.power(2, 3)).toBe(8);
+    expect(sci.squareRoot(81)).toBe(9);
+    expect(sci.result).toBe(9);
   });
 
-  it("4. ควรรวมเงินเดือนพนักงานหลายประเภทในอาร์เรย์เดียวกันได้ (Polymorphism)", () => {
-    const employees = [
-      new FullTimeEmployee("FT-01", "กานดา", 20000, 5000),
-      new HourlyEmployee("HR-01", "วิทวัส", 100, 40)
-    ];
-    const totalPayroll = employees.reduce((sum, emp) => sum + emp.calculatePay(), 0);
-    expect(totalPayroll).toBe(29000);
+  it("4. ถอดรากจำนวนลบต้องโยน Error และผลลัพธ์เดิมต้องไม่เปลี่ยน", () => {
+    const sci = new ScientificCalculator("สมชาย");
+    sci.power(2, 3);
+    expect(() => sci.squareRoot(-9)).toThrowError("ห้ามถอดรากที่สองของจำนวนลบ");
+    expect(sci.result).toBe(8);
+  });
+
+  it("5. MoneyCalculator ต้องคิด VAT ได้และไม่รับอัตราติดลบ", () => {
+    const money = new MoneyCalculator("มานี", 7);
+    expect(money.addVat(100)).toBe(107);
+    expect(money.result).toBe(107);
+    expect(() => new MoneyCalculator("มานี", -1)).toThrowError("อัตรา VAT ต้องไม่ติดลบ");
+  });
+
+  it("6. คลาสลูกต้องเขียนทับ describe() โดยต่อยอดจากของแม่ (super)", () => {
+    expect(new Calculator("สมหญิง").describe()).toBe("เครื่องคิดเลขของ สมหญิง");
+    expect(new ScientificCalculator("สมชาย").describe()).toBe("เครื่องคิดเลขของ สมชาย (แบบวิทยาศาสตร์)");
+    expect(new MoneyCalculator("มานี", 7).describe()).toBe("เครื่องคิดเลขของ มานี (คิดเงิน VAT 7%)");
+  });
+
+  it("7. ใช้ทุกเครื่องในอาร์เรย์เดียวกันได้ และ static นับรวมคลาสลูกด้วย", () => {
+    const before = Calculator.totalCalculators;
+    const family = [new Calculator("สมหญิง"), new ScientificCalculator("สมชาย"), new MoneyCalculator("มานี")];
+    expect(family.map((calc) => calc.add(1, 2))).toEqual([3, 3, 3]);
+    expect(Calculator.totalCalculators).toBe(before + 3);
   });
 });`,
-    aiPromptChallenge: "ให้ AI เสนอวิธีขยายระบบโดยเพิ่มคลาส `CommissionEmployee` (พนักงานขายได้ค่าคอมมิชชั่นตามยอดขาย) ด้วย Modern JavaScript จากนั้นตรวจดูว่าละเมิดหลัก Liskov Substitution Principle หรือไม่",
+    aiPromptChallenge: "ให้ AI เสนอคลาสลูก `BmiCalculator` ที่สืบทอดจาก `Calculator` ด้วย Modern JavaScript จากนั้นตรวจเองว่า (1) เรียก `super()` ก่อนใช้ `this` หรือไม่ และ (2) ใช้แทน `Calculator` ได้จริงโดยไม่ละเมิดหลัก Liskov Substitution Principle หรือไม่",
     submissionRequirements: [
-      "ไฟล์ `Employee.js` และ `Employee.test.js` (สามารถต่อยอด `Employee.ts` ได้)",
-      "แผนภาพ Class Diagram แสดงความสัมพันธ์ Inheritance (`Employee` -> `FullTimeEmployee`, `HourlyEmployee`)",
-      "บันทึกการส่งงานผ่าน GitHub พร้อม AI Disclosure Log"
+      "ไฟล์ `calculator.js` (และต่อยอด `calculator.ts` ได้) ที่มีครบ 3 คลาส: `Calculator`, `ScientificCalculator`, `MoneyCalculator`",
+      "ไฟล์ `calculator.test.js` พร้อมภาพหน้าจอ Terminal ที่รัน `npx vitest run` ผ่านทั้ง 7 เคส (สีเขียว)",
+      "ภาพ UML Class Diagram ของ 3 คลาสพร้อมลูกศรสืบทอด และคลาสลูกชนิดใหม่ที่ออกแบบเอง 1 คลาส",
+      "ตาราง AI Disclosure Log ในไฟล์ `README.md`"
     ],
     rubrics: [
-      { criterion: "การใช้งาน extends และ super() ถูกต้องทั้ง 2 คลาสลูก", points: 4, description: "เชื่อมโยง constructor แม่-ลูกสมบูรณ์" },
-      { criterion: "การทำ Method Overriding และตรวจสอบข้อมูล", points: 3, description: "override เมธอด calculatePay ได้ถูกต้องและดักค่าติดลบ" },
-      { criterion: "ชุดทดสอบ Vitest ตรวจสอบ polymorphic behavior", points: 2, description: "รันผ่านครบ 4 เคสทุกประเภทพนักงาน" },
-      { criterion: "การจัดทำรายงานและ AI Disclosure Log", points: 1, description: "ครบถ้วนและโปร่งใส" }
+      { criterion: "การใช้ extends และ super() ในคลาสลูกทั้ง 2 คลาส", points: 3, description: "ไม่เขียนเมธอดของแม่ซ้ำ และเรียก super() ก่อนใช้ this" },
+      { criterion: "เมธอดใหม่, Method Overriding และการดักข้อมูลผิด", points: 2, description: "power, squareRoot, addVat ถูกต้อง และ describe() ต่อยอดจากของแม่ด้วย super" },
+      { criterion: "แผนภาพ UML และโจทย์ออกแบบเอง", points: 2, description: "ลูกศรชี้จากลูกไปหาแม่ และอธิบายเหตุผล is-a ของคลาสใหม่ได้" },
+      { criterion: "ความถูกต้องของชุดทดสอบ Vitest (7 เคส)", points: 2, description: "รัน `npx vitest run` ผ่านทุกกรณีทดสอบ" },
+      { criterion: "ความสมบูรณ์ของ AI Disclosure Log", points: 1, description: "บันทึก Prompt และการตรวจสอบด้วยตนเองอย่างโปร่งใส" }
     ]
   },
   {

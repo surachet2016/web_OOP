@@ -545,7 +545,7 @@ describe("BankAccount Test (TypeScript)", () => {
       title: "ข้อปฏิบัติประจำสัปดาห์ของบทที่ 5",
       bullets: [
         "สิ่งที่นักศึกษาต้องทำในสัปดาห์นี้:",
-        "1. ทำใบงานที่ 5 (`calculator.js`): วาด UML ของ `Calculator` ด้วย draw.io หรือ Mermaid แล้วต่อยอดเครื่องคิดเลขจากใบงานที่ 4 ด้วย `#result`, Getter/Setter, `static` และรัน Vitest 7 เคส",
+        "1. ทำใบงานที่ 5 (`calculator.js`): วาด UML ของ `Calculator` ด้วย draw.io หรือ Mermaid แล้วต่อยอดเครื่องคิดเลขจากใบงานที่ 4 ด้วย `#result`, Getter/Setter, `static` และรัน Vitest 7 เคส พร้อมโจทย์ออกแบบ UML เอง 1 ข้อ",
         "2. ประชุมกับคู่โครงงาน เพื่อสรุปหัวข้อโครงงานและวาด UML Class Diagram ส่งในสัปดาห์ที่ 7",
         "3. ทบทวนเนื้อหาบทที่ 1–5 เพื่อเตรียมพร้อมสอบกลางภาคในสัปดาห์ที่ 8"
       ]

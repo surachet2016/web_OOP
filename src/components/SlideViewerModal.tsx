@@ -3,7 +3,7 @@ import { ChapterSlides, SlideItem } from '../data/slidesData';
 import { X, ChevronLeft, ChevronRight, Maximize2, Minimize2, Copy, Check, Terminal, Lightbulb, ArrowLeft } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { ThemeToggle } from './ThemeToggle';
-import { DiagramSource, KeyPointCards, ToolCards, UmlClassCard } from './SlideVisuals';
+import { DiagramSource, KeyPointCards, ToolCards, UmlClassCard, UmlRelationDiagram } from './SlideVisuals';
 
 interface SlideViewerModalProps {
   chapter: ChapterSlides | null;
@@ -134,7 +134,8 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
   if (!chapter) return null;
 
   const currentSlide: SlideItem = chapter.slides[currentSlideIndex] || chapter.slides[0];
-  const isSplit = Boolean(currentSlide.hasCode || currentSlide.uml);
+  const hasUml = Boolean(currentSlide.uml || currentSlide.umlRelation);
+  const isSplit = Boolean(currentSlide.hasCode || hasUml);
   const progressPercent = ((currentSlideIndex + 1) / chapter.slides.length) * 100;
 
   const handleCopy = (code: string) => {
@@ -145,7 +146,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
 
   return (
     <div
-      className={`theme-keep fixed inset-0 z-50 w-full h-full flex flex-col overflow-hidden transition-colors duration-200 ${
+      className={`theme-keep [font-variant-ligatures:none] fixed inset-0 z-50 w-full h-full flex flex-col overflow-hidden transition-colors duration-200 ${
         isDark ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'
       }`}
     >
@@ -344,7 +345,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
           {/* Slide Body Content */}
           <div className={`grid items-start ${isSplit ? 'grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10' : 'grid-cols-1 gap-8'}`}>
             {/* Bullets List Column */}
-            <div className={isSplit ? `${currentSlide.uml ? 'lg:col-span-6' : 'lg:col-span-5'} min-w-0 space-y-4 lg:space-y-5` : 'w-full max-w-[1560px] min-w-0 space-y-5 lg:space-y-6'}>
+            <div className={isSplit ? `${hasUml ? 'lg:col-span-6' : 'lg:col-span-5'} min-w-0 space-y-4 lg:space-y-5` : 'w-full max-w-[1560px] min-w-0 space-y-5 lg:space-y-6'}>
               {currentSlide.bullets && currentSlide.bullets.length > 0 && (
                 <ul className={isSplit ? 'space-y-4 lg:space-y-5' : 'space-y-5 lg:space-y-6'}>
                   {currentSlide.bullets.map((bullet, idx) => (
@@ -420,9 +421,12 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
             </div>
 
             {/* UML Column */}
-            {currentSlide.uml && (
+            {hasUml && (
               <div className="lg:col-span-6 min-w-0">
-                <UmlClassCard uml={currentSlide.uml} isDark={isDark} fontScale={fontScale} />
+                {currentSlide.uml && <UmlClassCard uml={currentSlide.uml} isDark={isDark} fontScale={fontScale} />}
+                {currentSlide.umlRelation && (
+                  <UmlRelationDiagram relation={currentSlide.umlRelation} isDark={isDark} fontScale={fontScale} />
+                )}
               </div>
             )}
 
