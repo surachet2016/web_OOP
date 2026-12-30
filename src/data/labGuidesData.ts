@@ -384,7 +384,7 @@ $ npx vitest run
     ],
     stepTips: [
       'สร้างโฟลเดอร์ใหม่ `oop-lab-05` แยกจากใบงานที่ 4 และตรวจว่ามี `"type": "module"` ใน `package.json` (ใช้ Node.js v24+ เพื่อรองรับ `#private` field)',
-      'ใน UML ใช้ `-` แทน private (`result`, `ownerName`) และ `+` แทน public ส่วนสมาชิก `static` ให้ขีดเส้นใต้ เมื่อแปลงเป็น JavaScript เครื่องหมาย `-` จะกลายเป็น `#` หน้าชื่อฟิลด์',
+      'วาด UML ด้วย draw.io (`app.diagrams.net`) หรือ Mermaid (`mermaid.live`) ดูวิธีทำทีละขั้นในสไลด์บทที่ 5 หน้า 11–14 โดยใช้ `-` แทน private (`result`, `ownerName`) และ `+` แทน public ส่วนสมาชิก `static` ให้ขีดเส้นใต้ เมื่อแปลงเป็น JavaScript เครื่องหมาย `-` จะกลายเป็น `#` หน้าชื่อฟิลด์',
       'ประกาศ `#result = 0;`, `#ownerName = "";` และ `static totalCalculators = 0;` ไว้บนสุดภายใน `class Calculator { ... }` ก่อน `constructor`',
       'เปลี่ยน `return a + b;` ของใบงานที่ 4 เป็น `this.#result = a + b;` แล้ว `return this.#result;` ส่วน `divide`/`modulo` ให้บรรทัด `if (b === 0) throw ...` อยู่ก่อนเสมอ',
       '`get result()` คืนค่า `this.#result` โดยไม่ต้องเขียน `set result` เพื่อให้อ่านได้อย่างเดียว ส่วน `set ownerName(newName)` ต้องเก็บลง `this.#ownerName`',

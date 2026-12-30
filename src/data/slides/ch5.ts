@@ -1,4 +1,22 @@
-import { ChapterSlides } from './types';
+import { ChapterSlides, UmlClass } from './types';
+
+const CALCULATOR_UML: UmlClass = {
+  name: "Calculator",
+  attributes: [
+    { visibility: "-", text: "result: number" },
+    { visibility: "-", text: "ownerName: string" },
+    { visibility: "+", text: "totalCalculators: number", isStatic: true }
+  ],
+  methods: [
+    { visibility: "+", text: "constructor(ownerName: string)" },
+    { visibility: "+", text: "add(a: number, b: number): number" },
+    { visibility: "+", text: "subtract(a: number, b: number): number" },
+    { visibility: "+", text: "multiply(a: number, b: number): number" },
+    { visibility: "+", text: "divide(a: number, b: number): number" },
+    { visibility: "+", text: "modulo(a: number, b: number): number" },
+    { visibility: "+", text: "clear(): void" }
+  ]
+};
 
 export const CH5_SLIDES: ChapterSlides = {
   chapterId: "ch5",
@@ -7,7 +25,7 @@ export const CH5_SLIDES: ChapterSlides = {
   titleEn: "Classes, Objects, UML Diagrams & Encapsulation",
   weekRange: "สัปดาห์ที่ 6 - 7",
   description: "แม่พิมพ์และออบเจกต์จริง, Constructor, เสาหลักที่ 1: Encapsulation (#private ใน JS ES2022+ และ private/protected/readonly ใน TS), Getters/Setters, UML Class Diagram และส่งแบบร่างโครงงานครั้งที่ 1",
-  totalSlides: 16,
+  totalSlides: 21,
   slides: [
     {
       id: 1,
@@ -259,17 +277,107 @@ class Order {
         "• `-` แทน `private`",
         "• `#` แทน `protected`"
       ],
-      diagramMermaid: `classDiagram
-        class BankAccount {
-          -string accountNumber
-          -number balance
-          +deposit(amount: number) void
-          +withdraw(amount: number) boolean
-          +getBalance() number
-        }`
+      uml: {
+        name: "BankAccount",
+        attributes: [
+          { visibility: "-", text: "accountNumber: string" },
+          { visibility: "-", text: "balance: number" }
+        ],
+        methods: [
+          { visibility: "+", text: "deposit(amount: number): void" },
+          { visibility: "+", text: "withdraw(amount: number): boolean" },
+          { visibility: "+", text: "getBalance(): number" }
+        ]
+      }
     },
     {
       id: 11,
+      title: "ลงมือออกแบบ UML: จากโจทย์เครื่องคิดเลขสู่ Class Diagram",
+      subtitle: "ออกแบบบนกระดาษก่อน แล้วค่อยเขียนโค้ด",
+      bullets: [
+        "โจทย์: \"เครื่องคิดเลขบวก ลบ คูณ หาร และ MOD ได้ จำผลลัพธ์ล่าสุด บอกได้ว่าใครเป็นเจ้าของ และนับได้ว่าสร้างไปกี่เครื่อง\"",
+        "ขั้นที่ 1 หาคลาส: ดูคำนามหลักของโจทย์ -> `Calculator`",
+        "ขั้นที่ 2 หาข้อมูล: สิ่งที่ต้องจำ -> ผลลัพธ์ (`result`), เจ้าของ (`ownerName`) และจำนวนเครื่อง (`totalCalculators` เป็น static เพราะนับรวมทุกเครื่อง)",
+        "ขั้นที่ 3 หาเมธอด: ดูคำกริยา -> บวก `add`, ลบ `subtract`, คูณ `multiply`, หาร `divide`, `modulo` และล้างค่า `clear`",
+        "ขั้นที่ 4 ใส่ `+` หรือ `-`: ข้อมูลที่ห้ามแก้ตรง ๆ ใช้ `-` ส่วนเมธอดที่ให้คนอื่นเรียกใช้ `+`",
+        "ระวัง! ใน UML เครื่องหมาย `#` คือ protected แต่ใน JavaScript `#` คือ private ดังนั้น `- result` จึงเขียนโค้ดเป็น `#result`"
+      ],
+      uml: CALCULATOR_UML,
+      instructorNote: "ให้นักศึกษาร่างกล่อง 3 ส่วนลงกระดาษเองก่อน 5 นาที แล้วค่อยเทียบกับภาพนี้ ส่วน Getter/Setter (result, ownerName) ไม่ได้วาดแยกเพื่อให้แผนภาพอ่านง่าย"
+    },
+    {
+      id: 12,
+      title: "ใช้โปรแกรมอะไรวาด UML ได้บ้าง",
+      subtitle: "เลือกอย่างใดอย่างหนึ่งก็พอ — ทุกตัวในหน้านี้เริ่มใช้ได้ฟรี",
+      bullets: [],
+      tools: [
+        {
+          name: "draw.io (diagrams.net)",
+          tag: "แนะนำสำหรับมือใหม่",
+          description: "ลากกล่องมาวางแล้วพิมพ์แก้ได้เลย ใช้ในเบราว์เซอร์ ไม่ต้องติดตั้ง ส่งออกเป็น PNG หรือ PDF ได้",
+          url: "https://app.diagrams.net"
+        },
+        {
+          name: "Mermaid Live Editor",
+          tag: "แนะนำสำหรับส่งงาน GitHub",
+          description: "พิมพ์ข้อความสั้น ๆ แล้วได้ภาพทันที แก้ไขง่าย ไม่ต้องจัดกล่องเอง",
+          url: "https://mermaid.live"
+        },
+        {
+          name: "GitHub README.md",
+          tag: "ไม่ต้องแนบรูป",
+          description: "วางโค้ด Mermaid ใน code block ที่ระบุภาษาเป็น mermaid แล้ว GitHub จะวาดเป็นภาพให้ในหน้า README",
+          url: "https://github.com"
+        },
+        {
+          name: "กระดาษกับดินสอ",
+          tag: "ร่างแรก / ห้องสอบ",
+          description: "เร็วที่สุดตอนคิดแบบ และเป็นการซ้อมก่อนสอบที่ไม่ให้ใช้ AI แล้วค่อยนำไปวาดในโปรแกรม"
+        }
+      ],
+      instructorNote: "ทางเลือกอื่นที่นักศึกษาอาจเจอ: PlantUML, Lucidchart และ StarUML ใช้ส่งงานได้เช่นกัน ขอเพียงมีครบ 3 ส่วนและใส่ + / - ถูกต้อง"
+    },
+    {
+      id: 13,
+      title: "วิธีที่ 1: วาดด้วย draw.io (ลากวาง)",
+      bullets: [
+        "1. เปิด `app.diagrams.net` เลือกที่เก็บไฟล์ (เช่น Device) แล้วสร้างแผนภาพเปล่า (Blank Diagram)",
+        "2. แถบซ้ายเปิดหมวด `UML` (ถ้าไม่เห็น กด `More Shapes` แล้วติ๊ก UML)",
+        "3. ลากรูป `Class` ที่มี 3 ช่องมาวาง แล้วดับเบิลคลิกแก้ชื่อเป็น `Calculator`",
+        "4. ช่องกลางพิมพ์ข้อมูลทีละบรรทัด เช่น `- result: number`",
+        "5. ช่องล่างพิมพ์เมธอด เช่น `+ add(a: number, b: number): number`",
+        "6. เลือกบรรทัด `totalCalculators` แล้วกด Ctrl+U (Mac: Cmd+U) เพื่อขีดเส้นใต้ แสดงว่าเป็น static",
+        "7. เมนู `File > Export as > PNG` บันทึกเป็น `calculator-uml.png` แล้วใส่ในโฟลเดอร์ `oop-lab-05`"
+      ],
+      uml: CALCULATOR_UML,
+      instructorNote: "สาธิตสดบนจอ 1 รอบแล้วให้นักศึกษาทำตาม ภาพทางขวาคือผลลัพธ์ที่ควรได้ (ป้าย 'ส่วนที่ 1-3' ใส่ไว้เพื่อการสอน นักศึกษาไม่ต้องพิมพ์)"
+    },
+    {
+      id: 14,
+      title: "วิธีที่ 2: พิมพ์ด้วย Mermaid (ได้ภาพทันที)",
+      bullets: [
+        "1. คัดลอกโค้ดด้านล่างไปวางที่ `mermaid.live` ภาพจะขึ้นทันที",
+        "2. ท้ายบรรทัดใส่ `$` หมายถึง static",
+        "3. ส่งงาน: วางใน `README.md` โดยเปิดด้วยเครื่องหมาย backtick 3 ตัวตามด้วยคำว่า `mermaid` ปิดท้ายด้วย backtick 3 ตัว แล้ว push ขึ้น GitHub"
+      ],
+      umlSource: `classDiagram
+  class Calculator {
+    -result: number
+    -ownerName: string
+    +totalCalculators: number$
+    +constructor(ownerName: string)
+    +add(a: number, b: number) number
+    +subtract(a: number, b: number) number
+    +multiply(a: number, b: number) number
+    +divide(a: number, b: number) number
+    +modulo(a: number, b: number) number
+    +clear() void
+  }`,
+      uml: CALCULATOR_UML,
+      instructorNote: "ใน Mermaid ชนิดข้อมูลที่คืนค่าเขียนต่อท้ายวงเล็บโดยไม่ต้องใส่ : โปรแกรมจะเติมให้เอง สีและฟอนต์ในภาพจริงอาจต่างจากภาพนี้"
+    },
+    {
+      id: 15,
       title: "การแปลง UML Class Diagram สู่โค้ด JavaScript (และ TypeScript)",
       bullets: [
         "เมื่อเห็นแผนภาพ UML สามารถแปลงเป็นโค้ด Modern JavaScript (ES2022) และ TypeScript ได้ตรงไปตรงมา:",
@@ -328,7 +436,7 @@ class BankAccount {
 }`
     },
     {
-      id: 12,
+      id: 16,
       title: "การเขียน Unit Test เพื่อทดสอบคลาสด้วย Vitest",
       bullets: [
         "คลาสที่มีการทำ Encapsulation จะสามารถเขียน Unit Test ยืนยันกฎเกณฑ์ทางธุรกิจได้อย่างแม่นยำ",
@@ -374,7 +482,7 @@ describe("BankAccount Test (TypeScript)", () => {
 });`
     },
     {
-      id: 13,
+      id: 17,
       title: "หมุดหมายโครงงานที่ 1: ส่งแบบร่างโครงงาน (สัปดาห์ที่ 7)",
       bullets: [
         "กำหนดส่ง: ปลายสัปดาห์ที่ 7 (น้ำหนัก 3% ของโครงงาน)",
@@ -386,7 +494,7 @@ describe("BankAccount Test (TypeScript)", () => {
       ]
     },
     {
-      id: 14,
+      id: 18,
       title: "เตรียมตัวสอบย่อยครั้งที่ 2 (Quiz 2 - ไม่ใช้ AI)",
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 7 ในห้องปฏิบัติการ FMS504 (20 นาที)",
@@ -398,7 +506,7 @@ describe("BankAccount Test (TypeScript)", () => {
       ]
     },
     {
-      id: 15,
+      id: 19,
       title: "เตรียมตัวสอบกลางภาค (Midterm Exam - 20%)",
       bullets: [
         "กำหนดการ: สัปดาห์ที่ 8 ในห้องแล็บ FMS504 (ระยะเวลา 2 ชั่วโมงเต็ม)",
@@ -408,12 +516,36 @@ describe("BankAccount Test (TypeScript)", () => {
       ]
     },
     {
-      id: 16,
-      title: "สรุปบทที่ 5 และข้อปฏิบัติประจำสัปดาห์",
+      id: 20,
+      title: "สรุปบทที่ 5: 3 ข้อหัวใจหลัก",
+      subtitle: "ออกแบบด้วย UML -> สร้างด้วย Class -> ป้องกันด้วย Encapsulation",
+      bullets: [],
+      keyPoints: [
+        {
+          title: "คลาส (Class) กับออบเจกต์ (Object)",
+          description: "คลาสคือพิมพ์เขียว ออบเจกต์คือของจริง คลาสเดียวสร้างได้หลายออบเจกต์ และแต่ละตัวเก็บข้อมูลของตัวเอง",
+          example: 'const calc = new Calculator("สมหญิง");'
+        },
+        {
+          title: "การห่อหุ้มข้อมูล (Encapsulation)",
+          description: "ซ่อนข้อมูลสำคัญไว้ข้างใน ภายนอกอ่านผ่าน Getter และแก้ผ่าน Setter หรือเมธอดที่ตรวจสอบแล้วเท่านั้น",
+          example: "calc.result = 999; // TypeError แก้ตรง ๆ ไม่ได้"
+        },
+        {
+          title: "แผนภาพ UML Class Diagram",
+          description: "ออกแบบก่อนเขียนโค้ด กล่องมี 3 ส่วน คือ ชื่อคลาส ข้อมูล และเมธอด ใช้ + แทน public และ - แทน private",
+          example: "UML: - result   ->   JavaScript: #result"
+        }
+      ],
+      uml: CALCULATOR_UML,
+      instructorNote: "ปิดท้ายคาบด้วยการชี้ที่แผนภาพแล้วถามนักศึกษา: ตรงไหนคือคลาส ตรงไหนถูกห่อหุ้ม และบรรทัดใดเป็น static"
+    },
+    {
+      id: 21,
+      title: "ข้อปฏิบัติประจำสัปดาห์ของบทที่ 5",
       bullets: [
-        "สรุป: คลาสคือพิมพ์เขียว ออบเจกต์คือของจริง และ Encapsulation (`#private` + Getter/Setter) คือเกราะป้องกันข้อมูลทางธุรกิจ",
         "สิ่งที่นักศึกษาต้องทำในสัปดาห์นี้:",
-        "1. ทำใบงานที่ 5 (`calculator.js`): ต่อยอดเครื่องคิดเลขจากใบงานที่ 4 ด้วย `#result`, Getter/Setter, `static` และรัน Vitest 7 เคส",
+        "1. ทำใบงานที่ 5 (`calculator.js`): วาด UML ของ `Calculator` ด้วย draw.io หรือ Mermaid แล้วต่อยอดเครื่องคิดเลขจากใบงานที่ 4 ด้วย `#result`, Getter/Setter, `static` และรัน Vitest 7 เคส",
         "2. ประชุมกับคู่โครงงาน เพื่อสรุปหัวข้อโครงงานและวาด UML Class Diagram ส่งในสัปดาห์ที่ 7",
         "3. ทบทวนเนื้อหาบทที่ 1–5 เพื่อเตรียมพร้อมสอบกลางภาคในสัปดาห์ที่ 8"
       ]

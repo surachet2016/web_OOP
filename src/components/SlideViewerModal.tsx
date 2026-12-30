@@ -3,6 +3,7 @@ import { ChapterSlides, SlideItem } from '../data/slidesData';
 import { X, ChevronLeft, ChevronRight, Maximize2, Minimize2, Copy, Check, Terminal, Lightbulb, ArrowLeft } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { ThemeToggle } from './ThemeToggle';
+import { DiagramSource, KeyPointCards, ToolCards, UmlClassCard } from './SlideVisuals';
 
 interface SlideViewerModalProps {
   chapter: ChapterSlides | null;
@@ -133,6 +134,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
   if (!chapter) return null;
 
   const currentSlide: SlideItem = chapter.slides[currentSlideIndex] || chapter.slides[0];
+  const isSplit = Boolean(currentSlide.hasCode || currentSlide.uml);
   const progressPercent = ((currentSlideIndex + 1) / chapter.slides.length) * 100;
 
   const handleCopy = (code: string) => {
@@ -340,11 +342,11 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
           </div>
 
           {/* Slide Body Content */}
-          <div className={`grid items-start ${currentSlide.hasCode ? 'grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10' : 'grid-cols-1 gap-8'}`}>
+          <div className={`grid items-start ${isSplit ? 'grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10' : 'grid-cols-1 gap-8'}`}>
             {/* Bullets List Column */}
-            <div className={currentSlide.hasCode ? 'lg:col-span-5 min-w-0 space-y-4 lg:space-y-5' : 'w-full max-w-[1560px] min-w-0 space-y-5 lg:space-y-6'}>
+            <div className={isSplit ? `${currentSlide.uml ? 'lg:col-span-6' : 'lg:col-span-5'} min-w-0 space-y-4 lg:space-y-5` : 'w-full max-w-[1560px] min-w-0 space-y-5 lg:space-y-6'}>
               {currentSlide.bullets && currentSlide.bullets.length > 0 && (
-                <ul className={currentSlide.hasCode ? 'space-y-4 lg:space-y-5' : 'space-y-5 lg:space-y-6'}>
+                <ul className={isSplit ? 'space-y-4 lg:space-y-5' : 'space-y-5 lg:space-y-6'}>
                   {currentSlide.bullets.map((bullet, idx) => (
                     <li
                       key={idx}
@@ -352,7 +354,7 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
                         isDark ? 'text-slate-100' : 'text-slate-800'
                       }`}
                       style={{
-                        fontSize: currentSlide.hasCode
+                        fontSize: isSplit
                           ? `calc(clamp(1.1rem, 1.45vw, 1.7rem) * ${fontScale})`
                           : `calc(clamp(1.25rem, 2.0vw, 2.25rem) * ${fontScale})`
                       }}
@@ -368,6 +370,18 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
                     </li>
                   ))}
                 </ul>
+              )}
+
+              {currentSlide.keyPoints && (
+                <KeyPointCards points={currentSlide.keyPoints} isDark={isDark} fontScale={fontScale} />
+              )}
+
+              {currentSlide.tools && (
+                <ToolCards tools={currentSlide.tools} isDark={isDark} fontScale={fontScale} />
+              )}
+
+              {currentSlide.umlSource && (
+                <DiagramSource source={currentSlide.umlSource} fontScale={fontScale} />
               )}
 
               {/* Optional Diagram Box */}
@@ -404,6 +418,13 @@ export const SlideViewerModal: React.FC<SlideViewerModalProps> = ({ chapter, onC
                 </div>
               )}
             </div>
+
+            {/* UML Column */}
+            {currentSlide.uml && (
+              <div className="lg:col-span-6 min-w-0">
+                <UmlClassCard uml={currentSlide.uml} isDark={isDark} fontScale={fontScale} />
+              </div>
+            )}
 
             {/* Code Column (If Slide has code - keep high-contrast dark editor card on both themes) */}
             {currentSlide.hasCode && (

@@ -1,9 +1,38 @@
+export interface UmlMember {
+  visibility: '+' | '-';
+  text: string;
+  isStatic?: boolean;
+}
+
+export interface UmlClass {
+  name: string;
+  attributes: UmlMember[];
+  methods: UmlMember[];
+}
+
+export interface SlideKeyPoint {
+  title: string;
+  description: string;
+  example: string;
+}
+
+export interface SlideTool {
+  name: string;
+  tag: string;
+  description: string;
+  url?: string;
+}
+
 export interface SlideItem {
   id: number;
   title: string;
   subtitle?: string;
   bullets: string[];
   diagramMermaid?: string;
+  uml?: UmlClass;
+  umlSource?: string;
+  keyPoints?: SlideKeyPoint[];
+  tools?: SlideTool[];
   hasCode?: boolean;
   jsCode?: string;
   tsCode?: string;
